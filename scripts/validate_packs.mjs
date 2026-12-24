@@ -38,6 +38,12 @@ const BANNED_SPOILER_WORDS = [
   '触龙', '赵太后', '长安君', '丙吉', '寇准', '宋真宗', '澶渊',
   '费边', '汉尼拔', '屋大维', '奥古斯都', '凯撒', '古罗马',
   '司马懿', '曹爽', '李胜', '高平陵', '洛水', '于谦', '瓦剌', '也先', '土木堡', '北京',
+  '烛之武', '秦穆公', '郑庄公', '共叔段', '弦高', '鲍叔牙', '管仲', '齐桓公',
+  '晋文公', '重耳', '城濮', '退避三舍', '晏婴', '晏子', '崔杼', '齐庄公',
+  '商鞅', '徙木立信', '蔺相如', '廉颇', '渑池', '范雎', '秦昭王', '远交近攻',
+  '田单', '乐毅', '即墨', '燕惠王', '庞葱', '三人成虎', '孟尝君', '冯驩', '焚券市义',
+  '勾践', '夫差', '会稽', '吴王', '越王', '吕不韦', '子楚', '异人', '华阳夫人',
+  '奇货可居', '安国君', '邯郸', '春秋',
   '东汉', '西汉', '汉末', '秦末', '三国', '建安', '五代', '曹魏', '明正统', '战国',
   '官渡', '乌巢', '故市', '鸿门', '咸阳', '霸上', '荥阳',
   '最佳选项', '正确答案', '标准答案', '史实选择', '明显错误', '最蠢做法',
@@ -88,7 +94,13 @@ function scanSpoiler(location, text, terms) {
   }
 }
 
-function validateBatch(fileName, batch, seenBatchIds, seenScenarioIds, seenScenarioCodes) {
+function normalizeEraKey(raw) {
+  return raw
+    .toLowerCase()
+    .replace(/[\s·，,。、：:；;（）()]/g, '');
+}
+
+function validateBatch(fileName, batch, seenBatchIds, seenScenarioIds, seenScenarioCodes, seenEraFigures) {
   if (!batch || typeof batch !== 'object' || Array.isArray(batch)) {
     addError(fileName, '顶层必须为 JSON 对象');
     return null;
@@ -163,6 +175,22 @@ function validateBatch(fileName, batch, seenBatchIds, seenScenarioIds, seenScena
       for (const hk of ['source', 'era_and_figure', 'event_name', 'original_quote', 'historical_truth']) {
         if (!isNonEmptyString(hr[hk])) {
           addError(`${scLoc} > historical_reveal`, `缺少或为空的必填字段 "${hk}"`);
+        }
+      }
+      const eraRaw = isNonEmptyString(hr.era_and_figures)
+        ? hr.era_and_figures
+        : isNonEmptyString(hr.era_and_figure)
+          ? hr.era_and_figure
+          : '';
+      if (eraRaw) {
+        const eraKey = normalizeEraKey(eraRaw);
+        if (seenEraFigures.has(eraKey)) {
+          addError(
+            `${scLoc} > historical_reveal.era_and_figure`,
+            `全局重复的人物/年代原型 "${eraRaw}"（已存在于 ${seenEraFigures.get(eraKey)}）`,
+          );
+        } else {
+          seenEraFigures.set(eraKey, `${fileName} > ${scLabel}`);
         }
       }
     }
@@ -431,6 +459,7 @@ function main() {
   const seenBatchIds = new Set();
   const seenScenarioIds = new Map();
   const seenScenarioCodes = new Map();
+  const seenEraFigures = new Map();
   const summaries = [];
 
   for (const file of files) {
@@ -442,7 +471,14 @@ function main() {
       addError(file, `JSON 解析失败: ${err.message}`);
       continue;
     }
-    const summary = validateBatch(file, parsed, seenBatchIds, seenScenarioIds, seenScenarioCodes);
+    const summary = validateBatch(
+      file,
+      parsed,
+      seenBatchIds,
+      seenScenarioIds,
+      seenScenarioCodes,
+      seenEraFigures,
+    );
     if (summary) summaries.push(summary);
   }
 
@@ -459,7 +495,8 @@ function main() {
   const totalNodes = summaries.reduce((acc, s) => acc + s.nodes, 0);
   const totalOptions = summaries.reduce((acc, s) => acc + s.options, 0);
 
-  console.log(`\n✅ 多批次题库校验全部通过（${summaries.length} 批次 / ${totalScenarios} 题 / ${totalNodes} 节点 / ${totalOptions} 选项 | 全局无重 ID / 无死链 / 零剧透）：\n`);
+  console.log(`\n✅ 多批次题库校验全部通过 | Total scenarios: ${totalScenarios} / 200`);
+  console.log(`   批次: ${summaries.length} | 节点: ${totalNodes} | 选项: ${totalOptions} | 全局无重 ID / 无撞题原型 / 无死链 / 零剧透\n`);
   for (const s of summaries) {
     console.log(
       `  • ${s.file} [${s.batchId}] | 题数: ${s.scenarios}（试探 ${s.typeCounts.micro_probe} / 单次 ${s.typeCounts.single_decision} / 连续 ${s.typeCounts.multi_round}） | 节点: ${s.nodes} | 选项: ${s.options}`,

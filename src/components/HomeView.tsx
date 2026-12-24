@@ -18,6 +18,8 @@ interface HomeViewProps {
   onViewReport: () => void;
 }
 
+const PAGE_SIZE = 20;
+
 const FILTER_OPTIONS: { key: ScenarioFilter; label: string }[] = [
   { key: 'all', label: '全部' },
   { key: 'unplayed', label: '未开启' },
@@ -37,6 +39,8 @@ export default function HomeView({
   onViewReport,
 }: HomeViewProps) {
   const [filter, setFilter] = useState<ScenarioFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const completedCount = useMemo(
     () => scenarios.filter((s) => Boolean(records[s.id])).length,
@@ -56,12 +60,43 @@ export default function HomeView({
   }, [scenarios, records, activeRun]);
 
   const filteredScenarios = useMemo(() => {
-    if (filter === 'all') return scenarios;
-    if (filter === 'unplayed') {
-      return scenarios.filter((s) => !records[s.id] && activeRun?.scenarioId !== s.id);
-    }
-    return scenarios.filter((s) => s.type === filter);
-  }, [scenarios, records, activeRun, filter]);
+    const q = searchQuery.trim().toLowerCase();
+    return scenarios.filter((s) => {
+      if (filter === 'unplayed' && (records[s.id] || activeRun?.scenarioId === s.id)) {
+        return false;
+      }
+      if (
+        filter !== 'all' &&
+        filter !== 'unplayed' &&
+        s.type !== filter
+      ) {
+        return false;
+      }
+      if (q) {
+        return (
+          s.title.toLowerCase().includes(q) ||
+          s.code.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    });
+  }, [scenarios, records, activeRun, filter, searchQuery]);
+
+  const visibleScenarios = useMemo(
+    () => filteredScenarios.slice(0, visibleCount),
+    [filteredScenarios, visibleCount],
+  );
+  const hasMore = visibleCount < filteredScenarios.length;
+
+  const handleFilterChange = (next: ScenarioFilter) => {
+    setFilter(next);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleSearchChange = (val: string) => {
+    setSearchQuery(val);
+    setVisibleCount(PAGE_SIZE);
+  };
 
   const activeScenario = activeRun
     ? scenarios.find((s) => s.id === activeRun.scenarioId) ?? null
@@ -80,7 +115,7 @@ export default function HomeView({
               破局 <span className="text-sm font-normal tracking-widest text-bronze">POJU</span>
             </h1>
             <p className="text-[11px] tracking-wide text-ink-muted">
-              多批次历史博弈题库 · {scenarios.length} 局
+              多批次历史博弈题库 · {scenarios.length} / 200 局
             </p>
           </div>
         </div>
@@ -141,6 +176,28 @@ export default function HomeView({
         )}
       </section>
 
+      {/* 轻量搜索框 */}
+      <div className="relative mb-2.5">
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(e) => handleSearchChange(e.target.value)}
+          placeholder="搜索盲测标题或编号（如：密语、22）"
+          aria-label="搜索题目"
+          className="w-full rounded-lg border border-bronze/25 bg-card px-3 py-2 pr-8 text-xs text-ink placeholder:text-ink-muted/65 focus:border-bronze focus:outline-none"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => handleSearchChange('')}
+            aria-label="清空搜索"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-1.5 py-0.5 text-xs text-ink-muted hover:bg-ink/6 hover:text-ink"
+          >
+            ×
+          </button>
+        )}
+      </div>
+
       {/* 极简筛选条 */}
       <nav
         aria-label="题目筛选"
@@ -152,7 +209,7 @@ export default function HomeView({
             <button
               key={item.key}
               type="button"
-              onClick={() => setFilter(item.key)}
+              onClick={() => handleFilterChange(item.key)}
               className={`shrink-0 rounded-full border px-3 py-1 text-xs transition ${
                 active
                   ? 'border-ink bg-ink text-card'
@@ -168,14 +225,15 @@ export default function HomeView({
         })}
       </nav>
 
-      {/* 平铺题目列表（按编号顺排） */}
+      {/* 平铺题目列表（每页 20 题，按编号顺排） */}
       <main className="flex flex-1 flex-col gap-2.5">
-        {filteredScenarios.length === 0 ? (
+        {visibleScenarios.length === 0 ? (
           <div className="rounded-xl border border-bronze/20 bg-card/70 px-4 py-10 text-center text-sm text-ink-muted">
             当前筛选下暂无题目
           </div>
         ) : (
-          filteredScenarios.map((sc) => {
+          <>
+            {visibleScenarios.map((sc) => {
             const rec = records[sc.id];
             const isInProgress = activeRun?.scenarioId === sc.id;
             const gm = rec ? GRADE_META[rec.finalGrade] : null;
@@ -237,7 +295,17 @@ export default function HomeView({
                 </div>
               </button>
             );
-          })
+          })}
+            {hasMore && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="mt-1 w-full rounded-xl border border-bronze/30 bg-card py-2.5 text-xs font-medium text-ink transition hover:border-bronze active:scale-[0.995]"
+              >
+                加载更多（已显示 {visibleScenarios.length} / {filteredScenarios.length} 局）
+              </button>
+            )}
+          </>
         )}
       </main>
 
