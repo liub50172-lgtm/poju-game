@@ -1,0 +1,2984 @@
+{
+  "batch_id": "batch_04",
+  "title": "第四批 · 秦汉风云（君臣猜忌、外戚、边疆与财政）",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "sc_37_shusuntong_ritual",
+      "code": "37",
+      "title": "殿上拔剑",
+      "type": "micro_probe",
+      "familiarity": "semi_known",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "微观试探 · 言语应答",
+          "situation": "新朝初立，君主出身草莽，平日最厌烦繁琐礼数。可眼下昔日并肩打天下的武将们，每次饮酒庆功便争抢功劳、醉后狂呼，甚至拔出佩剑砍削宫殿木柱。君主皱着眉头又怒又恼，却怕动用重典寒了功臣的心，转身问你这名投诚来的儒生该怎么收拾场面。",
+          "omens": [
+            {
+              "title": "君主厌繁琐但更厌失控",
+              "detail": "他刚刚坐稳龙椅，武将们把大殿当成军营酒肆，已直接冒犯了新秩序的威严，他急需一套既体面又好执行的规矩。"
+            },
+            {
+              "title": "军中旧部对酸腐旧礼本就反感",
+              "detail": "若照搬古书里那套动辄三跪九叩、繁复耗时的礼仪，不仅武将们群起抗拒，连君主自己也会先嫌麻烦。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "直言武将醉酒砍柱形同谋逆，请立刻依军法斩首示众以震慑百官",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": -25,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "杀戮功臣立威太猛，新朝未稳先掀军心震荡",
+                "outcome": "君主脸色立刻沉了下来，挥手打断了你的话：“天下才定几天，我就因为喝醉酒砍柱子杀老兄弟？”众将听说后更是暗自警惕，君主很快将你打发离京。",
+                "opponent_reaction": "他要的是让功臣心服口服地低头，而不是把打江山的班底逼成死敌。",
+                "analysis": "刚结束大战的新政权最忌讳无必要地诛杀元勋，将礼仪失范直接定性为谋逆会激起连锁恐慌。",
+                "hidden_cost": "即便勉强执行，也会让功臣集团迅速抱团自保。",
+                "brief_comment": "用斩首处理酒后失仪，把秩序问题激化成政治清洗。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "请按古籍原典恢复最完备的繁复朝仪，逼君臣逐日背诵礼法条文",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -25,
+                "restraint": 10,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "泥古不化碰上实用派君主，方案当场被否决",
+                "outcome": "你洋洋洒洒列出一百多条古礼细则，君主听了一半便不耐烦地摆手：“这东西连我自己都学不会，怎么管那帮大老粗？”",
+                "opponent_reaction": "他只在意“能不能立刻管住殿上秩序”，对恢复上古排场毫无兴趣。",
+                "analysis": "制度设计脱离使用者的接受度，再正统也会被束之高阁。",
+                "hidden_cost": "暴露了你不懂变通的书生气，白白浪费一次进言机会。",
+                "brief_comment": "照搬繁复古礼，脱离草莽君主的实际承受度。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "建议把宫中酒宴改为分批赐酒，让武将各自留营饮酒免生口角",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": 15,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "避开了当场冲突，却没解决君主缺乏尊严的根子",
+                "outcome": "君主点头觉得暂时省心，可不到半年，朝会无序、功臣倨傲的毛病依旧如故，甚至连新降的地方官也开始轻慢朝廷。",
+                "opponent_reaction": "他暂时接受了消极回避，却仍渴望真正能让百官敬畏的仪式感。",
+                "analysis": "取消聚集只能降低摩擦概率，无法建立“君尊臣卑”的常态政治秩序。",
+                "hidden_cost": "朝廷失去了借大朝会统一军心、宣示权威的关键场域。",
+                "brief_comment": "只做隔离降温，没帮新君建立真正的朝堂威仪。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "称礼仪须顺应时势，愿采古制糅合现行规矩拟出简便易行的朝仪",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 20,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "化繁为简定出可执行朝仪，让君主首尝为尊滋味",
+                "outcome": "你顺着君主的心思说：“古礼各朝本有损益，眼下不必照搬旧书，臣愿摘取古制精要，合着本朝规矩定一套简便易学的朝仪。”新君大喜，立刻让你带着弟子在野外拉起绳索、插上茅草排练一月。次年大殿行礼时，百官屏息按序进退，无一人敢喧哗失态。君主退朝后长叹：“我今天才知道做皇帝有多尊贵！”",
+                "opponent_reaction": "简便且威严的仪式既没折磨他背书，又瞬间把桀骜武将驯服成了规矩臣子。",
+                "analysis": "制度落地的秘诀是“贴合当下权力需求并降低执行成本”。先说清不必泥古，再把君威具象为可排练的动作秩序，双方各得所需。",
+                "hidden_cost": "你虽被重用并执掌礼官，但同门清高儒生却暗骂你迎合世俗、败坏古礼；同时君权礼法一旦定型，功臣与君主的平等情分也彻底终结。",
+                "brief_comment": "顺势简化的朝仪既落地管人，又帮草莽君主确立了威仪。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "先替众武将辩解称这是真性情流露，劝君主再忍几年自然会收敛",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": 10,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "误判君主底线，拿和稀泥回应失控危机",
+                "outcome": "君主冷哼一声：“等你说的几年过去，这大殿怕是都不姓我的了。”你这番息事宁人的言辞反而让他觉得你根本靠不住。",
+                "opponent_reaction": "他对部下骄横已忍到边缘，最不想听的便是继续纵容。",
+                "analysis": "当上位者主动询问“怎么管”时，说明他已下定决心要约束部下，此时劝忍只会踩空节奏。",
+                "hidden_cost": "失了君主信任，还令骄将们误以为朝廷软弱可欺。",
+                "brief_comment": "君主已嫌失控时仍劝忍耐，明显看反了风向。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "请设专门酒监侍立席间，谁先喧哗拔剑便立刻当场罚俸降爵",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 15,
+                "restraint": -5,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "只有事后惩罚没有事前程序，酒席反而变成对抗",
+                "outcome": "几名功臣当晚故意在酒桌上顶撞酒监，反而闹得场面更加尴尬。君主不得不亲自出面打圆场，罚也不是、放也不是。",
+                "opponent_reaction": "粗暴罚款把原本可以靠气氛和流程规避的冲突，变成了脸面硬碰硬。",
+                "analysis": "秩序最好的支撑是让人在庄重流程中不敢越界，而不是等他越界后再由小官出面罚钱。",
+                "hidden_cost": "酒监沦为武将泄愤靶子，君主权威被反复消耗。",
+                "brief_comment": "重罚无程序支撑，易激起武将当众较劲抗法。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《史记·刘敬叔孙通列传》",
+        "era_and_figure": "西汉初年（公元前 200 年前后）· 叔孙通与刘邦",
+        "event_name": "叔孙通定汉朝仪",
+        "original_quote": "夫儒者难与进取，可与守成。臣愿征鲁诸生，与臣弟子共起朝仪……益尊，竟朝置酒，无敢讙哗失礼者。于是高帝曰：“吾乃今日知为皇帝之贵也。”",
+        "historical_truth": "汉高祖刘邦初定天下时，群臣饮酒争功，醉后妄呼甚至拔剑击柱。叔孙通抓住刘邦讨厌繁琐又迫切需要树立皇威的心理，提出“五帝异乐，三王不同礼”，糅合古礼与秦仪制定简便易行的汉朝仪，野外习仪一月后在长乐宫奏效，刘邦由此拜叔孙通为太常。"
+      }
+    },
+    {
+      "id": "sc_38_zhaochongguo_tuntian",
+      "code": "38",
+      "title": "老将缓兵",
+      "type": "single_decision",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "单次博弈 · 行为抉择",
+          "situation": "西北边陲部落叛乱，朝廷命你这名年过七旬的老将领军平叛。抵达前线后，你发现敌众我寡、地形险要，但部落内部彼此猜忌。此时京城不断发来加急公文，催你立刻出击决战、速战速决，朝中许多大臣也附和着指责你胆怯畏战、耗费军饷。",
+          "omens": [
+            {
+              "title": "敌军依赖牧草与冬储，久耗必内裂",
+              "detail": "对方是松散部落联盟，各部只贪眼前抢掠；只要切断肥美水草地、逼其长期困守荒山，部众很快就会怨声载道。"
+            },
+            {
+              "title": "朝廷嫌的不是时间，而是天文数字的运粮开销",
+              "detail": "前线远离腹地，骑兵大军每日粮草运费极高；一旦拿出一套不用死拼又省钱的方案，君主态度就能扭转。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "顺应朝廷催战旨意立刻挥师深入险境，趁敌未合围强行决战",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -20,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "贸然深入中了敌军地形优势，胜负难料伤亡惨重",
+                "outcome": "大军钻进沟壑纵横的荒山，补给线被轻骑反复袭扰，虽勉强打胜几场小仗却死伤惨重，敌主力趁机退往深山继续袭边。",
+                "opponent_reaction": "游牧联盟最擅长的便是诱敌深入、拖垮粮道，你正好撞进他们节奏。",
+                "analysis": "把政治压力直接转化为战术冒进，是用士兵性命去替后方大臣的焦躁买单。",
+                "hidden_cost": "折损精锐后边防更空虚，朝廷反而还要追加更多军费。",
+                "brief_comment": "迎合催战急令贸然浪战，容易正中敌方游击陷阱。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "奏请撤回大部分野战步骑，仅留万余兵力就地开垦筑堡持久困敌",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 25,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "以屯垦账本瓦解朝中质疑，低成本逼敌内部分裂投降",
+                "outcome": "你顶住连番斥责，连上三道奏疏算细账：撤回大批骑兵立刻省下巨额运粮费，留一万余名士卒在肥美谷地筑堡耕作，平时务农、战时守险，一边切断敌方牧场，一边离间观望部落。朝廷大臣从反对逐渐转为沉默赞同，最终准奏。数月后叛部粮草断绝、内讧杀首，未打一场惨烈大会战便全面平定。",
+                "opponent_reaction": "敌人眼看肥美牧场被永久占领、却啃不动坚固营堡，内部联盟立刻土崩瓦解。",
+                "analysis": "当你面对“后方催速胜”与“前线宜久困”的冲突时，空讲军事道理很难说服文官；把持久战翻译成「立刻能省多少军饷、带来多少长期产出的财政账」，才是打通决策层的钥匙。",
+                "hidden_cost": "接连抗拒催战险些令你背上抗命之罪，家族与副将承受了极大政治风险；且边地长期驻兵屯垦也意味着军费尾项数年内难以彻底清零。",
+                "brief_comment": "用省钱屯垦的财政账说服朝廷，不动血战便瓦解敌盟。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "立即遣使重金贿赂敌营首领，许诺划出一块牧地换其暂时退兵",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 10,
+                "restraint": 15,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "割牧地求和只会喂大胃口，来年秋高照样南侵",
+                "outcome": "首领收了钱帛后退兵数十里，可没过半年，邻近几个原本观望的小部落见闹事有好处，反而结伙前来索要更多赏赐。",
+                "opponent_reaction": "没有武力压制与生存挤压的收买，会被松散部落视为软弱可欺的信号。",
+                "analysis": "边疆议和必须建立在“不降就没法过冬”的现实压力之上，否则赏赐只是变相资助下一次掠夺。",
+                "hidden_cost": "朝廷背上损财失地的恶评，你个人声望也彻底受损。",
+                "brief_comment": "只花钱割地却不施压，容易引来更多部落效仿敲诈。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "按兵不动却不上奏详细方案，只回复称兵机难测请朝廷静候捷报",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": 5,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "信息黑箱激怒君主与言官，主帅极易被临阵撤换",
+                "outcome": "后方不知你葫芦里卖什么药，只看到每天烧掉海量军粮却毫无战果。两个月后，朝廷派来强硬监军夺去部分指挥权，局面彻底失控。",
+                "opponent_reaction": "沉默与敷衍在高压朝堂上，会被直接翻译成“畏敌拥兵、故意养寇”。",
+                "analysis": "抗命缓战的前提是极致的透明度——必须用数据和利害推演证明你是在解决问题，而不是拖延问题。",
+                "hidden_cost": "一旦被临阵换将，前期所有战略布局都会前功尽弃。",
+                "brief_comment": "只拖延不交方案，极易被后方疑心养寇并遭换将。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "先将骑兵拆成小股夜袭边缘部落，凑几颗首级回朝交差换取喘息",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 15,
+                "restraint": -10,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "虽暂时堵住京城批评，却激怒原本摇摆的部落",
+                "outcome": "你送回几十颗首级后朝廷暂时安静了下来，但被误袭的中立小部落从此心生怨恨，转头倒向主战首领，边乱拖得更久。",
+                "opponent_reaction": "为了交差而挑软柿子捏，等于亲手替敌人完成了内部动员。",
+                "analysis": "局部刷战功看似聪明，实则破坏了“分化瓦解、孤立元凶”的核心战略目标。",
+                "hidden_cost": "平叛周期被人为拉长，军中还染上冒功虚报的歪风。",
+                "brief_comment": "袭击边缘部落凑首级交差，反而把观望者逼成敌人。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "上表自请辞去帅印回京待罪，另举年轻将领领军速战以示清白",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -20,
+                "restraint": 10,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "全身而退保了晚节，却把前线大局推给急功近利者",
+                "outcome": "君主虽慰留了一番，但顺水推舟启用激进少壮派接手。新帅急于立功贸然出塞，结果中伏损失惨重，边患反而闹得更大。",
+                "opponent_reaction": "少壮派上台正中敌军下怀，原本稳健的防线迅速出现漏洞。",
+                "analysis": "资深统帅负气交权看似干净，实则放弃了手中最后一道理性的防火墙。",
+                "hidden_cost": "国家多付出了数倍伤亡和财力代价。",
+                "brief_comment": "遇压即辞保了自身名声，却让前线落入激进者之手。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《汉书·赵充国传》",
+        "era_and_figure": "西汉宣帝时期（公元前 61 年）· 赵充国与汉宣帝",
+        "event_name": "赵充国金城屯田",
+        "original_quote": "臣闻帝王之兵，以全取胜，是以贵谋而贱战。战而百胜，非善之善者也……臣谨条不出兵留田便宜十二事。",
+        "historical_truth": "七十六岁的赵充国受命平定先零羌，力拒汉宣帝与朝臣多次催战，坚持“罢骑兵、留屯田”策略，并连上“留田便宜十二事”详算成本与地利。最终羌人因失去肥美牧场而内裂投降，赵充国几乎不战而胜，开创汉代大规模边塞屯田典范。"
+      }
+    },
+    {
+      "id": "sc_39_jian_wudi",
+      "code": "39",
+      "title": "殿前讥讽",
+      "type": "micro_probe",
+      "familiarity": "semi_known",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "微观试探 · 言语应答",
+          "situation": "年轻有为的君主刚刚召开盛大朝会，兴致勃勃地向群臣宣示自己要效法上古圣王，推行仁义教化、广招贤才，语气中满是得意。就在全场群臣齐声颂扬圣明之时，你这位向来耿直敢言的老臣却被君主特意点名表态——而你心里清楚，他私下正大兴土木、扩充军备、重用酷吏。",
+          "omens": [
+            {
+              "title": "君主此刻正陶醉在“仁圣之名”里",
+              "detail": "他内心渴望外有圣王美名，内有强硬实权；若戳穿这一层窗户纸，势必当众狠狠刺痛他的虚荣心。"
+            },
+            {
+              "title": "君主虽急躁好胜，却尚未到彻底堵嘴的地步",
+              "detail": "他还愿意维持尊崇敢言直臣的姿容，但你若说得太难听，今后肯定很难再进入核心决策圈。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "顺势颂扬君主志向高远，再悄悄上疏建议减少明年几处宫苑修缮",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 20,
+                "restraint": 25,
+                "decisiveness": 0
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "既保全自身前途，又留出一丝缓和纠偏空间",
+                "outcome": "君主脸上笑意更浓，散朝后看了你的密疏，虽未全部采纳，却也勉强叫停了一处偏殿工程，没有当众翻脸。",
+                "opponent_reaction": "你顾全了他公开的帝王颜面，私下提醒他也能勉强听进几句。",
+                "analysis": "给上位者留出体面再提具体小切口，是体制内劝谏成本最低的沟通路径。",
+                "hidden_cost": "未能从根本上警醒他的执政路线，政策依旧迅速滑向穷兵黩武与严刑峻法。",
+                "brief_comment": "顾全颜面暗中劝止，稳妥却难以触动君主深层欲望。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "当众直言君主内心欲望太多却只在表面讲仁义，怎能效法上古圣王",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -25,
+                "decisiveness": 30
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "一语刺穿虚伪面具震慑全殿，代价是从此被边缘化",
+                "outcome": "满殿颂声戛然而止，你冷冷答道：“陛下内心欲望极多，却只在表面推行仁义，这怎么可能效法上古圣王呢？”君主脸色骤变、愤然拂袖罢朝，事后怒斥：“此人愚蠢狂妄到极点！”但他冷静后并未杀你，反而私下感叹只有你在朝堂上不敢轻忽；只是从此之后，你再难进入中枢要职。",
+                "opponent_reaction": "这句话精准戳中了他最大的矛盾，虽暴怒却也不得不在心里对你的胆魄存有一分敬畏。",
+                "analysis": "极致直谏是一种高风险的身份定位：它换不来升官和即刻改制，却能在满朝阿谀之中立下“不可收买”的标杆，让君主在独断前心存一丝忌惮。",
+                "hidden_cost": "直接断送了自身仕途升迁路径，往后多年只能被外放或闲置，眼睁睁看着酷吏与宠臣当道。",
+                "brief_comment": "一句刺破圣王外衣，立住了直臣标杆却断了中枢仕途。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "低头沉默不语，待君主再三追问才称自己愚钝不知如何评价盛事",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": 15,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "既不颂圣又不直谏，消极抵触反而让人厌烦",
+                "outcome": "君主见你装傻充愣，脸色微冷，转头就夸奖了旁边抢话捧场的年轻臣子。你在群臣眼里的直臣分量也悄然缩水。",
+                "opponent_reaction": "沉默不附和仍是不给面子，却又显得畏缩没担当。",
+                "analysis": "在全殿众目睽睽被点名时，装聋作哑既拿不到谄媚红利，又丢掉了敢言资本。",
+                "hidden_cost": "两头不讨好，逐渐沦为朝堂上的透明人。",
+                "brief_comment": "被点名时沉默推诿，既惹主上不快又失直臣声望。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "随大流称赞君主英明果断，并当场举荐几位擅理财的大臣辅佐新政",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 15,
+                "restraint": 20,
+                "decisiveness": -5
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "顺水推舟迎合圣意，虽得短暂恩宠却助长苛政",
+                "outcome": "君主颇为受用，笑眯眯地赏了你匹锦缎。可你所荐之人迅速加征赋税迎合开边，几年后民间怨声四起，你的名声也被拖累。",
+                "opponent_reaction": "他看穿你不过是另一个懂规矩的顺从臣子，从此只把你当捧场工具。",
+                "analysis": "一旦放弃独立判断加入合谋，你就失去了在君主眼中的稀缺价值。",
+                "hidden_cost": "个人清誉受损，且未来政策失误时极易被拉出来背锅。",
+                "brief_comment": "放弃立场迎合颂圣，沦为平庸捧场者还背负苛政骂名。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "援引古籍列举亡国君主耗尽民力的旧例，隐晦敲打当前铺张开销",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 10,
+                "restraint": 10,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "借古讽今留了余地，但被君主轻描淡写挡了回去",
+                "outcome": "君主挑眉一笑：“朕岂会比肩末代昏君？爱卿未免多虑了。”众人跟着哈哈一笑，气氛尴尬地滑了过去。",
+                "opponent_reaction": "只要你不点破他本人的矛盾，他就能顺手把古训当成别人家的故事。",
+                "analysis": "隐喻式劝谏在公开场合容易被上位者用玩笑消解，真正有效的警示往往需要精准的边界。",
+                "hidden_cost": "未能产生震动效果，君主心里却依然记下了你不合时宜的扫兴。",
+                "brief_comment": "借古讽今易被轻松化解，难触及当事人核心痛点。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "直接点名弹劾几位在场酷吏，称只要立刻罢免他们便是真正仁政",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": -15,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "把矛头对准君主白手套，反替上位者背下仇恨",
+                "outcome": "酷吏当场反咬你嫉贤妒能、阻挠新政。君主顺水推舟说“用人各有长短”，既护住了手里好用的刀子，又把矛盾转化成臣子互撕。",
+                "opponent_reaction": "他清楚酷吏只是自己的执行工具，打狗而不看主人反而让他恼火。",
+                "analysis": "朝堂上许多“坏人”其实是上位者意志的投影；只弹劾执行者而不指出源头欲望，极易陷进无休止的党争。",
+                "hidden_cost": "瞬间竖起一群狠毒政敌，日后随时可能遭到构陷。",
+                "brief_comment": "只打执行工具不点源头，易沦为大臣之间的派系互撕。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《史记·汲郑列传》",
+        "era_and_figure": "西汉武帝时期 · 汲黯与汉武帝",
+        "event_name": "汲黯面折武帝",
+        "original_quote": "陛下内多欲而外施仁义，奈何欲效唐虞之治乎！上默然，怒，变色而罢朝。公卿皆为黯惧。",
+        "historical_truth": "汉武帝表面崇儒标榜效法尧舜，实则开边征伐、大兴土木、任用酷吏。汲黯在大朝会上当众直言“内多欲而外施仁义”，令武帝暴怒罢朝，骂其“甚矣，汲黯之戆也”。但武帝终未杀他，反而在心底忌惮敬重，只是再未重用他入主中枢。"
+      }
+    },
+    {
+      "id": "sc_40_jiayi_zhian",
+      "code": "40",
+      "title": "封王尾大",
+      "type": "single_decision",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "单次博弈 · 行为抉择",
+          "situation": "国家承平二十余年，看似一派祥和，但你却看出最大隐患：先帝分封的同姓王爷们坐拥半壁江山，自己铸币、征税、任命属官，年轻一代的王爷越来越不服中央节制，迟早要掀起叛乱。然而朝廷元老多半图安稳，君主也顾忌亲情与动荡，不敢直接动刀削地。",
+          "omens": [
+            {
+              "title": "硬削领地会逼所有王爷联合造反",
+              "detail": "如果中央发出一纸削地令，哪怕原本老实安分的王爷也会因为兔死狐悲，被逼着跟野心家绑在同一辆战车上。"
+            },
+            {
+              "title": "王爷们的庶子们其实极度渴望独立封地",
+              "detail": "按旧规只有嫡长子能继承整片王国，其余兄弟只能沦为平庸闲人，若给他们另行分封的机会，阻力会变成助力。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "力劝君主立刻发布严令硬削各王国半数郡县，敢抗命者即刻发兵讨伐",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -5,
+                "restraint": -25,
+                "decisiveness": 25
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "急躁强削触发诸王兔死狐悲，逼出联合大叛乱",
+                "outcome": "诏书一出，原本心怀二意的几大强王立刻打着“清君侧、除奸臣”的旗号联兵反叛。国家瞬间陷入残酷内战，朝廷为了平息众怒险些把你当作替罪羊推出去。",
+                "opponent_reaction": "被逼到墙角的既得利益集团，最容易在恐惧中达成高度团结。",
+                "analysis": "当中央压倒性武力优势尚未形成时，正面硬夺存量蛋糕会把温和派一起推向死敌阵营。",
+                "hidden_cost": "哪怕最终艰难平叛，民生与国力也会遭受重创。",
+                "brief_comment": "正面硬削存量地盘，把各路诸侯逼成抱团反叛的死敌。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "上疏提议广封诸王子弟分拆大国，借血缘传承让各封地自然越分越小",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 25,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "化强敌为众多小藩，不流血实现软着陆拆解",
+                "outcome": "你向君主献策：“要让天下长治久安，莫过于多立诸侯而削弱各自实力。把大王国拆给王爷的众子孙，每代分封一次，大国便自然化为数十小国，中央反倒高枕无忧。”这一构想既顺了王室亲情，又精准迎合了诸王庶子的私心。君主深以为然，虽受限于元老阻力未能一步到位，却为后世彻底解决藩王尾大不掉奠定了蓝图。",
+                "opponent_reaction": "老王爷嘴上难拒绝“恩及子孙”的好意，庶子们更是欢天喜地等着分家独立。",
+                "analysis": "最高明的制度改革从不强拆利益，而是引入新的受益者（诸侯庶子），让既得利益集团从内部自发瓦解。这正是“众建诸侯而少其力”的底层逻辑。",
+                "hidden_cost": "改革见效需要数代传承，短期内无法阻止心急如焚的野心强王作乱；而你这位提出超前蓝图的年轻谋士，也因过于锐利遭守旧元老排挤外放。",
+                "brief_comment": "借分封子弟内部瓦解大国，以时间换无血削藩。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "建议暂维持现状不作触动，只靠君主岁时厚赐礼金感化诸王效忠",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": 15,
+                "decisiveness": -20
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "拖延只会把小患养大，待新君年少时隐患必然爆发",
+                "outcome": "元老们纷纷称赞你老成持重，表面太平又维持了十几年。但诸王趁机囤粮练兵、铸币招贤，羽翼愈发丰满，只等一场政局动荡便会掀桌。",
+                "opponent_reaction": "诸王表面恭顺谢恩，私下愈发认定中央不敢触碰他们的底盘。",
+                "analysis": "结构性风险不会随时间自己消失，只会随着实力消长不断提高日后的爆破成本。",
+                "hidden_cost": "把本可低成本拆解的难题，原封不动留给了下一代君主。",
+                "brief_comment": "用厚赐换表面太平，只会把藩镇隐患养到失控。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "暗中派遣刺客离间各大强王，挑拨其兄弟父子自相残杀削弱实力",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": -15,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "阴谋败露反失道义，给诸王递上起兵讨逆的绝佳借口",
+                "outcome": "一名刺客失手被擒并供出京城指使，各路诸侯群情激愤，打着保卫宗室血脉的旗号联名发难。朝廷陷入极度被动的信任危机。",
+                "opponent_reaction": "一旦中央动用见不得光的暗杀手段，再老实的王爷也会人人自危。",
+                "analysis": "治理庞大政治结构的根基是透明可预期的制度规则，暗杀和挑拨既难持久，一旦穿帮便满盘皆输。",
+                "hidden_cost": "严重透支皇室内部互信，激化所有地方势力。",
+                "brief_comment": "靠暗杀挑拨解决结构隐患，败露即引爆全局危机。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "仅严禁诸侯自行铸币与招揽宾客，暂不改动其现有封地大小与兵权",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 15,
+                "restraint": 10,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "收紧部分财源规矩，但未拆解核心土地与兵权威胁",
+                "outcome": "诸侯们阳奉阴违，私下仍借冶铁煮盐聚敛财富，地方豪强也继续往王府聚拢。虽然比放任略强，却仍治标不治本。",
+                "opponent_reaction": "只要地盘和人口还在手里，中央一道经济禁令很难真正卡死地方。",
+                "analysis": "缺乏行政与领土拆解配套，单靠禁令管不住拥有独立治权的半独立王国。",
+                "hidden_cost": "增加了中央监管摩擦，反令诸侯提前加强戒备。",
+                "brief_comment": "仅禁私铸未拆地盘，地方仍可绕道积蓄实力。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "劝君主将各王国名将重臣全部高薪挖回京城任职，掏空其辅佐班底",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 15,
+                "restraint": 15,
+                "decisiveness": 0
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "略微稀释了地方人才，却无法阻止野心王爷另招死士",
+                "outcome": "一批循规蹈矩的文臣欢欢喜喜调回中央，但王爷们转身便从江湖游侠和地方豪强中网罗了更激进的幕僚，朝廷对王府实情的了解反而更少了。",
+                "opponent_reaction": "挖走温和派谋士，有时反而加速了地方集团的极端化。",
+                "analysis": "人才流动只能辅助制衡，不能替代对领土规模和继承规则的根本重构。",
+                "hidden_cost": "中央失去安插在诸王身边的稳健缓冲层。",
+                "brief_comment": "挖走旧臣难以掏空王府，反而容易激进派补位。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《汉书·贾谊传》",
+        "era_and_figure": "西汉文帝时期 · 贾谊",
+        "event_name": "贾谊《治安策》众建诸侯",
+        "original_quote": "欲天下之治安，莫若众建诸侯而少其力。力少则易使以义，国小则亡邪心。令海内之势，如身之使臂，臂之使指，莫不制从。",
+        "historical_truth": "贾谊在汉文帝时期便洞察同姓诸侯王尾大不掉的隐患，提出“众建诸侯而少其力”，主张将大国分封给诸王众多子嗣，化整为零。此策后被主父偃发展为著名的“推恩令”，在汉武帝时期不流血彻底瓦解诸侯威胁。"
+      }
+    },
+    {
+      "id": "sc_41_tianqianqiu_prince",
+      "code": "41",
+      "title": "暮年疑案",
+      "type": "micro_probe",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "微观试探 · 言语应答",
+          "situation": "年迈的君主前不久因奸人挑拨，误信太子行巫术谋反，逼得太子起兵自卫、最终兵败身死。如今案情逐渐水落石出，太子其实是冤死的，满朝文武却噤若寒蝉——谁也不敢先开口提这件事，生怕触怒老君主最后的尊严与愧疚。你只是个负责看守先帝陵寝的普通小官，偶然得到了上书直言的机会。",
+          "omens": [
+            {
+              "title": "老君主心里其实已经后悔，只缺一个体面台阶",
+              "detail": "他若真想彻底盖棺定论，就不会容许案卷还留着疑点；可如果直接指责他昏庸杀子，他的帝王自尊绝不会答应。"
+            },
+            {
+              "title": "高深法理争辩会触发他的逆反防备",
+              "detail": "此时长篇大论弹劾执政大臣或追责君主，都会让他立刻退回“维护皇权威严”的防御姿态。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "借梦中白发老翁之口上书，称子盗父兵至多罚鞭刑，何况太子冤死",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 25,
+                "restraint": 25,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "以极简情理与托梦台阶破冰，一举解开君主死结",
+                "outcome": "你没有指责君主半分，也没有扯出满朝派系，只在奏疏里质朴写道：“臣梦见一位白发老翁托言：‘儿子偷拿父亲的兵器，按罪不过鞭打一顿；天子之子误杀了人，又算什么大罪呢？’”老君主看罢恍然大悟，积压已久的内疚瞬间找到出口，当场感叹：“这正是先帝在梦里醒悟于我啊！”不久便族灭当年诬陷者，并立思子之台追悔。",
+                "opponent_reaction": "他最需要的是一个“不伤帝王体面却能表达忏悔”的出口，托梦老翁刚好替他兜住了面子。",
+                "analysis": "当上位者犯下无法挽回的家族大错时，讲证据讲律法只会让他更防御；把复杂政治冤案还原成「父子人情常理」，再披上一层神秘台阶，才是直击软肋的破冰术。",
+                "hidden_cost": "你虽因此一举飞黄腾达、破格连升直到宰相高位，但朝中不少深谙律法的重臣也暗讽你不过靠巧言梦呓取宠，缺少真正的治国实绩。",
+                "brief_comment": "借梦境将政治死案还原成父子常情，刚好递出悔过台阶。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "罗列十条确凿人证物证，要求立刻重审全案并严惩逼死太子的主官",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -5,
+                "restraint": -15,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "步步紧逼追责到底，反而逼老君主捂紧盖子护尊严",
+                "outcome": "君主看着你铁证如山的奏疏脸色铁青——追责到底最终一定会追到他本人头上。他冷冷将奏疏留中不发，不久便寻了个小错将你罢官下狱。",
+                "opponent_reaction": "承认被小官的证据钉在耻辱柱上，远比默默认栽更让他难受。",
+                "analysis": "在皇权体系里，替最高权力者翻案必须由他“主动圣明醒悟”，绝不能由下属拿着铁证把他押上审判席。",
+                "hidden_cost": "连累一批曾与太子交好的官员再次受牵连。",
+                "brief_comment": "铁证逼宫式追责，反而迫使老君主锁死案卷护颜面。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "大谈天地灾异频发皆因冤气未散，劝君主大赦天下并祭祀祈福消灾",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": 15,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "借天象隐晦劝悔，虽无大害却缺乏戳心一击",
+                "outcome": "君主听出了你的意思，勉强降旨举行了一场祭祀仪式，但对太子冤情和诬陷奸臣仍未明确表态，满朝疑云未消。",
+                "opponent_reaction": "泛泛的灾异预警谁都能解释，不足以融化他对父子悲剧的心结。",
+                "analysis": "空洞套用祥瑞灾异公式，缺少“儿子拿了父亲兵器”这样直抵人心的生活化类比。",
+                "hidden_cost": "错过了让冤案公开昭雪的最佳时机。",
+                "brief_comment": "灾异套话太过笼统，未能真正打动老君主愧疚之心。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "上书狠狠斥责已故太子不孝妄动刀兵，同时附带赞美君主执法无私",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -20,
+                "restraint": 10,
+                "decisiveness": -5
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "踩反君主悔意节奏，伤口撒盐反招灭顶之灾",
+                "outcome": "君主此时正为失子痛悔不已，读到你还在往死者身上泼脏水，怒火瞬间爆发：“你也配议论我儿！”当即下令重责免职。",
+                "opponent_reaction": "误以为君主想找人帮自己骂儿子，结果精准撞在老父亲的悔恨枪口上。",
+                "analysis": "读懂高位者的情绪变化比读懂律法更要命——当他已转向后悔时，再替他的旧错辩护就是自寻死路。",
+                "hidden_cost": "彻底背上落井下石的小人恶名。",
+                "brief_comment": "君主已追悔时仍痛骂太子，完全踩反了情绪风向。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "绕开太子冤情不提，只建议立刻厚葬宫中受牵连的无辜侍从稳人心",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 10,
+                "restraint": 20,
+                "decisiveness": -5
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "小心翼翼安抚边缘受害者，但未触及核心死结",
+                "outcome": "君主默许了厚葬侍从的请求，民间流言略有收敛，但朝堂上下真正的恐惧和压抑并未解除。",
+                "opponent_reaction": "小修小补虽然稳妥，却没有帮他解开夜不能寐的心魔。",
+                "analysis": "核心矛盾如果不公开翻篇，零敲碎打的善后很难重建政治互信。",
+                "hidden_cost": "你本人也仍旧停留在冷门小官位置无人留意。",
+                "brief_comment": "只顾安抚边缘人物，绕开了真正待解的皇室心结。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "建议立刻召集全体宗室与外戚公开议论此事，由众人共同劝君追悔",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": -10,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "人多嘴杂把私密忏悔变成逼宫大戏，君主必生猜忌",
+                "outcome": "老君主最忌讳皇族宗亲趁他暮年抱团施压，听到风声立刻下令严禁私议此案，不仅冤案没翻，好几位宗室还被连累申斥。",
+                "opponent_reaction": "单独上书是忠臣私语，串联宗室施压就是政治胁迫。",
+                "analysis": "给上位者台阶只能一对一悄悄递过去，一旦变成公开联名施压，性质就会彻底变味。",
+                "hidden_cost": "原本快要松动的悔改窗口被警觉心态重新关闭。",
+                "brief_comment": "串联宗室集体劝悔，把私下台阶变成了公开逼宫。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《汉书·车千秋传》",
+        "era_and_figure": "西汉武帝晚年（公元前 89 年）· 田千秋与汉武帝",
+        "event_name": "田千秋一言悟武帝",
+        "original_quote": "子弄父兵，罪当笞；天子之子过误杀人，当何罢哉！臣尝梦见一白头翁教臣言。",
+        "historical_truth": "巫蛊之祸后汉武帝已生悔意，但群臣无人敢言。高寝郎田千秋上急变书，巧妙借“白头翁托梦”将太子之祸还原为父子人情常理，正中武帝寻求台阶的心思。武帝大悟，立刻族灭诬陷者江充，建“思子宫”及“归来望思之台”，并将田千秋破格提拔为大鸿胪，数月后拜为丞相。"
+      }
+    },
+    {
+      "id": "sc_42_banchao_shanshan",
+      "code": "42",
+      "title": "使馆换脸",
+      "type": "single_decision",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "单次博弈 · 行为抉择",
+          "situation": "你仅率三十六名随从奉命出使西北荒漠中的绿洲小国。起初国王对你极为礼遇，但这两天他突然变得冷淡疏远、连见都不太肯见。你设法套出情报：北方游牧强国的使者刚巧也住进了这座城里，国王正摇摆不定，盘算着是继续偏向你，还是干脆把你们全绑了送给北方强国邀功。",
+          "omens": [
+            {
+              "title": "三十六人对敌使百余人，正面耗下去必被灭口",
+              "detail": "对方兵力远多于你，国王一旦拍板倒向北强，天亮后你们连逃出城门的机会都没有。"
+            },
+            {
+              "title": "北强使者住处疏于戒备，且国王本性畏强",
+              "detail": "国王并不效忠谁，只屈服于当下表现得更狠、更敢下注的那一方；此刻黑夜起风，正是一击翻盘的窗口。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "连夜收拾行装悄悄翻出城墙逃回边塞，先保住三十六人性命再请大军",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": 15,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "虽保住眼下小命，却让整条边疆商道彻底倒向北强",
+                "outcome": "你狼狈逃回本国边塞，小国国王见你胆怯逃走，次日便欢欢喜喜向北方强国宣誓效忠。此后周边数国纷纷效仿，朝廷不得不花费十倍兵力重开西路。",
+                "opponent_reaction": "你一逃，恰恰替国王省去了下注的犹豫。",
+                "analysis": "小国倒戈从来只看眼前谁更敢拼、谁能立刻震慑住他；你主动退缩等于拱手交出筹码。",
+                "hidden_cost": "自身也因失职无功被朝廷斥责闲置。",
+                "brief_comment": "不战先逃保了性命，却亲手把摇摆小国推向敌阵。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "趁天亮前求见国王痛陈大义，答应回国奏请加倍赏赐换他绑了敌使",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -5,
+                "restraint": 10,
+                "decisiveness": -5
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "毫无威慑力的空头许诺，反而催促国王提前动手卖人",
+                "outcome": "国王听完微笑着让你先回驿馆休息，转头就把你知情的消息告诉了北强使者。当夜驿馆便被重兵包围，三十六人全军覆没。",
+                "opponent_reaction": "面对门外虎视眈眈的强邻使者，远在千里之外的赏赐毫无分量。",
+                "analysis": "把自身生死交到摇摆不定的弱小投机者手里，还暴露了你已知情的底牌，无异于催他灭口。",
+                "hidden_cost": "白白暴露情报并错失了先手奇袭的唯一黑夜。",
+                "brief_comment": "把性命押在投机小王的道义上，等于主动催他灭口。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "借大风黑夜率随从奇袭敌使营帐，斩尽敌使并持首级天明面见国王",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 25,
+                "restraint": -10,
+                "decisiveness": 30
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "绝境先手摧毁对手筹码，以极小兵力瞬间逆转小国站队",
+                "outcome": "你连夜激起三十六名随从的血性，趁狂风放火奇袭北强使者大营。黑夜烟火中敌方以为遭大军围剿，瞬间大乱溃败，被你们悉数斩杀。天明你提着敌使首级站到国王面前，整座王宫震惊失色，国王立刻改口效忠并送出王子作人质。",
+                "opponent_reaction": "面对敢在异国都城一夜全歼百人敌营的狠角色，畏强小王瞬间放弃了任何骑墙幻想。",
+                "analysis": "当你身处孤立绝境且退路已绝时，唯一能改写强弱天平的办法，是在对方做出决定之前直接消灭他的另一张牌——让原本摇摆的第三方没得可选。",
+                "hidden_cost": "这一步赌命极险，一旦风向突变或敌营提前戒备，三十六人将无一生还；且彻底激怒北方强国后，你往后数十年都只能以孤军驻扎在危机四伏的荒漠边缘。",
+                "brief_comment": "黑夜奇袭掀翻对方筹码，让摇摆国王再无骑墙余地。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "派人假扮商队偷偷前往敌使营外散播谣言，称本国大军已逼近城外",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 15,
+                "restraint": 15,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "空城流言撑不过两日，派斥候一探便会彻底穿帮",
+                "outcome": "北强使者起初略显紧张，但立刻派出快马出城探查五十里，很快发现根本没有援军。敌方瞬间看穿你们虚张声势，反手催促国王动手围捕。",
+                "opponent_reaction": "没有实际兵力兑现的心理战，在开阔荒漠上极易被侦察拆穿。",
+                "analysis": "虚张声势必须配合真实行动窗口，如果只靠嘴上撒谎而不趁夜解决眼前对手，拖得越久死得越快。",
+                "hidden_cost": "浪费了最宝贵的一晚奇袭时机。",
+                "brief_comment": "只造谣言不敢动手，荒漠快马一探就会彻底穿帮。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "悄悄将随从埋伏在驿馆院内严防死守，同时扣留城中富商作保命人质",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -5,
+                "restraint": -15,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "劫持无辜商民彻底激怒全城，反倒逼小王下定决心清剿",
+                "outcome": "原本还有几分犹豫的国王见你在他国都城掳掠百姓，立刻有了正当借口，调集数千城防军和北强使者联手合围驿馆，你无处可逃。",
+                "opponent_reaction": "动无辜城民等于帮对手把“政治站队”变成了“保卫国民”的必战之局。",
+                "analysis": "精准打击敌对使团是雷霆立威，劫持当地平民却是四处树敌、替对手送出合法借口。",
+                "hidden_cost": "即便突围逃生，本国声誉在整片绿洲诸国中也已扫地。",
+                "brief_comment": "扣押城民自毁大义，替摇摆国王送上联手围剿借口。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "备上厚礼主动登门拜会北强使者，试探能否划分商道井水不犯河水",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": 15,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "向优势敌使示弱讨饶，直接被当成羊羔顺手扣押",
+                "outcome": "对手人数占优、正愁没战功回去交代，见你主动送上门来，微笑着收下厚礼便令随从将你拿下献给国王邀功。",
+                "opponent_reaction": "你我奉命争夺同一条商道与小国归属，根本不存在平分空间。",
+                "analysis": "零和博弈里向占尽人数优势的对手乞求默契，只是把自己的脖子洗干净送上去。",
+                "hidden_cost": "全团三十六人未做任何抵抗便沦为俘虏。",
+                "brief_comment": "在零和死局里主动登门示弱，无异于送羊入虎口。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《后汉书·班超传》",
+        "era_and_figure": "东汉明帝时期（公元 73 年）· 班超",
+        "event_name": "班超夜袭匈奴使",
+        "original_quote": "不入虎穴，不得虎子。当今之计，独有因夜以火攻虏，使彼不知我多少，必大震怖，可殄尽也。",
+        "historical_truth": "班超率三十六人出使鄯善，发现匈奴使者到达后鄯善王态度骤变。班超果断断绝退路，趁夜顺风火攻匈奴使营，全歼敌方百余人，持首级震慑鄯善王，使鄯善立刻纳子为质归附东汉，从此开启班超经营西域三十一年之局。"
+      }
+    },
+    {
+      "id": "sc_43_yuanang_seat",
+      "code": "43",
+      "title": "错落座席",
+      "type": "micro_probe",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "微观试探 · 言语应答",
+          "situation": "君主携皇后与最受宠的妃子一同外出游览，到了落座的时候，宫中侍从习惯性地把宠妃的坐席摆在了和皇后完全平起平坐的位置上。君主颇为得意、没有多想，皇后却脸色微变、强忍不发。你作为负责仪仗护卫的中郎将站在一旁，眼看两人同时察觉气氛僵硬，正等下面的人圆场。",
+          "omens": [
+            {
+              "title": "君主私心极宠那位妃子，却是个极讲道理的人",
+              "detail": "他并非昏暴残忍之主，只要把“尊卑失序”背后的灾难后果讲透，他宁可暂忍宠爱也会听劝。"
+            },
+            {
+              "title": "皇后背后有母族与礼法正统支撑",
+              "detail": "若是纵容宠妃当众压过或平齐皇后，用不了几年宫廷就会陷入嫡庶争储、宠妃惨死的恶果。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "亲自上前把宠妃坐席向后挪开，并借口风向不正劝其退避半步",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 15,
+                "restraint": 20,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "用小借口暂时化解了尴尬，但未解决宠妃僭越心态",
+                "outcome": "宠妃听你说风大，勉强往后挪了些，君主也顺势打了圆场。但几天后在另一个宫苑里，同样的坐席争执再次暗暗上演。",
+                "opponent_reaction": "你替双方找了个借口躲过去，却没让君主真正明白这件事有多危险。",
+                "analysis": "圆滑打圆场能熄灭一次小火苗，却改不了当事人“宠爱就能破例”的底层认知。",
+                "hidden_cost": "既得罪了敏感的宠妃，也没有彻底护住皇后的体面。",
+                "brief_comment": "借风大挪位一时解围，却未触及尊卑失序的隐患。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "径直拉回宠妃坐席，面对君主质问直言主次不分恐惹昔日惨剧重演",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 25,
+                "restraint": 5,
+                "decisiveness": 30
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "当场拉席划出底线，再用历史惨案同时说服君主与宠妃",
+                "outcome": "你大步上前直接将宠妃坐席拖退几尺。宠妃又羞又怒拒绝落座，君主也当场沉脸质问。你立刻跪陈：“臣听说尊卑有序，上下方能和睦。如今皇后是正主，宠妃只是侧室，怎可平起平坐？您若真心疼爱她，就请看看前朝那位被妒火吞噬、惨遭酷刑的宠妃下场吧！”君主瞬间醒悟点头称是，连宠妃自己也听出一身冷汗，转而重重赏赐了你。",
+                "opponent_reaction": "你没有帮皇后骂小三，而是精准说出了“乱了规矩最终害死的是你最爱的人”。",
+                "analysis": "纠正上位者偏宠最忌讳站道德制高点教训他；把规矩翻译成「保护他最珍视的人免遭反噬」，连当事宠妃都会从反对者变成感激者。",
+                "hidden_cost": "这一步在众目睽睽下直接硬顶君主面子，换作心胸狭窄的君主足以当场掉头；即便这次过关，也暴露了你刚直越位、锋芒太露的官场短板。",
+                "brief_comment": "拉席立规再用惨案点醒护短心理，连宠妃都转怒为谢。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "装作没看见继续低头站岗，心里盘算后宫私事外臣最好少管为妙",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 10,
+                "restraint": 20,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "明哲保身躲过眼前麻烦，但纵容僭越埋下宫廷内斗",
+                "outcome": "那天游览在压抑沉默中草草收场。此后宠妃越发得意失度，宫中渐渐分为两派暗暗较劲，连前朝外戚也开始卷入风波。",
+                "opponent_reaction": "没人出面踩刹车，双方都误以为秩序底线是可以反复试探的。",
+                "analysis": "皇室内部的席位细节从来不是家务事，而是政权继承秩序的风向标。",
+                "hidden_cost": "虽一时安全，却错过了以最小代价阻止后宫失衡的节点。",
+                "brief_comment": "袖手旁观躲了眼前风险，却纵容僭越暗流继续扩散。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "大声斥责布置坐席的侍从失职，建议立刻拉出去重打以替双方消气",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": -10,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "拿底层太监撒气掩盖真矛盾，反显自己刻薄势利",
+                "outcome": "君主摆手说“算了，是朕吩咐摆的”，场面更加难堪。你不仅白白冤打了侍从，还间接让君主下不来台。",
+                "opponent_reaction": "上位者清楚责任在自己，你对着下人发飙显得既虚伪又懦弱。",
+                "analysis": "替上位者的偏心找底层替罪羊，只能暂时转移视线，甚至会让明智君主心生厌恶。",
+                "hidden_cost": "结怨宫中近侍，往后在皇帝耳边极易遭小人吹风。",
+                "brief_comment": "拿侍从撒气掩盖真矛盾，既失公道又显自己懦弱。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "私下劝说皇后宽宏大度切莫计较，称帝王最喜温婉忍让的正宫气度",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": 15,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "劝正宫忍让等同纵容失序，直接招致皇后与外戚怨恨",
+                "outcome": "皇后冷冷看了你一眼，此后虽然勉强笑了笑，心里却已将你归为趋炎附势讨好宠妃的小人。",
+                "opponent_reaction": "你要求守规矩的人去迁就破规矩的人，本质上就是破坏公正。",
+                "analysis": "调节失衡关系时如果只要求受损方忍让，只会同时鼓励另一方更加得寸进尺。",
+                "hidden_cost": "彻底失去后族信任，而宠妃也未必领你的情。",
+                "brief_comment": "只劝正宫忍让等于纵容失序，反丢掉两头人心。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "援引古书当众严厉批评宠妃狐媚僭越，请君主即刻将她遣回冷宫",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -25,
+                "restraint": -25,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "辱骂宠妃过于极端，瞬间激起君主保护欲与怒火",
+                "outcome": "君主顿时拍案而起：“她只是多坐了半尺地方，何至于进冷宫？”连原本占理的皇后也不好帮腔，你当场被斥退罚俸。",
+                "opponent_reaction": "过度羞辱一个他深爱的人，只会把君主牢牢推到她的保护伞一侧。",
+                "analysis": "劝谏要把“爱她”和“守规矩”统一起来，一旦变成辱骂和重罚建议，理智立刻会被逆反情绪淹没。",
+                "hidden_cost": "把本占绝对理据的事搞成了意气之争，从此失信于帝后双方。",
+                "brief_comment": "言辞过激辱及宠妃，反把明智君主逼向护短一方。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《史记·袁盎晁错列传》",
+        "era_and_figure": "西汉文帝时期 · 袁盎与汉文帝",
+        "event_name": "袁盎引却慎夫人坐",
+        "original_quote": "臣闻尊卑有序则上下和。今陛下既已立后，慎夫人乃妾，妾主岂可与同坐哉！且陛下幸之，即厚赐之。陛下所以为慎夫人，适所以祸之。陛下独不见“人彘”乎？",
+        "historical_truth": "汉文帝出游上林苑，宦官将宠妃慎夫人坐席排与窦皇后平齐。袁盎径直将慎夫人坐席拖退，引发文帝大怒。袁盎以“尊卑有序”与吕后虐杀戚夫人的“人彘”惨剧相警，点明失序实为害妃。文帝大悦，连慎夫人亦惊悟，反赐袁盎金五十斤。"
+      }
+    },
+    {
+      "id": "sc_44_sanghongyang_salt",
+      "code": "44",
+      "title": "库房告急",
+      "type": "single_decision",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "单次博弈 · 行为抉择",
+          "situation": "连续多年对外用兵与赈济灾荒后，国库已经被彻底掏空，连前线军饷和宫廷俸禄都快发不出来了。与此同时，地方上靠私铸铁器、垄断煮盐起家的富商巨贾却富可敌国，不仅囤积居奇操弄物价，遇到急难还拒不借钱给朝廷。你被任命掌管国家财政，必须在不引发大规模民变的前提下立刻搞到巨额财源。",
+          "omens": [
+            {
+              "title": "直接大幅加收农税会瞬间引爆流民起义",
+              "detail": "底层自耕农早已不堪重负，再按人头和土地硬摊重税，只怕战事还没打赢后方就先崩盘。"
+            },
+            {
+              "title": "豪商手里握着暴利刚需，且朝廷可以借助其经营经验",
+              "detail": "盐与铁是人人离不开的日用品，与其放任豪商独占暴利，不如收归官营并让这些懂行商人为朝廷打工。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "立即下令全国土地税与人头税统一翻倍，限地方官三个月足额催收",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": -25,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "向最脆弱的底层农民硬挤油水，直接逼爆流民叛乱",
+                "outcome": "税令一下，饥寒交迫的农夫纷纷弃田逃亡，多地爆发围攻县衙的暴动。财政没补上，朝廷反而又多了几笔平叛军费。",
+                "opponent_reaction": "富商照样躲在幕后偷笑，所有痛苦全压在了没有议价能力的百姓身上。",
+                "analysis": "当底层税基已逼近生存极限时，粗暴加农税的边际收益为负。",
+                "hidden_cost": "动摇整个政权最核心的粮食与兵源根基。",
+                "brief_comment": "向枯竭的农税硬翻倍，只会迅速催生流民与民变。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "把盐铁收归官营并设转运平准机构，同时起用懂行商贾协助打理",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 10,
+                "decisiveness": 25
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "接管刚需暴利并吸纳商业人才，短期内奇迹填满国库",
+                "outcome": "你力推核心策略：将利润最厚的盐、铁全面收归官营专卖，并在全国设立平准官署低买高卖调剂物价，同时把不少原本抗拒的盐铁大商吸收为财政官员替朝廷操盘。仅仅数月之间，国库重新堆满钱帛，甚至无须再向普通百姓额外加收人头税，前线军费危机迎刃而解。",
+                "opponent_reaction": "豪商虽恨透断了财路，却有一部分聪明人被招安进体制内成了帮手，联合抵制瓦解。",
+                "analysis": "国家财政濒危时的经典腾挪，是把「散落在民间豪强手里的刚需垄断利润」收编为国家财源，并用“招安专业人才”降低官僚体系直接经商的效率灾难。",
+                "hidden_cost": "官营垄断很快带来质次价高、吏治贪腐的顽疾，民间私盐贩子屡禁不绝，长期更激化了“官民争利”的尖锐撕裂，招致后世儒臣群起攻讦。",
+                "brief_comment": "收编刚需垄断利润填满国库，却也开启官民争利隐忧。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "派钦差抄没全国最富有一百户大商人的全部家产，就地充作军饷",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": -20,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "一锤子抄家解了眼前渴，却令天下商业信用彻底冰冻",
+                "outcome": "头几个月确实抄出不少金银，可消息传开后全国商贾纷纷藏匿资产、停业歇市，市场流通瞬间瘫痪，来年商税几乎跌为零。",
+                "opponent_reaction": "缺乏可预期规则的暴力掠夺，只会逼所有资本逃往地下或海外。",
+                "analysis": "抄家属于一次性消耗资产，而持续财政能力需要稳定的税源与商业流转。",
+                "hidden_cost": "市场萧条物价飞涨，次年财政窟窿反而更大。",
+                "brief_comment": "暴力抄家解了一时燃眉，却彻底毁掉了长期商业税基。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "大幅减轻钱币份量并加印大批面额虚高的代用币，强令民间按面值接收",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -5,
+                "restraint": -15,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "肆意注水货币引发恶性通胀，军饷到手已买不到米粮",
+                "outcome": "劣币刚流入市面，粮价布价立刻成倍暴涨，民间私铸之风更是疯狂蔓延。士兵领到的饷钱转眼缩水大半，军心反而愈发浮动。",
+                "opponent_reaction": "市场用脚投票的速度，永远比朝廷的强制法令更快。",
+                "analysis": "靠稀释货币信用搜刮民间财富，本质上是最混乱、最失控的隐形掠夺。",
+                "hidden_cost": "彻底摧毁朝廷金融公信力，后续数十年都难以修复。",
+                "brief_comment": "粗暴贬值虚发货币，反被恶性通胀和私铸瞬间反噬。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "强硬谏言君主立刻放弃所有边塞战事与工程，等十年后再谈开源",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": 15,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "违背君主核心战略意志，方案未审就被直接撤换",
+                "outcome": "君主冷冷听完说：“我是叫你找钱打仗，不是叫你教我认输。”没过几天你就丢掉了财官职位，换上了一个更激进苛刻的酷吏来刮地皮。",
+                "opponent_reaction": "忽视上位者的最高目标，即便经济上看似合理也会被立刻出局。",
+                "analysis": "财政主官在提出节流时必须兼顾政权战略底线，单纯叫停大局往往只会导致更极端的人上位。",
+                "hidden_cost": "失去了从内部缓冲财政震荡的最后机会。",
+                "brief_comment": "只喊全面停战无视君主底线，反把位置让给激进酷吏。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "向全国富商公开发行高息借据自愿认购，承诺战后十年连本带利偿还",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 15,
+                "restraint": 20,
+                "decisiveness": -5
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "思路相对温和却遇信任冰点，勉强凑来的钱远不够用",
+                "outcome": "少数担心被秋后算账的大商勉强认购了一些，大部分商贾却观望不前——他们不相信财政已经见底的朝廷十年后真能兑现高息。",
+                "opponent_reaction": "缺乏强制信用背书时，自愿公债很难对抗人性的避险本能。",
+                "analysis": "古代缺乏现代金融信用与议会监督机制，单纯依靠皇室口头承诺很难募到大规模战时资金。",
+                "hidden_cost": "错失最关键的军饷发放窗口。",
+                "brief_comment": "缺信用背书的自愿借债，远解不了迫在眉睫的军饷荒。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《史记·平准书》",
+        "era_and_figure": "西汉武帝时期 · 桑弘羊",
+        "event_name": "桑弘羊盐铁官营与均输平准",
+        "original_quote": "置大农部丞数十人，分部主郡国，各往往置均输盐铁官，令远方各以其物贵时商贾所转贩者为赋，而相灌输……民不益赋而天下用饶。",
+        "historical_truth": "面对连年讨伐匈奴导致的国库空虚，商人出身的桑弘羊推行盐铁官营、均输与平准制度，将原本被地方豪强垄断的暴利收归中央，并起用大批富商入官协助运作，实现了“民不益赋而天下用饶”，但也埋下了官营垄断与官民争利的长期争议。"
+      }
+    },
+    {
+      "id": "sc_45_wangsheng_sock",
+      "code": "45",
+      "title": "殿上系袜",
+      "type": "micro_probe",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "微观试探 · 言语应答",
+          "situation": "你是一位隐居多年、精通老庄之学的白发名士，今日受邀出席朝廷公卿聚集的大殿。身旁站着一位名满天下、刚正不阿的执法重臣，此人素来傲气逼人、从不阿谀权贵。就在众目睽睽的殿堂中央，你的袜子带子忽然松脱滑落，你却既不自己蹲下系好，也没有唤侍从帮忙。",
+          "omens": [
+            {
+              "title": "这位执法重臣虽然清廉，却极易因刚傲招惹嫉妒",
+              "detail": "他刚刚升任要职，朝中无数权贵正暗中盯着他挑毛病，若不帮他抬一把名望，他很快会陷入孤立。"
+            },
+            {
+              "title": "他向来敬重你的清望，绝不会在礼数上拒绝你",
+              "detail": "当众让他为你弯腰系袜看似羞辱，实则在满朝目光下，反而能瞬间检验并放大他的谦恭气度。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "当众叫住那位执法重臣，平静吩咐道我的袜带松了请替我弯腰系上",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 25,
+                "restraint": 15,
+                "decisiveness": 25
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "反常借礼制造全场聚焦，一举帮清直重臣立住谦逊重望",
+                "outcome": "全场公卿瞬间惊呆，谁知那位重臣二话不说立刻跪地恭恭敬敬替你系好了袜带。事后有人私下责问你为何当众羞辱重臣，你淡然一笑：“我年纪老迈、地位卑微，就算被看作羞辱也无伤大雅；可他如今是朝廷股肱，天下正盯着他的品行。我让他屈尊为我系袜，正是为了把他的谦逊大名送到所有人面前啊！”诸公听罢恍然大悟，那位重臣由此声望更隆。",
+                "opponent_reaction": "他不仅顺势接下了这场公开考验，更在众目睽睽下把原本可能招嫉的傲骨变成了敬贤美谈。",
+                "analysis": "真正高明的人际成全，从不是关起门来互相吹捧，而是制造一个极具反差感的公开场景，让对方的好品质获得最强烈的传播记忆。",
+                "hidden_cost": "若那位重臣当天心胸稍狭或当众推辞，你我二人都会沦为全朝笑柄；此招极其依赖你对受众品格的绝对把握，切不可轻易套用。",
+                "brief_comment": "制造反差公开场合，借自己低微成就重臣谦恭美名。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "趁无人留意悄悄退到廊柱后面自己系好，免得在众公卿前失了体统",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 10,
+                "restraint": 25,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "谨小慎微顾全了各自体面，却浪费了一次提携良臣的妙局",
+                "outcome": "殿上无事发生，散朝后你悄然回家。但几周后听说那位刚直重臣因得罪权贵、被舆论抹黑成目中无人，在朝堂上愈发寸步难行。",
+                "opponent_reaction": "无人被冒犯，但也没人因此记住这位执法重臣的宽厚。",
+                "analysis": "规矩周全能保平安，却无法替处在风口浪尖的盟友破除“傲慢”的刻板标签。",
+                "hidden_cost": "看着值得保护的清流少了一层厚实的舆论护甲。",
+                "brief_comment": "虽体面稳妥无错，却错过替清直重臣扭转口碑的良机。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "高声赞美那位重臣执法铁面无私，呼吁朝中诸公都应向他学习规矩",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -5,
+                "restraint": 10,
+                "decisiveness": 0
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "空洞公开吹捧不仅显得突兀，反而招致同僚更大嫉妒",
+                "outcome": "在场的几名权贵皮笑肉不笑地附和了两声，心里却更加暗恨这名重臣“连江湖名士都拉拢起来给自己造势了”。",
+                "opponent_reaction": "把他人架到道德高台上直白夸奖，往往等于帮他树更多暗箭。",
+                "analysis": "语言夸奖边际效应极低，还会强化同僚的派系防备；行为衬托才是去敌意的最高技巧。",
+                "hidden_cost": "帮了倒忙，无形中加剧了朝廷对他的排挤。",
+                "brief_comment": "当众直白吹捧容易招嫉，等于替朋友招来更多暗箭。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "刻意找旁边的权贵公子替自己系袜，想借机打压那帮骄奢子弟气焰",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -20,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "挑错对象自取其辱，权贵公子根本不会配合演戏",
+                "outcome": "对方嗤笑一声拂袖走开，甚至嘲讽你老糊涂不懂礼数。你不仅当众出丑，还白白树了一批记仇的权贵政敌。",
+                "opponent_reaction": "人家根本不在乎清名，也没有敬贤的人设包袱，只会当面让你下不来台。",
+                "analysis": "一切非对称的社交测试，都建立在对方“有动力接球”的前提之上。",
+                "hidden_cost": "自身晚节清誉瞬间受损，沦为茶余饭后的笑料。",
+                "brief_comment": "对不在乎清名的人使反常测试，只会当众自取其辱。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "先低声问那位重臣是否愿替自己系袜，若对方犹豫便立刻笑着作罢",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 10,
+                "restraint": 20,
+                "decisiveness": -5
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "留足退路降低翻车概率，但也大幅削弱了全场震撼力",
+                "outcome": "重臣低声笑了笑帮你在角落里系好，旁人几乎没注意这件事。事虽办成了，却没有任何舆论发酵和声望加成。",
+                "opponent_reaction": "私下帮忙只是朋友小情分，成不了满朝皆知的政坛佳话。",
+                "analysis": "社交场上的名声杠杆来自于“公开可见度与反差感”，太小心翼翼就会把戏剧张力抹平。",
+                "hidden_cost": "几乎没有带来战略层面的声望红利。",
+                "brief_comment": "悄悄试探太保守，稳妥有余却失了公开造势之效。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "借口袜带松脱直接当场向君主上书，弹劾掌管朝仪的小官失职失礼",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -20,
+                "restraint": -15,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "小题大做转移焦距，反被群臣视作借题发挥的怪人",
+                "outcome": "君主和满朝官员都觉得莫名其妙：你自己没系紧鞋袜，关礼官什么事？你既丢了豁达名士风度，也没帮到身边重臣。",
+                "opponent_reaction": "情绪失控般的苛责，只会让所有原本敬重你的人敬而远之。",
+                "analysis": "利用自身小失误去怪罪他人，是最廉价的公关灾难。",
+                "hidden_cost": "彻底毁掉了名士超脱宽厚的形象。",
+                "brief_comment": "借自家小事弹劾他人，显得小气苛刻而失尽风度。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《史记·张释之冯唐列传》",
+        "era_and_figure": "西汉文帝时期 · 王生与张释之",
+        "event_name": "王生廷中结袜",
+        "original_quote": "吾老且贱，自度终无益于廷尉。廷尉方今天下名臣，吾故聊辱廷尉，使跪结袜，欲以重之。",
+        "historical_truth": "廷尉张释之执法刚正名震一时，处士王生在朝堂上故意令其跪地为自己系袜。张释之毫无愠色屈膝完成。王生事后道破玄机：借自己老贱之身衬托重臣敬贤谦卑，使张释之声望更隆。朝中诸公由此叹服，君子交游的传播智慧传为千古佳话。"
+      }
+    },
+    {
+      "id": "sc_46_lujia_xinyu",
+      "code": "46",
+      "title": "马上之治",
+      "type": "single_decision",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "单次博弈 · 行为抉择",
+          "situation": "你刚完成一趟极为凶险的外交出使，凭三寸不烂之舌说服了割据南疆的军阀归顺。回京复命后，你喜滋滋地屡次在君主面前提起古典典籍里的治国道理。谁知这位靠打仗出身的开国君主越听越火大，猛地把桌案一拍骂道：“老子是在马背上打下的天下，要你那些发霉的破书有什么用！”",
+          "omens": [
+            {
+              "title": "他嫌的不是书本道理，而是被书生压了一头",
+              "detail": "打江山的人极重实战功绩，听到满嘴古圣先贤会本能觉得你站着说话不腰疼、轻视他的军功。"
+            },
+            {
+              "title": "眼下前朝刚暴亡的惨痛教训就在他眼前",
+              "detail": "刚刚被推翻的前代王朝正是因为只信严刑峻法、毫无休养生息和文化治理，才二世而亡。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "顺势承认书本无用，立刻改口赞颂君主用兵神武才是万世治国之道",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": 20,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "躲过眼前一顿怒骂，却任由新朝陷入纯武力粗暴治理",
+                "outcome": "君主得意地大笑罢休，从此更不把文人放在眼里。但天下甫定，地方官吏依旧只会用军法硬压百姓，民怨暗暗积累。",
+                "opponent_reaction": "他赢得了口头快感，却失去了一次关键的执政转型契机。",
+                "analysis": "顺着上位者的情绪偏见妥协，虽省事却埋下了帝国早衰的制度祸根。",
+                "hidden_cost": "你也从有识之士彻底沦落为普通应声虫。",
+                "brief_comment": "一味迎合武力崇拜，错失推动新朝转型的关键节点。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "反问马背虽能得天下岂能治天下，再请写清历代兴亡缘由供君阅览",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 15,
+                "decisiveness": 25
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "先戳破守成误区再呈简明复盘，令暴躁君主连连称善",
+                "outcome": "你毫不畏缩地答道：“陛下是在马背上得天下，可难道还能一直骑在马背上治天下吗？假使当年暴虐的前朝懂得用仁义文德治理，陛下您又怎么有机会取而代之？”君主瞬间哑口无言、面露惭色，随即让你写一本简明扼要的“为什么前代会亡、我们怎么得天下”的小册子。你每呈上一篇，君主就拍案叫好，新朝由此真正启动了文治转型。",
+                "opponent_reaction": "拿“您之所以能赢正因对手不懂治国”来反证，既吹捧了他的胜利又让他心服口服。",
+                "analysis": "说服实干型领导转型，不能念抽象经文，而要把他最关心的「守成与防覆灭」作为切入点——先承认他打天下很强，再证明旧手段会让江山丢掉。",
+                "hidden_cost": "当面顶撞脾气火爆的开国之君风险极高，且从此文人集团虽然抬头，却也与老牌功臣武将的猜忌摩擦越来越深。",
+                "brief_comment": "用前朝覆灭证明马背治不了天下，促成新朝文治转型。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "搬出先贤圣人原话激烈反驳，斥责君主轻视典籍必成亡国之君",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -20,
+                "restraint": -25,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "居高临下咒骂开国之君，瞬间点燃对方暴脾气",
+                "outcome": "君主气得差点把你的帽子摘下来踩在脚底，咆哮着令卫士把你轰出大殿。从此只要谁敢再在他面前提半句仁义礼乐，都会被严厉斥退。",
+                "opponent_reaction": "被书生当面咒骂“亡国之君”，任何打江山的人都会瞬间竖起全身尖刺。",
+                "analysis": "把劝谏变成羞辱和诅咒，不仅救不了局，还会连累整个文士阶层被排斥多年。",
+                "hidden_cost": "自己也断送了留在决策层的全部机会。",
+                "brief_comment": "居高临下扣亡国帽子，只会激起武人君主彻底逆反。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "立刻默不作声退回席间，私下找几位老将代为劝说君主重用儒生",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": 15,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "请武人替文人传话，结果越传越歪毫无说服力",
+                "outcome": "几位粗豪老将压根理解不了休养生息的深意，转述时要么支支吾吾要么帮倒忙，君主更是坚定了“读书人只会动嘴皮”的印象。",
+                "opponent_reaction": "没有利益共鸣的中间人，不可能帮你传递全新的治理逻辑。",
+                "analysis": "跨阶层的核心观念说服不能外包给既得利益相反或理解不足的第三方。",
+                "hidden_cost": "耽误了建国初期最宝贵的政策定型窗口。",
+                "brief_comment": "托武将转述文治理念，缺乏共鸣只会越传越走样。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "建议立刻强推全面废除严苛旧法，改按古籍标准重定所有田赋刑律",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -15,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "步子迈得过大吓坏实务派，方案被束之高阁无人问津",
+                "outcome": "君主一听要推翻现成运转的法度重来，头立刻大了：“天下才安定几天，你又想折腾得鸡飞狗跳？”直接把你的奏折扔到了一边。",
+                "opponent_reaction": "当务之急是先让他认同“方向”，而不是一上来就甩给他一张大折腾清单。",
+                "analysis": "观念破冰未完成之前就抛激进重构方案，只会同时激起君主和基层官僚的抗拒。",
+                "hidden_cost": "把本可渐进落地的文治议程提前打入冷宫。",
+                "brief_comment": "观念未通便抛激进全改方案，只会吓退实务派君主。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "干脆自请退隐返乡开馆授徒，把治国是非留待下一代君主再去醒悟",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": 10,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "保住了书生清高自尊，却放弃了近在眼前的建言位置",
+                "outcome": "你洒脱离京教出了一批弟子，但错过了直接影响开国制度走向的黄金时期。直到十几年后君主晚年，局面才艰难扭转过来。",
+                "opponent_reaction": "他根本不挽留，觉得省了个唠叨耳朵的家伙。",
+                "analysis": "真正有担当的谋士会在关键窗口把道理翻译成对方听得懂的语言，而不是遇碰壁就潇洒退场。",
+                "hidden_cost": "国家多走了数年的粗暴治理弯路。",
+                "brief_comment": "遇怼即退虽显清高，却白白浪费了开国定调的窗口。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《史记·郦生陆贾列传》",
+        "era_and_figure": "西汉初年 · 陆贾与汉高祖刘邦",
+        "event_name": "陆贾作《新语》",
+        "original_quote": "居马上得之，宁可以马上治之乎？且汤武逆取而以顺守之，文武并用，长久之术也……每奏一篇，高帝未尝不称善，左右呼万岁，号其书曰《新语》。",
+        "historical_truth": "陆贾出使南越归来后屡在刘邦面前谈《诗》《书》，惹怒刘邦骂“乃公居马上而得之”。陆贾针锋相对提出“宁可以马上治之乎”，并以秦二世暴亡作反证，促使刘邦命其撰写秦之所以失、汉之所以得之理，即《新语》十二篇，推动汉初从军功政治转向文治休养生息。"
+      }
+    },
+    {
+      "id": "sc_47_shuguang_gold",
+      "code": "47",
+      "title": "满载归乡",
+      "type": "micro_probe",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "微观试探 · 言语应答",
+          "situation": "你和侄子共同担任太子太傅多年，声望极高、深得君主信任。在最风光体面的顶点，你敏锐地意识到“功成不退必遭猜忌”，于是果断带着侄子联名辞职归乡。临别时，君主与太子赏赐了堆积如山的黄金。回到老家后，你却天天设宴款待乡亲宾客、大把挥霍这些赏金。子孙看着心急如焚，托你最信任的老友来劝你：“好歹买点良田宅院留给后代啊！”",
+          "omens": [
+            {
+              "title": "这笔黄金是天子亲自赐下的，全天下都盯着去向",
+              "detail": "如果你把皇室巨额赏赐拿去大肆兼并田产、广修庄园，京城耳目立刻会记下一笔“老臣退居仍广积势力”。"
+            },
+            {
+              "title": "你留给子孙的最大危险并非贫穷，而是懒惰与招妒",
+              "detail": "家里原本已有够吃够喝的祖田，再凭空堆起金山，反而会让子孙争产堕落、更易成为官吏豪强觊觎的肥肉。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "笑称祖田足够温饱，贤子孙不必多财，留黄金给后辈反而招祸生懒",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 25,
+                "decisiveness": 25
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "用洒脱散财同时卸掉皇权猜忌与子孙堕落双重隐患",
+                "outcome": "你微笑着向老友解释：“我家原本就有够耕种的祖田，只要子孙勤劳，绝不至于挨饿。如果再买大量良田塞给他们，贤能的孩子会因此丧失斗志，平庸的孩子只会更加挥霍惹怨，更会被外人视为嫉妒靶子。这金子是君主为了养老赏我的，分给乡亲大家同乐，才算真正享到了福。”乡亲和京城耳目听罢无不叹服，你终生得以安享清名与善终。",
+                "opponent_reaction": "皇帝得知退隐重臣把赏金散得干干净净毫无野心，心头最后一丝猜忌彻底烟消云散。",
+                "analysis": "功高退隐后的核心课题是“彻底消除威胁感”。把皇家重赏散回民间，既是向最高权力递交最诚恳的退出证明，也是避免家族因横财引发内部腐化与外部掠夺。",
+                "hidden_cost": "子孙们确实失去了瞬间跃升为地方大豪族的物质捷径，未来只能老老实实靠读书耕作自立；亲族内部最初也难免心怀怨怼。",
+                "brief_comment": "散尽重赏同时解了皇权戒心、子孙惰性与乡邻嫉妒。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "听从老友劝告悄悄在僻静州县买下几千亩良田，隐匿地契留作暗产",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 15,
+                "restraint": 10,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "暗中置产难逃耳目，反而给人留下心虚贪婪的把柄",
+                "outcome": "天下没有不透风的墙，不出两年“退隐太傅暗中圈地”的消息就传回京城。君主虽未立刻追究，却从此对你们叔侄和太子的旧谊心存芥蒂。",
+                "opponent_reaction": "越是偷偷摸摸藏着地契，越像是居心叵测在暗中经营根据地。",
+                "analysis": "曾身处帝国核心的人不可能靠“悄悄买田”避开监视，半遮半掩反而最招猜疑。",
+                "hidden_cost": "毁掉好不容易换来的体面清誉，子孙果然很快开始因分产暗斗。",
+                "brief_comment": "暗中圈地难逃京城耳目，反而引发虚伪贪心的猜忌。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "干脆把全部赏金原封不动装车退回京城国库，以此彻底表白无贪念",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": 5,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "拒收御赐太显矫情，反而让君主怀疑你心里心怀不满",
+                "outcome": "消息传到朝廷，君主脸色微微一沉：“连朕送的养老钱都嫌烫手吗？”同僚也纷纷指责你故意摆出清高架子博取虚名，险些生出无妄之灾。",
+                "opponent_reaction": "君主赏钱正是为了“银货两讫安心退场”，退回去等于拒不收下这张和平契约。",
+                "analysis": "退出博弈时的礼节是“欣然接受并透明花掉”，当众拒收御赐反而显得对抗和矫情。",
+                "hidden_cost": "平白无故惹恼已经打算放你平安善终的上位者。",
+                "brief_comment": "退回御赐赏金显得矫情拒和，反招君主不悦与疑心。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "将黄金悉数铸成金条锁入地窖深藏不露，交代后辈遇饥荒才许动用",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": 15,
+                "decisiveness": -5
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "巨财深藏只防君子难防小人，反招族内争抢与盗贼惦记",
+                "outcome": "你一闭眼，几个儿子立刻为了地窖钥匙反目成仇，甚至把家丑闹上县衙；消息走漏后，连附近盗匪都夜夜盯着你家墙头。",
+                "opponent_reaction": "没花出去的死钱既没换来平安，也没换来人情，反成了全家灾祸的火药桶。",
+                "analysis": "巨额静止财富在缺乏现代银行保护的时代，往往比没有财富更容易引爆家族内讧和治安风险。",
+                "hidden_cost": "亲情碎裂、乡邻觊觎，最终这笔金子也没能保住后人。",
+                "brief_comment": "深藏巨金易引子孙反目和外贼觊觎，终成家族灾源。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "拿出一半黄金广建宗族私塾和资助寒门子弟，其余一半平均分给诸子",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 20,
+                "restraint": 20,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "兼顾了慈善声望与家产分配，但规模稍大易招聚众结党之嫌",
+                "outcome": "乡里虽然一片叫好，但私塾规模越办越大、聚集了数百名门生故旧。京城御史隐隐有人上奏担忧“退休重臣在家广招门徒”，幸好你及时收敛才无大碍。",
+                "opponent_reaction": "散钱吃喝是富贵闲人，广聚门生却可能踩到皇权敏感的红线。",
+                "analysis": "退隐大臣做公益也要懂边界——散财同乐无害，聚人办学却容易被解读为培育私人政治势力。",
+                "hidden_cost": "平添了一层不必要的政治审查风险。",
+                "brief_comment": "广建私塾聚集门生虽善，却踩到了皇权忌惮结党红线。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "当众斥责老友市侩多事，威胁谁再敢过问自家花销就立刻绝交逐客",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -25,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "发火掩盖深意反伤亲友人心，家族内部从此离心离德",
+                "outcome": "老友尴尬离去，子孙也觉得你脾气古怪不可理喻，只盼着你早点撒手不管。好好的家族清醒教育，变成了一场无人理解的赌气闹剧。",
+                "opponent_reaction": "情绪化斥责只能压住嘴巴，无法传递真正的生存智慧。",
+                "analysis": "退隐前辈对家族最大的遗产不只是放权散财，还有让后人明白“为什么不买田”的底层逻辑。",
+                "hidden_cost": "失去了乡里和亲族对你的真正理解与敬重。",
+                "brief_comment": "靠怒骂赶走劝说老友，白白丧失传递处世智慧的机会。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《汉书·疏广传》",
+        "era_and_figure": "西汉宣帝时期 · 疏广与疏受",
+        "event_name": "疏广散金不置产业",
+        "original_quote": "吾岂老悖不念子孙哉？顾自有旧田庐，令子孙勤力其中，足以共衣食，与凡人齐。今复增益之以为赢余，但教子孙怠堕耳。贤而多财，则损其志；愚而多财，则益其过。",
+        "historical_truth": "汉宣帝时期太子太傅疏广与少傅疏受叔侄见功成名就，主动称病辞官归乡，得重金赏赐后日夜宴请亲朋散尽赏金。疏广面对劝说买田置业者道出“贤而多财损其志，愚而多财益其过”，既消除了朝廷猜忌，又避开了家族骄奢败落，传为千古善终典范。"
+      }
+    },
+    {
+      "id": "sc_48_weixiang_huo",
+      "code": "48",
+      "title": "权门阴影",
+      "type": "single_decision",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "单次博弈 · 行为抉择",
+          "situation": "辅政多年的老权臣刚去世不久，但他的儿子、女婿与亲信依然牢牢把持着禁军、宫门与中枢要害，行事嚣张跋扈。你刚被年轻君主提拔进中枢协助执政，手里没有一兵一卒，而权臣遗族已经把整个朝堂耳目盯得密不透风——就连君主想见你一面谈正事，也担心消息泄密惹来对方抢先兵变。",
+          "omens": [
+            {
+              "title": "常规奏章必须经过权臣亲信掌管的中枢收发口",
+              "detail": "你如果按照正常流程写密奏去参劾他们，公文还没到君主手里，就已经先被权臣亲信拆看灭口了。"
+            },
+            {
+              "title": "年轻君主虽隐忍多年，却极度渴望稳步收回实权",
+              "detail": "君主在等一个能绕开耳目、帮他一点点换血削权而不引发当场流血的操盘手。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "借君主妃子父亲作秘密通道转呈奏疏，先撤掉权臣掌控的奏章入口",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 25,
+                "decisiveness": 25
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "绕过严密耳目夺回信息通道，稳步削羽剪除权臣威胁",
+                "outcome": "你绝不走常规公文渠道，而是通过君主最为信任的新任外戚秘密递入奏章：首先建议取消权臣子弟对所有上奏文书的拆封先看权，让朝臣声音直达天听；随后又配合君主逐一将权门亲信调离禁军与宫门，换上忠诚可靠的自己人。信息与兵权双双收回后，权臣遗族直到被彻底架空、狗急跳墙时已再无翻盘实力，被顺利扫除。",
+                "opponent_reaction": "等他们反应过来自己再也截不到朝堂奏章时，宫门与禁军的钥匙已悄悄易主。",
+                "analysis": "从权门手里和平夺权的第一步绝不是“先发兵抓人”，而是「绕开旧通道、先夺信息闸门」。没有掌握秘密直达天听的渠道，一切削权建议都等于提前给政敌报信。",
+                "hidden_cost": "为了绕开旧权臣，你不得不借助君主新扶植的外戚力量当信使，虽解了眼前巨患，却也无形中为未来新一轮外戚介入中枢打开了缺口。",
+                "brief_comment": "借秘密通道先夺奏章入口，再逐层抽空权门兵权。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "直接按常规程序递交弹劾密疏，请君主立刻调兵抓捕权臣全体子弟",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -25,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "把秘密弹劾信直接送进敌手办公室，瞬间引来灭口政变",
+                "outcome": "你写满罪状的奏折刚送到收发署，就被权臣亲信拆开扣下。当夜数名武士便闯入你家罗织罪名逮捕，年轻君主不仅失去了得力帮手，还被迫向权门低头安抚。",
+                "opponent_reaction": "对手最感谢的便是按老规矩办事、亲自送上门的情报。",
+                "analysis": "当核心审查机构本身已被敌方控制时，走所谓“正规保密渠道”等同于直接自首。",
+                "hidden_cost": "提前惊动权臣集团加强宫门封锁，让君主陷入极度险境。",
+                "brief_comment": "在敌手把控收发口时递正规密奏，等于亲自送死报信。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "公开在上朝时站出来痛斥权臣遗族嚣张跋扈，想借百官公愤压垮他们",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -20,
+                "restraint": -20,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "满朝大半是权门门生，公开喊话无人响应反沦为众矢之的",
+                "outcome": "大殿里鸦雀无声，不仅没人附和，反而立刻跳出四五名御史联合反咬你诬陷先朝元勋后人、意图挑拨君臣。君主无奈之下只能将你贬出京城平息风波。",
+                "opponent_reaction": "权门控制着大半官场脉络，朝堂公开投票你永远处于绝对少数。",
+                "analysis": "在敌强我弱的格局下指望靠舆论正义唤醒沉默大多数，是对权力生态的严重天真。",
+                "hidden_cost": "平白折损了君主好不容易扶起来的唯一破局棋子。",
+                "brief_comment": "敌强我弱时当朝硬刚，只会被沉默多数抛弃反遭围攻。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "暂时全面顺从权臣遗族并与之结亲交好，等二十年后他们自然失势",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": 20,
+                "decisiveness": -20
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "过度顺从反而让君主将你当成敌党，错失唯一信任窗口",
+                "outcome": "权臣遗族虽暂时留你安然无恙，却也没把你当真自己人；而年轻君主见你主动倒向权门结亲，从此不再向你吐露半分真话。",
+                "opponent_reaction": "两边都不信任墙头草，你很快在夹缝中彻底失去核心价值。",
+                "analysis": "隐忍蛰伏的前提是君主清楚你在替他攒筹码；真正投诚结亲只会直接出局。",
+                "hidden_cost": "权门趁着无人制衡越发骄纵，最终甚至可能先下手废立君主。",
+                "brief_comment": "盲目顺从权门结亲，反而亲手断掉了君主的信任。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "暗中在民间散发权门当年贪赃枉法的话本传单，先败坏其京城名声",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": -5,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "造势闹得满城风雨却未动兵权分毫，反而逼对手提前警戒",
+                "outcome": "百姓茶余饭后虽议论纷纷，但禁军和宫门钥匙依然在权门手里。对方很快察觉有人幕后黑手，立刻借“搜查谣言”为名大肆清洗京城可疑文官。",
+                "opponent_reaction": "舆论厌恶伤不了握有刀把子的既得利益者，只会提醒他们捂紧刀柄。",
+                "analysis": "先造势再动手在军事夺权中是大忌，虚张声势只会唤醒对手的危机意识。",
+                "hidden_cost": "导致数名潜伏在京城的君主亲信被无辜牵连抓捕。",
+                "brief_comment": "未动兵权先造民间舆论，只惊醒权门反招清洗。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "劝君主立刻出逃京城外郡召集勤王兵马，从外往里发兵讨伐权门",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -15,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "君主离宫立刻失掉合法性中心，且宫门根本逃不出去",
+                "outcome": "宫城内外全是权臣心腹禁卫，出逃计划刚走到一半便露出破绽。权门完全可以反扣“挟持君主”大帽，当场掌控全国大局。",
+                "opponent_reaction": "守着首都和传国玉玺的人，最希望名义君主自己跑去荒郊野外。",
+                "analysis": "没有外藩强援接应时主动弃宫出逃，是把合法性与安全双双拱手让人。",
+                "hidden_cost": "直接引发难以收拾的首都流血宫变。",
+                "brief_comment": "放弃宫城正统贸然出逃，既难脱身又易失天下大义。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《汉书·魏相传》",
+        "era_and_figure": "西汉宣帝时期 · 魏相与汉宣帝",
+        "event_name": "魏相去副封削霍氏",
+        "original_quote": "去副封，以防壅蔽。宣帝善之，诏相给事中，皆从其议。",
+        "historical_truth": "霍光病逝后，霍氏子弟仍掌禁军并控制尚书“副封”（奏章副本先经审查方可上达）。魏相透过宣帝岳父许广汉秘密上书，请求取消副封让群臣奏事直达天听，并配合宣帝逐步调离霍氏禁军将领，稳步削空霍氏羽翼，最终平定霍氏谋反阴谋。"
+      }
+    },
+    {
+      "id": "sc_49_shentujia_dengtong",
+      "code": "49",
+      "title": "殿前骄臣",
+      "type": "micro_probe",
+      "familiarity": "obscure",
+      "entry_node_id": "node_1",
+      "nodes": [
+        {
+          "id": "node_1",
+          "round": 1,
+          "stage_label": "微观试探 · 言语应答",
+          "situation": "你是一位脾气刚直、极重朝廷规矩的老宰相。近来君主格外宠爱一名出身微贱的弄臣，甚至赐给他整座铜山自行铸钱，宠得此人越来越狂妄——今天大朝会站班时，他竟敢当着你的面斜倚在君主旁边，肆意嬉笑失礼，毫无半分臣子规矩。朝中老臣暗暗叹气，却无人敢惹君主的心头好。",
+          "omens": [
+            {
+              "title": "君主本人虽护宠臣，却非常尊重法度与老臣体面",
+              "detail": "他刚刚默许了弄臣的放肆，但骨子里并不想纵容宠臣骑到整个文官朝廷头上去。"
+            },
+            {
+              "title": "如果你当面去向君主哭诉告状，君主多半会替宠臣轻描淡写打圆场",
+              "detail": "只有退朝后凭宰相职权依法依规办他，才能把“私人争宠”抬升为“整肃朝纲”。"
+            }
+          ],
+          "options": [
+            {
+              "id": "opt_a",
+              "text": "散朝回府后动用宰相职权正式传唤弄臣，并依朝仪失敬罪欲行斩首",
+              "next_node_id": null,
+              "is_historical": true,
+              "trait_delta": {
+                "pragmatism": 25,
+                "restraint": 5,
+                "decisiveness": 30
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "先借君主护短心理做实威慑，再顺势接旨放人立住朝纲",
+                "outcome": "你回府立刻签发宰相传票勒令弄臣到场，当堂痛斥其“戏弄殿廷、大不敬”并下令推出斩首。弄臣吓得磕头出血、哭嚎求饶。君主得知后知道你是在立规矩，并未直接冲进相府抢人，而是先故意让他受足惊吓，等差不多时才派使者拿着节杖来宣旨赦免。宠臣从此夹紧尾巴做人，朝堂规矩瞬间一肃。",
+                "opponent_reaction": "你借宰相法定职权拿住程序制高点，君主反而不能硬拦，只好按规则派使者替宠臣“捞人”。",
+                "analysis": "收拾高层宠臣切忌当面与上位者拼嘴皮，而要「程序先行、在自家主场上演真执法」。只要你给上位者留出最终发节杖捞人的台阶，对方反而会感谢你帮他敲打了膨胀的家奴。",
+                "hidden_cost": "你虽然狠狠立住了宰相权威，但也彻底结下了与这名宠臣不共戴天的死仇；一旦将来君主态度转变或换了新君，这类失衡的宠幸隐患极易以更猛烈的方式反扑。",
+                "brief_comment": "在相府依法严惩吓破胆，既立朝纲又留君主捞人台阶。"
+              }
+            },
+            {
+              "id": "opt_b",
+              "text": "立刻当着满朝文武的面冲过去扇弄臣耳光，大喝滚出大殿免脏圣听",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -25,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "在君主面前动粗失礼，反把有理的一方变成咆哮失态者",
+                "outcome": "满殿喧哗大乱，君主当场脸色一沉：“你眼里还有没有朕？”弄臣顺势捂脸跪地泣诉，你原本站在礼法制高点上，反被弄得满盘被动。",
+                "opponent_reaction": "当着老板的面殴打老板身边红人，等于当众抽老板的耳光。",
+                "analysis": "维护规矩绝不能自己先打破殿前礼仪，情绪暴走只会毁掉所有程序正当性。",
+                "hidden_cost": "沦为满朝谈笑的失仪老臣，宰相威信扫地。",
+                "brief_comment": "殿前直接动粗打人，反失礼法制高点惹君主护短。"
+              }
+            },
+            {
+              "id": "opt_c",
+              "text": "散朝后立刻去偏殿向君主请求罢免弄臣，否则自己便交还宰相大印",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -5,
+                "restraint": -10,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "拿辞职威胁君主处理家奴，极易把小事逼成僵硬对峙",
+                "outcome": "君主最讨厌被臣子拿乌纱帽逼宫，先是敷衍慰留了几句，心里却开始盘算：“为了这点小事就拿辞职威胁我，这老臣是不是太拿大了？”",
+                "opponent_reaction": "为了一个宠臣的嘻笑就摆出非我即他的架势，筹码压得太重太僵。",
+                "analysis": "宰相大印是最沉的底牌，轻易用来赌一名弄臣的礼仪小错，不仅失算还会让君主觉得你格局狭窄。",
+                "hidden_cost": "提前消耗了君主对你的政治信任度。",
+                "brief_comment": "拿辞官威胁君主逼办弄臣，筹码押得过重易生厌倦。"
+              }
+            },
+            {
+              "id": "opt_d",
+              "text": "微笑着装作大度不计较，私下备礼去笼络弄臣免得日后被吹耳边风",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": 20,
+                "decisiveness": -20
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "宰相低头贿赂弄臣自降身价，反而鼓励朝野争相巴结",
+                "outcome": "弄臣收了你的礼更是得意忘形，到处炫耀“连老宰相都得巴结我”。整个官场风气迅速败坏，君主得知后也暗暗看轻了你的骨气。",
+                "opponent_reaction": "当你主动跪下时，对方只会觉得自己确实可以骑在宰相头上。",
+                "analysis": "最高文官首领放弃制度威严去讨好私人宠臣，是整个官僚系统道德防线崩溃的开始。",
+                "hidden_cost": "丢尽朝野清流与同僚尊重，宰相权威彻底沦为笑柄。",
+                "brief_comment": "宰相向弄臣低头示好，自毁朝纲威严更助长嚣张。"
+              }
+            },
+            {
+              "id": "opt_e",
+              "text": "只轻轻上奏请君主日后约束近臣言行，不点名具体人物免伤和气",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 10,
+                "restraint": 20,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "不痛不痒的提醒换来一声敷衍，弄臣照样横行无忌",
+                "outcome": "君主笑呵呵地回了句“爱卿说得极是”，可第二天朝会，那名弄臣依然嬉皮笑脸靠在柱边，根本没把提醒当回事。",
+                "opponent_reaction": "没有痛感的警示，在骄纵之人耳里等同于默许。",
+                "analysis": "纠治嚣张行为必须有具象对象和切实恐惧，泛泛的规章提醒毫无威慑力。",
+                "hidden_cost": "失了宰相该有的决断锐气。",
+                "brief_comment": "不点名泛泛劝告，根本镇不住得宠膨胀的近臣。"
+              }
+            },
+            {
+              "id": "opt_f",
+              "text": "暗中授意财政小官严查此人铸钱成色，企图用经济大罪直接整死他",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": 15,
+                "restraint": -10,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "舍正道而走暗查阴招，查不出铁证反而遭对方反咬陷害",
+                "outcome": "宠臣背靠君主特许铸钱，小官根本不敢真查，消息很快走漏到君主耳中。君主反倒觉得你心胸狭窄、专门暗算他身边人。",
+                "opponent_reaction": "没摆到台面上的暗查，极易被解读为恶意构陷。",
+                "analysis": "明明白白的礼仪失敬就该堂堂正正依法处置，舍近求远罗织大罪反而失掉光明正大的立场。",
+                "hidden_cost": "连累无辜小官不敢再替宰相办事。",
+                "brief_comment": "舍明正礼法而暗查构陷，反失光明正大之立场。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《史记·张丞相列传》",
+        "era_and_figure": "西汉文帝时期 · 申屠嘉与邓通",
+        "event_name": "申屠嘉召辱邓通",
+        "original_quote": "夫朝廷者，高皇帝之朝廷也。通小臣，戏殿上，大不敬，当斩。吏今行斩之！",
+        "historical_truth": "汉文帝宠臣邓通在朝堂上怠慢无礼，丞相申屠嘉散朝后移檄召邓通至丞相府，依“大不敬”欲行斩首。汉文帝先让邓通受足惊恐至叩首出血，方才派使者持节赦免。此举既维护了丞相尊严与朝廷纲纪，也体现了文帝懂得分寸的制衡之术。"
+      }
+    },
+    {
+      "id": "sc_50_huoguang_succession",
+      "code": "50",
+      "title": "废立惊雷",
+      "type": "multi_round",
+      "familiarity": "semi_known",
+      "entry_node_id": "n1_arrival",
+      "initial_state": {
+        "authority": {
+          "label": "辅政掌控",
+          "value": 60,
+          "min": 0,
+          "max": 100
+        },
+        "legitimacy": {
+          "label": "朝野正统",
+          "value": 55,
+          "min": 0,
+          "max": 100
+        }
+      },
+      "nodes": [
+        {
+          "id": "n1_arrival",
+          "round": 1,
+          "stage_label": "第一幕 · 新君失德",
+          "situation": "受先帝遗命辅政多年后，继任的年轻天子不幸早逝且无子嗣。你力排众议迎立了一位外藩年轻王爷入京即位。谁知此人刚戴上皇冠短短二十几天，便带着随行的两百多名旧臣日夜饮酒作乐、荒唐失度，甚至暗中密谋调换宫门守卫、夺走你的兵权。京城人心惶惶，一旦此人站稳脚跟，天下和你的家族都危在旦夕。",
+          "omens": [
+            {
+              "title": "新君刚刚进宫不足一月，根基极浅",
+              "detail": "他只在身边那两百名旧随从里有人脉，朝中公卿大夫和太后都对他极为失望、心中不安。"
+            },
+            {
+              "title": "若贸然带兵冲进宫直接杀君，必然背上弑君篡逆千古骂名",
+              "detail": "要动手废掉一个合法即位的新君，必须先抓紧两件法宝：太后的名分与满朝公卿的联署。"
+            }
+          ],
+          "options": [
+            {
+              "id": "o1_consult",
+              "text": "密会心腹与大司农商议妥当，先逐一摸清朝中重臣与太后的态度",
+              "next_node_id": "n2_council",
+              "is_historical": true,
+              "state_delta": {
+                "authority": 15,
+                "legitimacy": 15
+              },
+              "trait_delta": {
+                "pragmatism": 25,
+                "restraint": 20,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "先暗中串联定下共识，把废立稳稳锁进合法框架里",
+                "outcome": "你悄悄与最为稳重的大司农及核心亲信密谈，确认大家同样忧心社稷后，才决定召集群臣公议并请太后出面主持大局。",
+                "opponent_reaction": "新君还沉醉在享乐与换将美梦中，毫不知晓周围重臣已完成默契串联。",
+                "analysis": "高危废立的第一原则是“绝不孤军背锅”，先织好共识网络再动刀。",
+                "hidden_cost": "串联人数越多，每多一天就多一分泄密风险。",
+                "brief_comment": "密商串联锁定共识，为合法废立铺好了安全底盘。"
+              }
+            },
+            {
+              "id": "o1_force",
+              "text": "立刻调集私兵封锁宫门，当夜冲入寝殿强行逼迫新君写下退位诏书",
+              "next_node_id": "n2_crisis",
+              "is_historical": false,
+              "state_delta": {
+                "authority": 10,
+                "legitimacy": -30
+              },
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": -25,
+                "decisiveness": 25
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "暴力闯宫虽抢得先手，却瞬间激起满朝篡位恐慌",
+                "outcome": "兵锋一亮，满朝公卿立刻人心大乱、人人自危，太后更是吓得不敢轻易盖章，舆论流言四起。",
+                "opponent_reaction": "原本对新君不满的中立大臣，看到私兵逼宫反而开始同情起年轻天子。",
+                "analysis": "缺乏礼法程序掩护的暴力逼退，会把救国举动直接染成权臣篡逆。",
+                "hidden_cost": "正统声望暴跌，后续善后成本成倍飙升。",
+                "brief_comment": "私兵直接闯宫逼退，把废昏君弄成了篡位丑闻。"
+              }
+            },
+            {
+              "id": "o1_wait",
+              "text": "先严词上疏劝诫新君收敛半年，实在无药可救再考虑下一步动作",
+              "next_node_id": "n2_crisis",
+              "is_historical": false,
+              "state_delta": {
+                "authority": -20,
+                "legitimacy": 5
+              },
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": 20,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "留出的半年窗口，恰是对方换光禁军将领的黄金期",
+                "outcome": "新君表面唯唯诺诺应付了几句，暗地里却连夜加紧提拔自己的两百旧从接管各处要害，你的辅政大权迅速被掏空。",
+                "opponent_reaction": "一旦惊动他并给他喘息时间，他绝不会坐以待毙等你下次动手。",
+                "analysis": "面对已经动心夺权的年轻君主，“再给半年机会”等于主动递出反杀刀柄。",
+                "hidden_cost": "失去了低成本控制局势的最佳窗口。",
+                "brief_comment": "打草惊蛇还留出半年，反促成新君加快替换禁军。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "n2_council",
+          "round": 2,
+          "stage_label": "第二幕 · 群臣震怖",
+          "situation": "你借召开朝会之名，将满朝公卿、丞相、御史大夫全部请进殿中，正式抛出了“新君荒唐失德、恐危及宗庙，拟请废黜”的惊天动议。大殿里瞬间死一般寂静——所有大臣都吓得面色惨白、汗流浃背，谁都不敢第一个开口表态，怕站错队掉脑袋。此时你手握兵权，正处于最微妙的一刻。",
+          "omens": [
+            {
+              "title": "众臣怕的不是新君，而是没人敢当第一个担责出头鸟",
+              "detail": "如果有一位德高望重的重臣先引用古例站出来表态，剩下的人就会争先恐后跟着签字。"
+            },
+            {
+              "title": "必须立刻将废立定性为“按祖制保社稷”的集体决议",
+              "detail": "绝不能流露出半分“我想取而代之”或“我个人记恨新君”的私心痕迹。"
+            }
+          ],
+          "options": [
+            {
+              "id": "o2_precedent",
+              "text": "借大司农引用上古贤相废立旧例破冰，请太后亲临大殿主持集体联署",
+              "next_node_id": "n3_aftermath",
+              "is_historical": true,
+              "state_delta": {
+                "authority": 15,
+                "legitimacy": 20
+              },
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 20,
+                "decisiveness": 25
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "用古例与太后名分破除集体沉默，百官瞬间齐声签字",
+                "outcome": "大司农高声援引上古贤相放逐昏君、安顿社稷的典故率先赞同，随后满朝大臣纷纷松了一口气，齐声高呼“谨遵太后诏命”，迅速形成无懈可击的集体决议。",
+                "opponent_reaction": "被孤立的新君看到满朝百官与太后站在同一阵营，彻底失去了对抗底气。",
+                "analysis": "集体沉默需要一个「安全示范者」与「最高法统背书」同时在场，才能把个人冒险转化为全体官僚的合规流程。",
+                "hidden_cost": "虽然合法性稳了，但你也背上了全天下关于“权臣擅行废立”的永恒议论。",
+                "brief_comment": "借古例破冰与太后背书，瞬间化解满朝死寂。"
+              }
+            },
+            {
+              "id": "o2_threaten",
+              "text": "当场按剑怒喝谁敢反对便是同谋，逼迫在场所有公卿立刻画押表态",
+              "next_node_id": "n3_danger",
+              "is_historical": false,
+              "state_delta": {
+                "authority": 5,
+                "legitimacy": -25
+              },
+              "trait_delta": {
+                "pragmatism": -5,
+                "restraint": -25,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "武力胁迫拿到了签名，却在百官心里种下了深深仇怨",
+                "outcome": "大臣们抖着手强忍屈辱签了字，可散会后京城暗流涌动，无数官员都在暗中盘算日后如何反扑清算。",
+                "opponent_reaction": "强迫签字只会证明废立缺乏真正共识，反令新君的旧部更有底气煽动叛乱。",
+                "analysis": "合法程序的灵魂是“让参与者觉得自己有体面的理由签字”，刀逼签字等于自我废除正统光环。",
+                "hidden_cost": "政权内部互信遭到严重摧毁。",
+                "brief_comment": "按剑逼百官签字，虽成其事却种下深刻仇隙。"
+              }
+            },
+            {
+              "id": "o2_stepback",
+              "text": "见群臣无人敢言便宣布散会再议，打算拖到下月等大家自己想通",
+              "next_node_id": "n3_danger",
+              "is_historical": false,
+              "state_delta": {
+                "authority": -25,
+                "legitimacy": -10
+              },
+              "trait_delta": {
+                "pragmatism": -20,
+                "restraint": 15,
+                "decisiveness": -20
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "抛出废立动议却没当天拍板，等于当众向新君发了战书",
+                "outcome": "散会不出一个时辰，风声便已传遍皇宫。新君当场吓怒交加，立刻召集两百旧随从准备今晚鱼死网破。",
+                "opponent_reaction": "政变与废立最忌“说一半停下来”，犹豫就是给对方制造反杀时间。",
+                "analysis": "重大政治摊牌一旦揭开盖子，就必须当天收尾落锁，绝无中场休息余地。",
+                "hidden_cost": "把原本稳操胜券的控场局拖成生死搏命。",
+                "brief_comment": "揭开摊牌盖子却拖延散会，等于提前给对手报信。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "n2_crisis",
+          "round": 2,
+          "stage_label": "第二幕 · 危局失控",
+          "situation": "由于前期处理过于激进或犹豫拖延，宫内消息走漏，新君已率两百多名旧臣闭紧内宫，并派人悄悄联络城外几位地方旧将准备反击。京城流言四起，中立大臣都在暗中观望谁先露怯。你必须立刻扭转极其被动的局面。",
+          "omens": [
+            {
+              "title": "新君手下虽慌张，但只要太后站在你这边就仍占大义",
+              "detail": "城外旧将真正效忠的是皇家正统而非某个新来二十天的王爷。"
+            },
+            {
+              "title": "切忌扩大事态变成屠杀宫廷",
+              "detail": "只要精准隔离核心谋逆随从、保全皇室血脉，局势仍有机会拉回正轨。"
+            }
+          ],
+          "options": [
+            {
+              "id": "o2c_queen",
+              "text": "火速迎请太后发布正式谴责诏书，稳住城外将领并收押新君核心旧从",
+              "next_node_id": "n3_aftermath",
+              "is_historical": false,
+              "state_delta": {
+                "authority": 15,
+                "legitimacy": 15
+              },
+              "trait_delta": {
+                "pragmatism": 25,
+                "restraint": 15,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "急补法统缺口强行稳盘，成功遏制了内外联动风险",
+                "outcome": "太后诏书一发，城外观望的将领立刻停住脚步宣布服从朝廷。内宫两百余随从群龙无首纷纷缴械，危机勉强收住。",
+                "opponent_reaction": "正统大旗重新竖起，让原本跃跃欲试的投机派瞬间缩回手去。",
+                "analysis": "陷入被动后唯一的止损锚点，是立刻夺回最高法统发声权。",
+                "hidden_cost": "虽然没演变成内战，但你在这次动荡中的折损与骂名已远超平稳控场方案。",
+                "brief_comment": "紧急借太后诏书补回正统，勉强压住失控风波。"
+              }
+            },
+            {
+              "id": "o2c_siege",
+              "text": "调集重兵强行架起攻城梯破门杀入内宫，不管三七二十一格杀勿论",
+              "next_node_id": "n3_danger",
+              "is_historical": false,
+              "state_delta": {
+                "authority": 5,
+                "legitimacy": -35
+              },
+              "trait_delta": {
+                "pragmatism": -20,
+                "restraint": -30,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "内宫喋血杀戮过度，彻底沦为天下共愤的乱臣贼子",
+                "outcome": "宫内血流成河，连数名无辜宫人也惨遭波及。天下诸侯震怒，纷纷准备打着讨逆旗号发兵京城。",
+                "opponent_reaction": "血腥屠宫瞬间销毁了你所有的正当性外衣。",
+                "analysis": "把可控的宫廷废立打成惨烈血案，后患无穷。",
+                "hidden_cost": "自己与全族的命运被彻底绑在火药桶上。",
+                "brief_comment": "强攻屠宫毁尽大义，把自身推上天下讨逆靶心。"
+              }
+            },
+            {
+              "id": "o2c_resign",
+              "text": "立刻向宫内交出兵符并自请告老还乡，寄望新君放自己全家一条生路",
+              "next_node_id": "n3_danger",
+              "is_historical": false,
+              "state_delta": {
+                "authority": -40,
+                "legitimacy": -10
+              },
+              "trait_delta": {
+                "pragmatism": -25,
+                "restraint": 15,
+                "decisiveness": -25
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "摊牌后半途交刀投降，等于主动把脖子送到对手砧板上",
+                "outcome": "新君假意微笑收下兵符，不到半个月便罗织谋反罪名将你全家下狱抄没。",
+                "opponent_reaction": "已经撕破脸的权力死局里，单方面缴械换不来丝毫仁慈。",
+                "analysis": "政治博弈最怕先掀桌再认怂，退让只会被视为可趁之机。",
+                "hidden_cost": "全家覆灭，原本追随你的重臣也无一幸免。",
+                "brief_comment": "已经掀桌后再交权求和，只会招致立刻清算。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "n3_aftermath",
+          "round": 3,
+          "stage_label": "第三幕 · 废立收尾",
+          "situation": "新君已被正式宣告废除，太后也准允了群臣决议。眼前只剩最后也是最要命的收尾决策：如何处置刚刚被拉下宝座的废君与那两百多名旧随从，以及从哪儿挑选下一个继任者，才能既稳住皇室血脉，又确保自己退场后全家免遭清算？",
+          "omens": [
+            {
+              "title": "绝不可自己称帝，也不可留着废君的随从制造隐患",
+              "detail": "但若直接处死废君本人，又容易引发皇族宗室兔死狐悲；保留其王爵送回远地封国是最稳妥的体面安置。"
+            },
+            {
+              "title": "新君必须选出身低调、无外强母族却知晓民间疾苦的皇室后裔",
+              "detail": "只有既名正言顺又缺乏豪强班底的年轻宗室，才最适合在过渡期稳定大局。"
+            }
+          ],
+          "options": [
+            {
+              "id": "o3_settle",
+              "text": "留废君性命送回封国监管、严惩蛊惑旧臣，另迎民间成长的皇室后裔",
+              "next_node_id": null,
+              "is_historical": true,
+              "state_delta": {
+                "authority": 15,
+                "legitimacy": 15
+              },
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 25,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "刀下留命保住皇室底线，另立贤明遗孤成就中兴稳局",
+                "outcome": "你坚决不杀废君，只剥夺帝位、赐回原封地软性监管，同时果断诛杀挑拨失德的二百余名随从；随后力排众议迎立一位自幼流落民间、深知疾苦的先帝嫡曾孙继位。政局瞬间风平浪静，新君日后亦开创一代盛世。",
+                "opponent_reaction": "皇室宗亲见你既未称帝又未滥杀天子，纷纷彻底安心归附。",
+                "analysis": "废立收尾的三条铁律：留废君命保皇族心安、斩乱党羽绝复辟隐患、选民间贤裔立长久政统。",
+                "hidden_cost": "虽然当世平稳过渡，但你握权太久太深终究埋下了种子——新君隐忍成熟并等你逝世后，你的家族因不懂及时收敛退场，最终仍难逃被彻底清算的悲剧。",
+                "brief_comment": "不杀废君而迎民间遗孤，既安宗室又稳一代中兴。"
+              }
+            },
+            {
+              "id": "o3_kill",
+              "text": "暗中赐毒酒悄悄处死废君以绝后患，再拥立一名年仅三岁的襁褓幼帝",
+              "next_node_id": null,
+              "is_historical": false,
+              "state_delta": {
+                "authority": 10,
+                "legitimacy": -30
+              },
+              "trait_delta": {
+                "pragmatism": -5,
+                "restraint": -25,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "杀君立幼彻底暴露贪权本质，满朝与后世皆骂权奸",
+                "outcome": "毒杀消息根本瞒不住，朝野瞬间认定了你不过是个恋栈权位的篡臣。虽然暂时扶起幼童，但天下诸侯从此离心离德，叛乱一触即发。",
+                "opponent_reaction": "杀废君和立婴儿叠在一起，是最刺眼的篡位前奏。",
+                "analysis": "过度贪恋眼下控制感、不敢接受成熟新君，只会彻底毁掉所有历史正当性。",
+                "hidden_cost": "个人与家族彻底滑向无路可退的绝境。",
+                "brief_comment": "毒杀废君再立襁褓幼帝，瞬间坐实权奸篡位恶名。"
+              }
+            },
+            {
+              "id": "o3_release",
+              "text": "放废君带着全部两百名旧随从自由归国，不做监管以展示自身大度",
+              "next_node_id": null,
+              "is_historical": false,
+              "state_delta": {
+                "authority": -20,
+                "legitimacy": 10
+              },
+              "trait_delta": {
+                "pragmatism": -20,
+                "restraint": 20,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "妇人之仁纵虎归山，旧随从很快在封地重新串通起兵",
+                "outcome": "这批死党回到地方立刻四处散发冤屈传单、暗中募兵积粮，没过两年便酿成一场新的宗室叛乱，朝廷不得不再次大动干戈。",
+                "opponent_reaction": "放走核心死党等于亲手保留了下次复辟的火种。",
+                "analysis": "政治善后需要对首恶留体面、对挑拨死党斩草除根，二者不可混为一谈。",
+                "hidden_cost": "白白拉长动荡周期，动摇新君统治根基。",
+                "brief_comment": "纵放两百名旧随从归国，等于亲手放回叛乱火种。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "n3_danger",
+          "round": 3,
+          "stage_label": "第三幕 · 残局止损",
+          "situation": "经过前两幕的剧烈冲突，朝野已经对你充满戒备和怨恨，京城内外流言四起。现在你面对最后一次艰难抉择：是用更强硬的手段彻底压制下去，还是立刻收手回归合法轨辙、交出一部分权力换取大局平安？",
+          "omens": [
+            {
+              "title": "继续依靠屠戮与威胁只会把所有人逼成死敌",
+              "detail": "此时若再不把大权和正统光环归还皇室与百官，下一场兵变很快就会落到你头上。"
+            },
+            {
+              "title": "坦诚承认失当并迅速扶立民心所向的新君，仍有挽回余地",
+              "detail": "退一步虽损失威权，却能保住政权不崩溃和家族暂时的体面。"
+            }
+          ],
+          "options": [
+            {
+              "id": "o3d_yield",
+              "text": "立即释放无辜受牵连的大臣，交出禁军重权并请太后迎立贤明宗室",
+              "next_node_id": null,
+              "is_historical": false,
+              "state_delta": {
+                "authority": -10,
+                "legitimacy": 20
+              },
+              "trait_delta": {
+                "pragmatism": 20,
+                "restraint": 25,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "及时刹车勉强保住大局与体面，但辅政威望已大打折扣",
+                "outcome": "朝野紧张气氛总算缓和下来，新君顺利登基并稳住了国家秩序。虽然人们对你此前粗暴手段仍有颇多微词，至少避免了国家分裂与流血浩劫。",
+                "opponent_reaction": "见你主动交出部分兵权并退回法度之内，反对派暂时收起了利刃。",
+                "analysis": "当局面滑向失控边缘时，敢于主动吐出部分不当所得是最后的理智防线。",
+                "hidden_cost": "提前丧失核心话语权，政治生涯从此转入守势。",
+                "brief_comment": "危局中主动交权刹车，虽失威望却守住底线不崩盘。"
+              }
+            },
+            {
+              "id": "o3d_purge",
+              "text": "干脆一不做二不休扩大清洗范围，凡有疑虑之臣全部贬杀以求绝对服从",
+              "next_node_id": null,
+              "is_historical": false,
+              "trait_delta": {
+                "pragmatism": -20,
+                "restraint": -30,
+                "decisiveness": 20
+              },
+              "state_delta": {
+                "authority": 5,
+                "legitimacy": -35
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "恐惧政治愈演愈烈，终在众人联合反扑中彻底倾覆",
+                "outcome": "京城陷入人人自危的恐怖气氛，不到一年便有地方大将与宫廷禁卫里应外合发动兵变，你身败名裂、满门覆灭。",
+                "opponent_reaction": "当所有人都觉得“下一个就是我”时，再强大的镇压也防不住贴身倒戈。",
+                "analysis": "用更大的暴力去掩盖前一次暴力失误，只会加速自我毁灭。",
+                "hidden_cost": "国家陷入长年混乱，家族彻底烟消云散。",
+                "brief_comment": "扩大清洗企图以暴制怨，反加速天下联手反扑。"
+              }
+            },
+            {
+              "id": "o3d_usurp",
+              "text": "顺势借刀威自封摄政王并逼太后让位，企图靠绝对名位压服天下",
+              "next_node_id": null,
+              "is_historical": false,
+              "state_delta": {
+                "authority": 15,
+                "legitimacy": -40
+              },
+              "trait_delta": {
+                "pragmatism": -25,
+                "restraint": -30,
+                "decisiveness": 25
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "强行跨越正统红线篡权，立刻招致各地诸侯合围讨伐",
+                "outcome": "刚刚印好新玺，四方藩王与边关重镇便齐齐起兵讨逆，原本保持中立的士大夫也彻底倒向反对阵营，政权瞬间土崩瓦解。",
+                "opponent_reaction": "跨越了全社会共同信仰的正统底线，再强硬的军权也会在瞬间失去支撑。",
+                "analysis": "辅助者永远不能误把“暂时的控场权”当成“替代整个法统的资格”。",
+                "hidden_cost": "遗臭万年且彻底毁掉了家族的一切退路。",
+                "brief_comment": "强行僭越篡位，瞬间引爆四方讨逆的全面崩盘。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《汉书·霍光传》",
+        "era_and_figure": "西汉昭帝与宣帝时期（公元前 74 年）· 霍光与刘贺",
+        "event_name": "霍光废立昌邑王",
+        "original_quote": "臣光等敢以死争……宜令太后诏废之，以安社稷。乃迎立武帝曾孙病已，是为宣帝。",
+        "historical_truth": "昌邑王刘贺即位仅二十七日便行荒淫千余事并谋危霍光。霍光先密商田延年锁定重臣共识，再借太后诏命完成群臣集体废立，保留刘贺性命送回封地，诛其从臣二百余人，转而迎立流落民间的汉宣帝刘病已，稳住西汉国运；但也埋下了霍光身后霍氏满门遭宣帝清算的伏笔。"
+      }
+    },
+    {
+      "id": "sc_51_dourong_hexi",
+      "code": "51",
+      "title": "荒原择主",
+      "type": "multi_round",
+      "familiarity": "obscure",
+      "entry_node_id": "n1_position",
+      "initial_state": {
+        "autonomy": {
+          "label": "保境筹码",
+          "value": 65,
+          "min": 0,
+          "max": 100
+        },
+        "trust": {
+          "label": "胜方信任",
+          "value": 45,
+          "min": 0,
+          "max": 100
+        }
+      },
+      "nodes": [
+        {
+          "id": "n1_position",
+          "round": 1,
+          "stage_label": "第一幕 · 乱世割据",
+          "situation": "旧王朝崩塌后群雄并起，天下分裂成数个互不统属的强权势力。你原本只是名勋贵子弟，乱世中审时度势争取到了西北荒凉地带五个边郡的统治权。这里土地贫瘠却扼守通商咽喉，民心归附、兵强马壮。眼下东方刚刚冒出一个新兴强权，而紧挨着你的西南部也盘踞着一位野心勃勃的割据枭雄，两家同时派人拉拢你站队。",
+          "omens": [
+            {
+              "title": "西南枭雄离你很近，嘴上许诺联盟却总想吞并你的地盘",
+              "detail": "他地狭兵骄、格局狭窄，即便联手抗东，事后也绝不会容许西北五郡继续保持独立。"
+            },
+            {
+              "title": "东方新君远在千里之外，素以厚道信义著称",
+              "detail": "东方虽然暂时还没打到这里，但大势明显向东倾斜；只是你现在立刻无条件交权过去，却又担心沦为毫无议价力的空壳。"
+            }
+          ],
+          "options": [
+            {
+              "id": "o1_east",
+              "text": "集结五郡豪强统一共识，主动派使者向东方新君呈表归附暂保兵权",
+              "next_node_id": "n2_pressure",
+              "is_historical": true,
+              "state_delta": {
+                "autonomy": 5,
+                "trust": 20
+              },
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 20,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "先定大势方向再握稳筹码，成功抢下首归顺的稀缺红利",
+                "outcome": "你召集五个郡的太守商议定调：“看遍天下群雄，唯有东方那位气度宽宏、最有统一之相。”随即率先派使者穿越大片敌控区去向东方效忠。东方新君大喜，立刻回赠玺书重任你全权统辖西北五郡。",
+                "opponent_reaction": "你这一招先声夺人，让东方新君白白得了一支牵制西南敌人的奇兵。",
+                "analysis": "乱世小割据集团最大价值不在“打赢天下”，而在「大势未彻底明朗前抢先卖个好价钱」。先选对未来的胜者，再顺理成章握住当前地盘的代理权。",
+                "hidden_cost": "提前表态彻底激怒了近在咫尺的西南枭雄，接下来必须独自面对他的报复拉拢。",
+                "brief_comment": "抢先押注未来胜者，以远交之策换取合法自治权。"
+              }
+            },
+            {
+              "id": "o1_west",
+              "text": "听信西南枭雄花言巧语与之结盟，借他兵力先抵挡东方势力西进",
+              "next_node_id": "n2_trap",
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": -20,
+                "trust": -20
+              },
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": 5,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "误把短视枭雄当靠山，很快沦为对方抗东的炮灰前锋",
+                "outcome": "结盟没几天，西南枭雄便开始频频要求你出兵打头阵、交粮草，还悄悄派人渗透策反你手下的几名郡守，五郡独立空间迅速萎缩。",
+                "opponent_reaction": "远处的君主需要你做牵制棋子，近处的枭雄只想把你吞进肚子。",
+                "analysis": "地缘上紧挨着的小霸王永远最想吞并你，与他结盟极易沦为被消耗的肉盾。",
+                "hidden_cost": "不仅丢了东方先归附的黄金窗口，内部信任也开始出现裂痕。",
+                "brief_comment": "紧抱近邻短视枭雄，反被当作消耗前锋且遭渗透。"
+              }
+            },
+            {
+              "id": "o1_solo",
+              "text": "干脆关上所有关隘自立称王，声称谁也不帮独自割据这一方天地",
+              "next_node_id": "n2_trap",
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": 5,
+                "trust": -25
+              },
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -15,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "忽略西北贫瘠缺乏纵深的短板，瞬间成了东西两方的众矢之的",
+                "outcome": "你刚亮出王号，东方新君觉得你野心勃勃难以招安，西南枭雄也趁机打着“讨伐叛逆”旗号频频叩关。商道中断后，五郡很快粮饷吃紧。",
+                "opponent_reaction": "实力不够硬却抢着竖自立招牌，只会提前招来强权联合扼杀。",
+                "analysis": "地处边陲通道、缺乏富庶腹地支撑的割据集团，贸然称王是在透支生存容错率。",
+                "hidden_cost": "既丢掉谈判筹码，也令郡内豪强产生严重恐慌。",
+                "brief_comment": "实力不足却盲目称王，反而招来东西两方同时敌视。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "n2_pressure",
+          "round": 2,
+          "stage_label": "第二幕 · 近邻逼迫",
+          "situation": "果然如你所料，西南枭雄见你暗通东方大为恼怒，一边重金派人游说你手下的郡守动摇军心，一边声称东方新君不久前才遭了几场小败、劝你趁早反水另投他门。甚至连你自己营中都有几名胆小的僚属开始窃窃私语，担心是不是押错了宝。",
+          "omens": [
+            {
+              "title": "西南枭雄如今只是一时嚣张，已彻底得罪东方大势",
+              "detail": "此时若动摇反水，既背上反复无常的骂名，也会在未来决战中被当成死敌清算。"
+            },
+            {
+              "title": "用实打实的战功去帮东方牵制西南，比十封效忠信都管用",
+              "detail": "只要亲率五郡兵马配合东方大军夹击，既能稳住内部摇摆部下，也能让胜方对你刮目相看。"
+            }
+          ],
+          "options": [
+            {
+              "id": "o2_attack",
+              "text": "当众斩断西南来使退路并严明军心，率五郡兵马配合东军正面夹击",
+              "next_node_id": "n3_exit",
+              "is_historical": true,
+              "state_delta": {
+                "autonomy": 5,
+                "trust": 25
+              },
+              "trait_delta": {
+                "pragmatism": 25,
+                "restraint": 10,
+                "decisiveness": 30
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "用行动兑现政治站队，一战击溃摇摆谣言并赢得极高信任",
+                "outcome": "你果断拒绝诱降、亲率五郡精锐兵出要隘，配合东方大军合围击溃西南枭雄主力。内部那些本来还想骑墙的小算盘瞬间闭嘴，东方新君对你赞赏有加。",
+                "opponent_reaction": "口头效忠到处都有，关键时刻敢出兵替我打掉劲敌的伙伴却极稀缺。",
+                "analysis": "押注结盟要产生高额回报，必须在对方尚未完全横扫天下前「交出带血的投名状」。",
+                "hidden_cost": "出兵夹击损耗了部分五郡自己的积蓄兵力，后续必须更加小心规划自己的退场之路。",
+                "brief_comment": "在决战前亲自出兵夹击，把口头归附做成带血信任。"
+              }
+            },
+            {
+              "id": "o2_hedge",
+              "text": "暗中给西南枭雄回信假意虚与委蛇，想两头拖延等他们彻底拼完再选",
+              "next_node_id": "n3_squeeze",
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": -10,
+                "trust": -30
+              },
+              "trait_delta": {
+                "pragmatism": 5,
+                "restraint": 15,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "两头踩船的消息很快败露，瞬间耗光东方新君刚刚建立的信任",
+                "outcome": "西南枭雄转手就把你的暧昧回信泄露给了东方探子。东方新君虽然表面没发作，心里却已经给你贴上了“不可靠墙头草”的标签。",
+                "opponent_reaction": "越想两头占便宜，往往越容易在决战落幕前同时得罪两方。",
+                "analysis": "大势趋于明朗时的犹豫摇摆，会把此前抢先归附赚到的全部红利一口吐光。",
+                "hidden_cost": "提前失去了未来和平交权时的最优待遇。",
+                "brief_comment": "大势将定时企图两头踩船，瞬间毁掉早期信任红利。"
+              }
+            },
+            {
+              "id": "o2_defend",
+              "text": "紧闭关隘拒不发兵出战，只嘴上向东方喊口号却留着精兵保自身",
+              "next_node_id": "n3_squeeze",
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": 10,
+                "trust": -20
+              },
+              "trait_delta": {
+                "pragmatism": 0,
+                "restraint": 10,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "只嘴上效忠不出半分力气，被新朝视为藏兵自重的隐患",
+                "outcome": "东方大军艰难平定西南后，回头看了一眼保存完好、一兵未动的西北五郡，眉头渐渐皱紧——没出过力的人，将来怎么安心留着他掌兵？",
+                "opponent_reaction": "坐山观虎斗固然省兵，却也让你错失了唯一一次证明忠诚的大考。",
+                "analysis": "乱世里“保存实力”是保命本能，但一旦选定新主还只顾藏兵，就等于提醒新主战后第一时间收拾你。",
+                "hidden_cost": "失去了凭战功换取免死金牌和荣华退路的最佳时机。",
+                "brief_comment": "口头归附却闭关藏兵，反让胜方在战后视你为隐患。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "n2_trap",
+          "round": 2,
+          "stage_label": "第二幕 · 绝境改辙",
+          "situation": "由于起初选错了站队或妄图自立，如今东方新朝已渐成扫平天下之势，兵锋直逼西北门户；内部几名郡守见势不妙已经开始私下筹划绑了你去向东方邀功。你手上所剩的筹码已经不多，必须当机立断抓住最后一线生机。",
+          "omens": [
+            {
+              "title": "再顽抗下去，用不了半年内部就会倒戈内爆",
+              "detail": "此时唯有彻底放下幻想、主动献地请罪并协助东方解决近邻，才可能换回一条活路。"
+            },
+            {
+              "title": "东方新君仍需要一个熟悉西北地形的人帮忙安抚降民",
+              "detail": "只要态度足够坦诚低微，仍有可能保住自身性命和家族安稳。"
+            }
+          ],
+          "options": [
+            {
+              "id": "o2t_switch",
+              "text": "果断遣亲信献上五郡图册与西南情报，主动请为前锋赎罪以求宽赦",
+              "next_node_id": "n3_squeeze",
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": -15,
+                "trust": 20
+              },
+              "trait_delta": {
+                "pragmatism": 25,
+                "restraint": 20,
+                "decisiveness": 20
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "及时止损献图交情报，险中保住了全家性命与部分体面",
+                "outcome": "东方新君收下情报后果然松了口，免去你此前观望之罪，但只给你留了个虚职并派亲信重兵接管了西北五郡。",
+                "opponent_reaction": "虽然错过首功红利，但这份识时务的实用价值仍足以换回宽赦。",
+                "analysis": "站错队后唯一正确的姿势不是硬撑面子，而是趁自己尚有“情报和地盘价值”时赶紧套现保命。",
+                "hidden_cost": "原本的封侯大功已化为泡影，从此彻底交出所有地方自主权。",
+                "brief_comment": "及时献图赎罪保住性命，但早已错过头功红利。"
+              }
+            },
+            {
+              "id": "o2t_resist",
+              "text": "斩杀内部主降郡守强行征兵，发誓依托荒漠险关与东方大军死拼到底",
+              "next_node_id": "n3_squeeze",
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": 0,
+                "trust": -35
+              },
+              "trait_delta": {
+                "pragmatism": -25,
+                "restraint": -30,
+                "decisiveness": 15
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "硬拼失了大势又激起内讧，尚未迎战大军城内先开城门",
+                "outcome": "强行镇压主降派反而逼得全军离心离德，东方先锋刚到关外，城内守将便哗变开城将你捆献军前。",
+                "opponent_reaction": "当所有人都看出你必败无疑时，你越狠，倒戈来得越快。",
+                "analysis": "失去胜算后的死扛镇压，只会加快内部瓦解速度。",
+                "hidden_cost": "全家覆灭，原本追随你的西北旧部尽遭连累。",
+                "brief_comment": "强压内讧死磕大势，反而催促守将开城绑人投降。"
+              }
+            },
+            {
+              "id": "o2t_flee",
+              "text": "抛弃家小与五郡独自潜逃往更远的西方大漠，从此隐姓埋名避世不出",
+              "next_node_id": "n3_squeeze",
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": -30,
+                "trust": -20
+              },
+              "trait_delta": {
+                "pragmatism": -10,
+                "restraint": 15,
+                "decisiveness": -10
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "抛下一切仓皇逃亡，不仅失信于部属更难逃荒漠险恶",
+                "outcome": "失去政权护佑后你很快陷入穷困流亡，留在五郡的家人与忠心旧部反而承受了最严厉的审查清算。",
+                "opponent_reaction": "不负责任的逃跑解决不了任何政治账本。",
+                "analysis": "作为一方首领放弃谈判止损而单身遁逃，是最下策的逃避。",
+                "hidden_cost": "晚景凄凉且愧对故旧。",
+                "brief_comment": "弃郡独逃荒漠，既毁名节又连累家人旧部遭清算。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "n3_exit",
+          "round": 3,
+          "stage_label": "第三幕 · 功成退场",
+          "situation": "大局彻底平定，东方新君正式统一天下，威震四海。此时他下旨召你回京城“朝见受赏”，话里话外一片热络。然而你心里最清楚不过：西北五郡兵权虽在你手，但天下已定，容不下任何独立割据的地方强人。若还想恋栈边疆兵马，迟早会成为新朝清洗的第一批目标。",
+          "omens": [
+            {
+              "title": "新君召见既是大赏机会，也是一场忠诚终极考试",
+              "detail": "如果你借口边患推辞不去，或带大批重兵随行，猜忌之火会在瞬间点着。"
+            },
+            {
+              "title": "把所有兵权与五郡地契一次交得干干净净，反而能换取终身富贵",
+              "detail": "主动从“一方霸主”彻底转型为“京城享福的退休老勋贵”，才是乱世群雄最难得的圆满退场。"
+            }
+          ],
+          "options": [
+            {
+              "id": "o3_retire",
+              "text": "亲携家属与五郡户籍兵符轻装入京，将地方实权悉数上交毫无保留",
+              "next_node_id": null,
+              "is_historical": true,
+              "state_delta": {
+                "autonomy": -25,
+                "trust": 30
+              },
+              "trait_delta": {
+                "pragmatism": 30,
+                "restraint": 30,
+                "decisiveness": 25
+              },
+              "result": {
+                "grade": "breakthrough",
+                "summary_tag": "圆满交权主动退场，换回全族数代荣耀与极少数善终奇迹",
+                "outcome": "你绝不找任何托辞，带着全家轻装进京，一见到新君便把五郡印信、兵符与账簿原封不动悉数奉上，同时主动上书自请免去地方兵权、安居京城养老。新君感动于你的识大体与坦荡，破格赐予厚禄高位，令你们家族连续数代享尽荣华。",
+                "opponent_reaction": "他最担心的尾大不掉被你自己亲手拆除了，从此再没有任何理由防备或清算你。",
+                "analysis": "乱世创业最难的从来不是抢到地盘，而是在「地盘还能卖出最高价的那一天，干脆利落地彻底清仓」。早交权换善终，正是最高级别的退场智慧。",
+                "hidden_cost": "你从此彻底失去了曾经说一不二的西北封疆实权，家族命运完全绑定在京城新朝宫廷的沉浮之上；后代若不知收敛，仍有可能卷入外戚倾轧。",
+                "brief_comment": "在最高点轻装入京交尽兵权，成就乱世极罕见善终。"
+              }
+            },
+            {
+              "id": "o3_delay",
+              "text": "称边疆仍有零星流贼未靖请再留驻三年，先派亲生儿子入京代为述职",
+              "next_node_id": null,
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": 10,
+                "trust": -30
+              },
+              "trait_delta": {
+                "pragmatism": -5,
+                "restraint": 10,
+                "decisiveness": -15
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "借口拖延交权瞬间引爆猜忌，让原本的善终变成暗中软禁",
+                "outcome": "你虽然暂时留在了西北，但京城立刻把你的儿子留在手中当隐形人质，并暗中调遣精锐大军步步逼近西北边界，双方的信任一夜清零。",
+                "opponent_reaction": "天下已定还找借口不回京交印，在开国之君眼里几乎等同于意图谋反。",
+                "analysis": "恋栈边权拖延一年，换来的不是多一年潇洒，而是新君加倍的冷血防备。",
+                "hidden_cost": "从此陷入步步惊心的猜忌旋涡，家族极易遭无端清洗。",
+                "brief_comment": "借口边患拖延交权，反让新君瞬间启动人质防备。"
+              }
+            },
+            {
+              "id": "o3_bargain",
+              "text": "入京时带两千精锐亲兵护卫并开条件，请求世袭保留西北一个大郡",
+              "next_node_id": null,
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": 15,
+                "trust": -35
+              },
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -20,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "带兵进京还谈世袭条件，直接踩爆开国君主的终极底线",
+                "outcome": "你的亲兵刚踏进郊外就被重重御林军团团围住解除武装，新君当场冷笑：“朕统一了天下，还要向旧臣买地方吗？”从此你的命运急转直下。",
+                "opponent_reaction": "开国定鼎之后最忌讳“带兵讨价还价”，这是自寻死路的愚行。",
+                "analysis": "交权之时切忌留尾巴谈世袭条件，只有彻底清零威胁感才能拿到最高安全溢价。",
+                "hidden_cost": "前功尽弃，数年积累的功勋与信任一夜归零。",
+                "brief_comment": "带兵入京讨要世袭地盘，直接踩爆统一新朝死线。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "n3_squeeze",
+          "round": 3,
+          "stage_label": "第三幕 · 善后收官",
+          "situation": "大局落定后，你的前期犹豫或误判已令你在新朝处于颇为尴尬的位置。此刻朝廷虽未立刻动刀，却已经把你调离核心军政岗位，要求你搬来京城接受安置。你必须在这最后一步做出清醒决定，避免再犯致命错误。",
+          "omens": [
+            {
+              "title": "此刻再试图讨价还价或联络旧部，只会引来灭顶之灾",
+              "detail": "主动彻底退出军事与地方社交圈，安静度日是保住全家唯一靠谱的路径。"
+            },
+            {
+              "title": "新君乐见旧割据者彻底低调驯服",
+              "detail": "用后半生的克制与本分，换回家族慢慢重新积累信用的机会。"
+            }
+          ],
+          "options": [
+            {
+              "id": "o3s_quiet",
+              "text": "彻底散去旧部亲信并低调搬入京城，闭门谢客安分度过余生",
+              "next_node_id": null,
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": -20,
+                "trust": 20
+              },
+              "trait_delta": {
+                "pragmatism": 20,
+                "restraint": 30,
+                "decisiveness": 10
+              },
+              "result": {
+                "grade": "steady",
+                "summary_tag": "虽然失掉了原本的大好荣耀，总算靠极致低调换回全家平安",
+                "outcome": "你彻底斩断与西北旧将的私人往来，每日只在家中读书莳花。几年后新君见你确实再无半分野心，逐渐放下了防备，你的子孙得以安稳生活下去。",
+                "opponent_reaction": "彻底归隐无害的人，通常不会耗费君主多余的清算精力。",
+                "analysis": "错过最佳卖价后及时降价离场，依然比贪婪硬扛高明得多。",
+                "hidden_cost": "家族未能获得原本可以轻松拿到的开国顶级勋贵待遇。",
+                "brief_comment": "低调散尽旧部闭门谢客，虽失荣耀却保全全家平安。"
+              }
+            },
+            {
+              "id": "o3s_network",
+              "text": "在京城频频设宴联络其他退下来的旧将，暗中抱团互相照应防身",
+              "next_node_id": null,
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": 5,
+                "trust": -30
+              },
+              "trait_delta": {
+                "pragmatism": -15,
+                "restraint": -20,
+                "decisiveness": 5
+              },
+              "result": {
+                "grade": "dead_end",
+                "summary_tag": "退位旧将串联宴饮，在皇权眼里就是最刺眼的谋反前兆",
+                "outcome": "不到半年便有御史密奏“前边镇旧将私下结党”，新君顺势一网打尽，你作为发起人首当其冲被严厉清算。",
+                "opponent_reaction": "原本只是防范单个旧人，一旦抱团就升级成了必须连根拔起的政治集团。",
+                "analysis": "失势旧臣在京城抱团取暖是极大忌讳，越抱团死得越快。",
+                "hidden_cost": "连累一批本可平安养老的旧友一同遭殃。",
+                "brief_comment": "失势旧将私下串联抱团，精准撞上皇帝清党枪口。"
+              }
+            },
+            {
+              "id": "o3s_appeal",
+              "text": "不断上书历数自己当初保全西北的功劳，向新君抱怨待遇过于寒酸",
+              "next_node_id": null,
+              "is_historical": false,
+              "state_delta": {
+                "autonomy": -10,
+                "trust": -25
+              },
+              "trait_delta": {
+                "pragmatism": -20,
+                "restraint": -25,
+                "decisiveness": 0
+              },
+              "result": {
+                "grade": "costly",
+                "summary_tag": "居功抱怨既招嫌厌又显不知进退，平白惹来无端打击",
+                "outcome": "朝中大臣纷纷讥笑你不知天高地厚，新君干脆借口“居功骄纵、言辞失当”削去了你仅剩的微薄爵禄。",
+                "opponent_reaction": "本来就已嫌你站队不够早，如今再抱怨待遇只会加速边缘化。",
+                "analysis": "政治账本从不算过去你“觉得值多少”，只算今天你“手里还能拿出什么”。",
+                "hidden_cost": "彻底毁掉了子孙未来入仕的一线余地。",
+                "brief_comment": "失势后还翻旧账抱怨寒酸，只会加速遭冷落削爵。"
+              }
+            }
+          ]
+        }
+      ],
+      "historical_reveal": {
+        "source": "《后汉书·窦融传》",
+        "era_and_figure": "东汉初年（公元 29–36 年）· 窦融与刘秀",
+        "event_name": "窦融据河西归汉",
+        "original_quote": "融等与五郡太守议，皆以为刘氏复兴，汉德未厌……遂率五郡精锐与汉军会破隗嚣，及陇蜀平，融与五郡太守奉诏入朝，悉上印绶。",
+        "historical_truth": "王莽败亡后，窦融据河西五郡却清醒拒绝称王或投靠隗嚣，率先归附远在东方的刘秀，随后出兵夹击隗嚣兑现信任。陇蜀平定后，窦融主动携家属及五郡户籍兵符入朝交权，获光武帝刘秀盛誉并赐位三公，家族数代显贵，成为乱世割据者善终的顶级范本。"
+      }
+    }
+  ]
+}
