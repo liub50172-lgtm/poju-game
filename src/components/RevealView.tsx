@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
-import type { OptionItem, Scenario, ScenarioNode } from '../types/game';
+import type { DisplayOption, OptionItem, Scenario, ScenarioNode } from '../types/game';
 import { GRADE_META, SCENARIO_TYPE_META } from '../utils/report';
-
-const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
 interface RevealViewProps {
   scenarioIndex: number;
   totalScenarios: number;
   scenario: Scenario;
   node: ScenarioNode;
+  displayOptions: DisplayOption[];
   chosenOption: OptionItem;
   stateDelta?: Record<string, number>;
   isScenarioEnd: boolean;
@@ -22,6 +21,7 @@ export default function RevealView({
   totalScenarios,
   scenario,
   node,
+  displayOptions,
   chosenOption,
   stateDelta,
   isScenarioEnd,
@@ -37,12 +37,12 @@ export default function RevealView({
   }, [scenario.id, node.id, chosenOption.id]);
 
   const gradeMeta = GRADE_META[chosenOption.result.grade];
-  const chosenIdx = node.options.findIndex((o) => o.id === chosenOption.id);
-  const chosenLetter = LETTERS[chosenIdx] ?? '?';
+  const chosenLetter =
+    displayOptions.find((item) => item.option.id === chosenOption.id)?.label ?? '?';
 
-  const otherOptions = node.options
-    .map((opt, idx) => ({ opt, letter: LETTERS[idx] ?? String(idx + 1) }))
-    .filter(({ opt }) => opt.id !== chosenOption.id);
+  const otherOptions = displayOptions
+    .filter((item) => item.option.id !== chosenOption.id)
+    .map((item) => ({ opt: item.option, letter: item.label }));
 
   const deltaEntries =
     stateDelta && scenario.initial_state

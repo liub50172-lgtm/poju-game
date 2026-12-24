@@ -109,10 +109,18 @@ export interface DecisionRecord {
   timestamp: number;
 }
 
+export interface DisplayOption {
+  option: OptionItem;
+  /** 动态分配的展示序号（A–G） */
+  label: string;
+}
+
 export interface RevealSnapshot {
   scenarioId: string;
   nodeId: string;
   optionId: string;
+  /** 本节点洗牌后的选项 ID 顺序，确保 RevealView 与 PlayView 标签完全一致 */
+  optionOrder?: string[];
   stateDelta?: Record<string, number>;
   isScenarioEnd: boolean;
 }
@@ -122,6 +130,8 @@ export interface PackProgress {
   lastView: Exclude<ViewMode, 'home'>;
   currentScenarioIndex: number;
   currentNodeId: string;
+  /** 当前读局节点洗牌后的选项 ID 顺序 */
+  currentOptionOrder?: string[];
   currentState: Record<string, number>;
   lastStateDelta: Record<string, number>;
   decisions: DecisionRecord[];

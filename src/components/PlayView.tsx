@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
-import type { Scenario, ScenarioNode } from '../types/game';
+import type { DisplayOption, Scenario, ScenarioNode } from '../types/game';
 import { SCENARIO_TYPE_META } from '../utils/report';
-
-const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
 interface PlayViewProps {
   scenarioIndex: number;
   totalScenarios: number;
   scenario: Scenario;
   node: ScenarioNode;
+  displayOptions: DisplayOption[];
   currentState: Record<string, number>;
   lastStateDelta: Record<string, number>;
   onSelectOption: (optionId: string) => void;
@@ -20,6 +19,7 @@ export default function PlayView({
   totalScenarios,
   scenario,
   node,
+  displayOptions,
   currentState,
   lastStateDelta,
   onSelectOption,
@@ -29,6 +29,7 @@ export default function PlayView({
 
   useEffect(() => {
     setSelectedId(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [scenario.id, node.id]);
 
   const stateEntries = scenario.initial_state ? Object.entries(scenario.initial_state) : [];
@@ -162,9 +163,8 @@ export default function PlayView({
           <span className="text-[11px] text-bronze">落子前无提示</span>
         </div>
 
-        {node.options.map((opt, idx) => {
+        {displayOptions.map(({ option: opt, label }) => {
           const isSelected = selectedId === opt.id;
-          const letter = LETTERS[idx] ?? String(idx + 1);
           return (
             <button
               key={opt.id}
@@ -184,7 +184,7 @@ export default function PlayView({
                     : 'border border-bronze/35 bg-paper text-bronze'
                 }`}
               >
-                {letter}
+                {label}
               </span>
               <span className="text-[14px] leading-relaxed text-ink">{opt.text}</span>
             </button>
