@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F6F2E9;
+  --color-card: #FCF9F2;
+  --color-ink: #1C1917;
+  --color-ink-muted: #575049;
+  --color-vermilion: #A62C2B;
+  --color-pine: #2A5B4C;
+  --color-bronze: #8C6D46;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F6F2E9;
+    color: #1C1917;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.paper-frame {
+  background-color: #F6F2E9;
+  background-image:
+    radial-gradient(rgba(140, 109, 70, 0.055) 1px, transparent 0),
+    linear-gradient(180deg, rgba(252, 249, 242, 0.72) 0%, rgba(246, 242, 233, 0.96) 100%);
+  background-size: 20px 20px, 100% 100%;
+}
+
+.seal-badge {
+  background-color: #A62C2B;
+  color: #FCF9F2;
+  font-family: var(--font-serif);
+  box-shadow: inset 0 0 0 1px rgba(252, 249, 242, 0.35);
+}
+
+.fade-in {
+  animation: pojuFadeIn 0.28s ease-out both;
+}
+
+@keyframes pojuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
