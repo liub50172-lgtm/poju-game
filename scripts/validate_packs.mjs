@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * 破局 POJU — 题库 JSON 静态校验脚本
+ * 破局 POJU — 多批次题库静态校验脚本（支持 src/data/batches/*.json）
  * 校验内容：
- * 1. 必填字段非空与 pack.id / scenario.id 唯一性
- * 2. entry_node_id 与 next_node_id 无死链；BFS 防孤岛；DFS 防环路；至少一条终局路径
- * 3. micro_probe / single_decision: 1 节点，选项数 5–7
+ * 1. 批次必填字段非空与 batch_id 全局唯一
+ * 2. 全局防重：跨所有批次检查重复的 scenario.id 与 scenario.code
+ * 3. entry_node_id 与 next_node_id 无死链；BFS 防孤岛；DFS 防环路；至少一条终局路径
+ * 4. micro_probe / single_decision: 1 节点，选项数 5–7
  *    multi_round: 3–5 节点，每节点选项数 2–4，state_delta 键必须在 initial_state 中声明
- * 4. 每个剧本至少有 1 个 is_historical: true
- * 5. 每节点严格 2 条征兆；每个选项 text 为 15–35 字纯动作/原话文案
- * 6. 去剧透与零提示扫描（禁止出现真实人名、朝代、地名及诱导暗示词）
+ * 5. 每个剧本至少有 1 个 is_historical: true
+ * 6. 每节点严格 2 条征兆；每个选项 text 为 15–35 字纯动作/原话文案
+ * 7. 去剧透与零提示扫描（静态禁词表 + 每题自身 historical_reveal 人物关键词动态提取）
  */
 
 import fs from 'node:fs';
@@ -17,9 +18,8 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PACKS_DIR = path.resolve(__dirname, '../src/data/packs');
+const BATCHES_DIR = path.resolve(__dirname, '../src/data/batches');
 
-const VALID_DIFFICULTIES = new Set(['intro', 'advanced']);
 const VALID_SCENARIO_TYPES = new Set(['micro_probe', 'single_decision', 'multi_round']);
 const VALID_FAMILIARITIES = new Set(['semi_known', 'obscure']);
 const VALID_GRADES = new Set(['breakthrough', 'steady', 'costly', 'dead_end']);
@@ -33,8 +33,13 @@ const BANNED_SPOILER_WORDS = [
   '刘邦', '项羽', '项伯', '张良', '樊哙', '范增', '项庄', '曹无伤', '陈平',
   '宇文邕', '宇文护', '宇文直', '宇文神举', '宇文孝伯', '王轨', '何泉',
   '北周', '南陈', '长安', '同州', '含仁殿', '酒诰', '玉珽',
-  '东汉', '西汉', '汉末', '秦末', '三国', '建安', '五代',
-  '官渡', '乌巢', '故市', '鸿门', '咸阳', '霸上',
+  '雍齿', '虞诩', '甘茂', '秦武王', '宜阳', '息壤', '武都', '周亚夫', '细柳',
+  '汉文帝', '狄仁杰', '武则天', '郭子仪', '药葛罗', '泾阳', '回纥', '吐蕃',
+  '触龙', '赵太后', '长安君', '丙吉', '寇准', '宋真宗', '澶渊',
+  '费边', '汉尼拔', '屋大维', '奥古斯都', '凯撒', '古罗马',
+  '司马懿', '曹爽', '李胜', '高平陵', '洛水', '于谦', '瓦剌', '也先', '土木堡', '北京',
+  '东汉', '西汉', '汉末', '秦末', '三国', '建安', '五代', '曹魏', '明正统', '战国',
+  '官渡', '乌巢', '故市', '鸿门', '咸阳', '霸上', '荥阳',
   '最佳选项', '正确答案', '标准答案', '史实选择', '明显错误', '最蠢做法',
 ];
 
@@ -56,54 +61,63 @@ function countChars(str) {
   return Array.from(str.trim()).length;
 }
 
-function scanSpoiler(location, text) {
+function buildDynamicSpoilerTerms(hr) {
+  const set = new Set(BANNED_SPOILER_WORDS);
+  if (hr && isNonEmptyString(hr.era_and_figure)) {
+    // 提取 "·" 之后的人物部分
+    const afterDot = hr.era_and_figure.split('·')[1] ?? '';
+    const tokens = afterDot
+      .split(/[与及、，,（）()\s/]+/)
+      .map((t) => t.trim())
+      .filter((t) => t.length >= 2 && t !== '元老院');
+    for (const t of tokens) {
+      // 忽略通用称谓词
+      if (['皇帝', '太后', '太子', '单于', '诸侯'].includes(t)) continue;
+      set.add(t);
+    }
+  }
+  return Array.from(set);
+}
+
+function scanSpoiler(location, text, terms) {
   if (typeof text !== 'string') return;
-  for (const word of BANNED_SPOILER_WORDS) {
+  for (const word of terms) {
     if (text.includes(word)) {
       addError(location, `触发去剧透/零提示规则，包含违禁词 "${word}"`);
     }
   }
 }
 
-function validatePack(fileName, pack, seenPackIds) {
-  if (!pack || typeof pack !== 'object' || Array.isArray(pack)) {
+function validateBatch(fileName, batch, seenBatchIds, seenScenarioIds, seenScenarioCodes) {
+  if (!batch || typeof batch !== 'object' || Array.isArray(batch)) {
     addError(fileName, '顶层必须为 JSON 对象');
     return null;
   }
 
-  for (const key of ['id', 'title', 'subtitle', 'version', 'description']) {
-    if (!isNonEmptyString(pack[key])) {
+  for (const key of ['batch_id', 'title', 'version']) {
+    if (!isNonEmptyString(batch[key])) {
       addError(fileName, `缺少或为空的必填字段 "${key}"`);
     }
   }
 
-  if (isNonEmptyString(pack.id)) {
-    if (seenPackIds.has(pack.id)) {
-      addError(fileName, `重复的 pack.id "${pack.id}"`);
+  if (isNonEmptyString(batch.batch_id)) {
+    if (seenBatchIds.has(batch.batch_id)) {
+      addError(fileName, `重复的 batch_id "${batch.batch_id}"`);
     } else {
-      seenPackIds.add(pack.id);
+      seenBatchIds.add(batch.batch_id);
     }
   }
 
-  if (!VALID_DIFFICULTIES.has(pack.difficulty)) {
-    addError(fileName, `difficulty "${pack.difficulty}" 非法，仅支持 intro | advanced`);
-  }
-
-  if (!Array.isArray(pack.tags) || pack.tags.length === 0 || !pack.tags.every(isNonEmptyString)) {
-    addError(fileName, 'tags 必须为至少包含 1 个非空字符串的数组');
-  }
-
-  if (!Array.isArray(pack.scenarios) || pack.scenarios.length === 0) {
-    addError(fileName, 'scenarios 必须为至少包含 1 局的数组');
+  if (!Array.isArray(batch.scenarios) || batch.scenarios.length === 0) {
+    addError(fileName, 'scenarios 必须为至少包含 1 题的数组');
     return null;
   }
 
-  const seenScenarioIds = new Set();
   let totalNodes = 0;
   let totalOptions = 0;
-  const typeList = [];
+  const typeCounts = { micro_probe: 0, single_decision: 0, multi_round: 0 };
 
-  for (const sc of pack.scenarios) {
+  for (const sc of batch.scenarios) {
     const scLabel = isNonEmptyString(sc?.id) ? sc.id : '(unnamed_scenario)';
     const scLoc = `${fileName} > ${scLabel}`;
 
@@ -113,25 +127,33 @@ function validatePack(fileName, pack, seenPackIds) {
       }
     }
 
+    // 全局防重：scenario.id
     if (isNonEmptyString(sc?.id)) {
       if (seenScenarioIds.has(sc.id)) {
-        addError(scLoc, `卷内 scenario.id 重复: "${sc.id}"`);
+        addError(scLoc, `全局重复的 scenario.id "${sc.id}"（已存在于 ${seenScenarioIds.get(sc.id)}）`);
       } else {
-        seenScenarioIds.add(sc.id);
+        seenScenarioIds.set(sc.id, fileName);
+      }
+    }
+
+    // 全局防重：scenario.code
+    if (isNonEmptyString(sc?.code)) {
+      if (seenScenarioCodes.has(sc.code)) {
+        addError(scLoc, `全局重复的 scenario.code "${sc.code}"（已存在于 ${seenScenarioCodes.get(sc.code)}）`);
+      } else {
+        seenScenarioCodes.set(sc.code, fileName);
       }
     }
 
     if (!VALID_SCENARIO_TYPES.has(sc?.type)) {
       addError(scLoc, `type "${sc?.type}" 非法，仅支持 micro_probe | single_decision | multi_round`);
     } else {
-      typeList.push(`${sc.type}(${sc.id})`);
+      typeCounts[sc.type] += 1;
     }
 
     if (!VALID_FAMILIARITIES.has(sc?.familiarity)) {
       addError(scLoc, `familiarity "${sc?.familiarity}" 非法，仅支持 semi_known | obscure`);
     }
-
-    scanSpoiler(`${scLoc} > title`, sc?.title);
 
     // 校验 historical_reveal
     const hr = sc?.historical_reveal;
@@ -144,6 +166,9 @@ function validatePack(fileName, pack, seenPackIds) {
         }
       }
     }
+
+    const spoilerTerms = buildDynamicSpoilerTerms(hr);
+    scanSpoiler(`${scLoc} > title`, sc?.title, spoilerTerms);
 
     // 校验 initial_state
     const declaredStateKeys = new Set();
@@ -173,7 +198,6 @@ function validatePack(fileName, pack, seenPackIds) {
       }
     }
 
-    // 校验 nodes 数量
     if (!Array.isArray(sc?.nodes) || sc.nodes.length === 0) {
       addError(scLoc, 'nodes 必须为非空数组');
       continue;
@@ -210,7 +234,7 @@ function validatePack(fileName, pack, seenPackIds) {
       if (!isNonEmptyString(node?.situation)) {
         addError(nodeLoc, '缺少或为空的 situation');
       } else {
-        scanSpoiler(`${nodeLoc} > situation`, node.situation);
+        scanSpoiler(`${nodeLoc} > situation`, node.situation, spoilerTerms);
       }
 
       if (!Array.isArray(node?.omens) || node.omens.length !== 2) {
@@ -221,13 +245,12 @@ function validatePack(fileName, pack, seenPackIds) {
           if (!isNonEmptyString(omen?.title) || !isNonEmptyString(omen?.detail)) {
             addError(oLoc, '征兆必须包含非空 title 与 detail');
           } else {
-            scanSpoiler(`${oLoc}.title`, omen.title);
-            scanSpoiler(`${oLoc}.detail`, omen.detail);
+            scanSpoiler(`${oLoc}.title`, omen.title, spoilerTerms);
+            scanSpoiler(`${oLoc}.detail`, omen.detail, spoilerTerms);
           }
         });
       }
 
-      // 校验 options 数量
       if (!Array.isArray(node?.options)) {
         addError(nodeLoc, 'options 必须为数组');
         continue;
@@ -260,7 +283,7 @@ function validatePack(fileName, pack, seenPackIds) {
           if (len < 15 || len > 35) {
             addError(optLoc, `选项 text 字数须在 15–35 字之间，当前为 ${len} 字："${opt.text}"`);
           }
-          scanSpoiler(`${optLoc}.text`, opt.text);
+          scanSpoiler(`${optLoc}.text`, opt.text, spoilerTerms);
         }
 
         if (typeof opt?.is_historical !== 'boolean') {
@@ -322,7 +345,6 @@ function validatePack(fileName, pack, seenPackIds) {
       addError(scLoc, '每个剧本至少要有 1 个 is_historical: true 的选项');
     }
 
-    // 校验入口、死链、可达性、无环与终局可达
     if (!nodeMap.has(sc.entry_node_id)) {
       addError(scLoc, `死链：entry_node_id "${sc.entry_node_id}" 未在 nodes 中定义`);
       continue;
@@ -343,7 +365,6 @@ function validatePack(fileName, pack, seenPackIds) {
       addError(scLoc, '不存在任何 next_node_id === null 的终局选项');
     }
 
-    // BFS 防孤岛
     const visited = new Set([sc.entry_node_id]);
     const queue = [sc.entry_node_id];
     while (queue.length > 0) {
@@ -362,7 +383,6 @@ function validatePack(fileName, pack, seenPackIds) {
       }
     }
 
-    // DFS 三色法防环路
     const color = new Map();
     function dfs(u) {
       color.set(u, 1);
@@ -384,36 +404,37 @@ function validatePack(fileName, pack, seenPackIds) {
 
   return {
     file: fileName,
-    id: pack.id,
-    difficulty: pack.difficulty,
-    scenarios: pack.scenarios.length,
+    batchId: batch.batch_id,
+    scenarios: batch.scenarios.length,
     nodes: totalNodes,
     options: totalOptions,
-    types: typeList.join(', '),
+    typeCounts,
   };
 }
 
 function main() {
-  if (!fs.existsSync(PACKS_DIR)) {
-    console.error(`[ERROR] 题库目录不存在: ${PACKS_DIR}`);
+  if (!fs.existsSync(BATCHES_DIR)) {
+    console.error(`[ERROR] 批次题库目录不存在: ${BATCHES_DIR}`);
     process.exit(1);
   }
 
   const files = fs
-    .readdirSync(PACKS_DIR)
+    .readdirSync(BATCHES_DIR)
     .filter((f) => f.endsWith('.json'))
     .sort();
 
   if (files.length === 0) {
-    console.error('[ERROR] 未找到任何题库 JSON 文件');
+    console.error('[ERROR] 未找到任何批次 JSON 文件');
     process.exit(1);
   }
 
-  const seenPackIds = new Set();
+  const seenBatchIds = new Set();
+  const seenScenarioIds = new Map();
+  const seenScenarioCodes = new Map();
   const summaries = [];
 
   for (const file of files) {
-    const fullPath = path.join(PACKS_DIR, file);
+    const fullPath = path.join(BATCHES_DIR, file);
     let parsed;
     try {
       parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
@@ -421,12 +442,12 @@ function main() {
       addError(file, `JSON 解析失败: ${err.message}`);
       continue;
     }
-    const summary = validatePack(file, parsed, seenPackIds);
+    const summary = validateBatch(file, parsed, seenBatchIds, seenScenarioIds, seenScenarioCodes);
     if (summary) summaries.push(summary);
   }
 
   if (errors.length > 0) {
-    console.error(`\n❌ 题库静态校验失败，共 ${errors.length} 项错误：\n`);
+    console.error(`\n❌ 多批次题库校验失败，共 ${errors.length} 项错误：\n`);
     for (const err of errors) {
       console.error('  ' + err);
     }
@@ -434,10 +455,14 @@ function main() {
     process.exit(1);
   }
 
-  console.log('\n✅ 题库静态校验全部通过（无死链 / 无孤岛 / 无环路 / 选项数与字数合规 / 零剧透）：\n');
+  const totalScenarios = summaries.reduce((acc, s) => acc + s.scenarios, 0);
+  const totalNodes = summaries.reduce((acc, s) => acc + s.nodes, 0);
+  const totalOptions = summaries.reduce((acc, s) => acc + s.options, 0);
+
+  console.log(`\n✅ 多批次题库校验全部通过（${summaries.length} 批次 / ${totalScenarios} 题 / ${totalNodes} 节点 / ${totalOptions} 选项 | 全局无重 ID / 无死链 / 零剧透）：\n`);
   for (const s of summaries) {
     console.log(
-      `  • ${s.file} [${s.id}] | 难度: ${s.difficulty} | 样题: ${s.scenarios} | 节点: ${s.nodes} | 选项: ${s.options} | 题型: ${s.types}`,
+      `  • ${s.file} [${s.batchId}] | 题数: ${s.scenarios}（试探 ${s.typeCounts.micro_probe} / 单次 ${s.typeCounts.single_decision} / 连续 ${s.typeCounts.multi_round}） | 节点: ${s.nodes} | 选项: ${s.options}`,
     );
   }
   console.log('');

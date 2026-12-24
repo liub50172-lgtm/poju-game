@@ -3,30 +3,26 @@ import type { DisplayOption, OptionItem, Scenario, ScenarioNode } from '../types
 import { GRADE_META, SCENARIO_TYPE_META } from '../utils/report';
 
 interface RevealViewProps {
-  scenarioIndex: number;
-  totalScenarios: number;
   scenario: Scenario;
   node: ScenarioNode;
   displayOptions: DisplayOption[];
   chosenOption: OptionItem;
   stateDelta?: Record<string, number>;
   isScenarioEnd: boolean;
-  isLastScenario: boolean;
   onNext: () => void;
+  onRandomNext: () => void;
   onBackHome: () => void;
 }
 
 export default function RevealView({
-  scenarioIndex,
-  totalScenarios,
   scenario,
   node,
   displayOptions,
   chosenOption,
   stateDelta,
   isScenarioEnd,
-  isLastScenario,
   onNext,
+  onRandomNext,
   onBackHome,
 }: RevealViewProps) {
   const [showOthers, setShowOthers] = useState(false);
@@ -51,9 +47,7 @@ export default function RevealView({
 
   const nextButtonLabel = !isScenarioEnd
     ? `进入下一幕（第 ${node.round + 1} 幕）`
-    : isLastScenario
-      ? '生成整卷战报'
-      : '进入下一局';
+    : '返回大厅选局';
 
   return (
     <div className="fade-in flex min-h-screen flex-col px-4 py-5 pb-28">
@@ -70,9 +64,7 @@ export default function RevealView({
           <span className="rounded bg-bronze/12 px-2 py-0.5 text-[11px] font-medium text-bronze">
             {SCENARIO_TYPE_META[scenario.type]}
           </span>
-          <span className="font-serif text-ink-muted">
-            第 {scenarioIndex + 1}/{totalScenarios} 局 · 复盘
-          </span>
+          <span className="font-serif text-ink-muted">编号 {scenario.code} · 复盘</span>
         </div>
       </header>
 
@@ -246,13 +238,32 @@ export default function RevealView({
 
       {/* 底部推进按钮 */}
       <div className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[460px] border-t border-bronze/20 bg-paper/95 px-4 py-3 backdrop-blur-xs">
-        <button
-          type="button"
-          onClick={onNext}
-          className="w-full rounded-lg bg-ink px-4 py-3 text-sm font-medium tracking-wider text-card transition hover:bg-ink/90 active:scale-[0.99]"
-        >
-          {nextButtonLabel}
-        </button>
+        {isScenarioEnd ? (
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={onBackHome}
+              className="rounded-lg border border-bronze/35 bg-card px-4 py-3 text-sm text-ink transition hover:border-bronze"
+            >
+              返回大厅
+            </button>
+            <button
+              type="button"
+              onClick={onRandomNext}
+              className="flex-1 rounded-lg bg-ink px-4 py-3 text-sm font-medium tracking-wider text-card transition hover:bg-ink/90 active:scale-[0.99]"
+            >
+              随机下一局 →
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={onNext}
+            className="w-full rounded-lg bg-ink px-4 py-3 text-sm font-medium tracking-wider text-card transition hover:bg-ink/90 active:scale-[0.99]"
+          >
+            {nextButtonLabel}
+          </button>
+        )}
       </div>
     </div>
   );

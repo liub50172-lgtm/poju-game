@@ -3,54 +3,25 @@ import HomeView from './components/HomeView';
 import PlayView from './components/PlayView';
 import RevealView from './components/RevealView';
 import ReportView from './components/ReportView';
-import { getPackById, PACKS } from './data/packs';
+import { ALL_SCENARIOS, BATCH_LIST, getScenarioById } from './dataLoader';
 import type {
+  ActiveRunState,
   DisplayOption,
+  LibraryProgress,
   OptionItem,
-  Pack,
-  PackProgress,
   Scenario,
   ScenarioNode,
   ViewMode,
 } from './types/game';
-import { computePackReport } from './utils/report';
+import { computeLibraryReport } from './utils/report';
 import {
-  clearPackProgress,
-  loadAllProgress,
-  savePackProgress,
+  clearLibraryProgress,
+  loadLibraryProgress,
+  saveLibraryProgress,
 } from './utils/storage';
-
-function buildInitialState(scenario: Scenario): Record<string, number> {
-  const out: Record<string, number> = {};
-  if (scenario.initial_state) {
-    for (const [key, def] of Object.entries(scenario.initial_state)) {
-      out[key] = def.value;
-    }
-  }
-  return out;
-}
-
-function applyStateDelta(
-  scenario: Scenario,
-  current: Record<string, number>,
-  delta?: Record<string, number>,
-): Record<string, number> {
-  const next = { ...current };
-  if (!delta || !scenario.initial_state) return next;
-  for (const [key, change] of Object.entries(delta)) {
-    const def = scenario.initial_state[key];
-    if (!def) continue;
-    const base = next[key] ?? def.value;
-    next[key] = Math.max(def.min, Math.min(def.max, base + change));
-  }
-  return next;
-}
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
-/**
- * Fisher-Yates 随机洗牌：返回打乱后的选项 ID 序列
- */
 function shuffleOptionIds(options: OptionItem[]): string[] {
   const ids = options.map((o) => o.id);
   for (let i = ids.length - 1; i > 0; i -= 1) {
@@ -82,226 +53,265 @@ function buildDisplayOptions(node: ScenarioNode, order?: string[]): DisplayOptio
   }));
 }
 
-function createFreshProgress(pack: Pack): PackProgress {
-  const first = pack.scenarios[0];
-  const entryNode = first.nodes.find((n) => n.id === first.entry_node_id);
+function buildInitialState(scenario: Scenario): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (scenario.initial_state) {
+    for (const [key, def] of Object.entries(scenario.initial_state)) {
+      out[key] = def.value;
+    }
+  }
+  return out;
+}
+
+function applyStateDelta(
+  scenario: Scenario,
+  current: Record<string, number>,
+  delta?: Record<string, number>,
+): Record<string, number> {
+  const next = { ...current };
+  if (!delta || !scenario.initial_state) return next;
+  for (const [key, change] of Object.entries(delta)) {
+    const def = scenario.initial_state[key];
+    if (!def) continue;
+    const base = next[key] ?? def.value;
+    next[key] = Math.max(def.min, Math.min(def.max, base + change));
+  }
+  return next;
+}
+
+function createFreshRun(scenario: Scenario): ActiveRunState {
+  const entryNode = scenario.nodes.find((n) => n.id === scenario.entry_node_id);
   return {
-    packId: pack.id,
+    scenarioId: scenario.id,
     lastView: 'play',
-    currentScenarioIndex: 0,
-    currentNodeId: first.entry_node_id,
+    currentNodeId: scenario.entry_node_id,
     currentOptionOrder: entryNode ? shuffleOptionIds(entryNode.options) : undefined,
-    currentState: buildInitialState(first),
+    currentState: buildInitialState(scenario),
     lastStateDelta: {},
     decisions: [],
-    completedScenarioIds: [],
     pendingReveal: null,
-    completed: false,
     updatedAt: Date.now(),
   };
 }
 
 export default function App() {
-  const [progressMap, setProgressMap] = useState<Record<string, PackProgress>>(() =>
-    loadAllProgress(),
-  );
-  const [activePackId, setActivePackId] = useState<string | null>(null);
+  const [library, setLibrary] = useState<LibraryProgress>(() => loadLibraryProgress());
   const [view, setView] = useState<ViewMode>('home');
 
-  const activePack = activePackId ? getPackById(activePackId) ?? null : null;
-  const activeProgress = activePackId ? progressMap[activePackId] ?? null : null;
-
-  const commitProgress = (next: PackProgress) => {
-    savePackProgress(next);
-    setProgressMap((prev) => ({ ...prev, [next.packId]: next }));
+  const commitLibrary = (next: LibraryProgress) => {
+    saveLibraryProgress(next);
+    setLibrary(next);
   };
 
-  const handleStartPack = (packId: string) => {
-    const pack = getPackById(packId);
-    if (!pack) return;
-    const fresh = createFreshProgress(pack);
-    commitProgress(fresh);
-    setActivePackId(packId);
+  const handleStartScenario = (scenarioId: string) => {
+    const scenario = getScenarioById(scenarioId);
+    if (!scenario) return;
+    const run = createFreshRun(scenario);
+    commitLibrary({
+      ...library,
+      activeRun: run,
+      updatedAt: Date.now(),
+    });
     setView('play');
   };
 
-  const handleContinuePack = (packId: string) => {
-    const pack = getPackById(packId);
-    const prog = progressMap[packId];
-    if (!pack || !prog) {
-      handleStartPack(packId);
+  const handleContinueActive = () => {
+    const run = library.activeRun;
+    if (!run) return;
+    const scenario = getScenarioById(run.scenarioId);
+    if (!scenario) return;
+
+    if (run.lastView === 'reveal' && run.pendingReveal) {
+      setView('reveal');
       return;
     }
-    setActivePackId(packId);
-    if (prog.completed) {
-      setView('report');
-    } else if (prog.lastView === 'reveal' && prog.pendingReveal) {
-      setView('reveal');
-    } else {
-      const currScenario = pack.scenarios[prog.currentScenarioIndex];
-      const currNode = currScenario?.nodes.find((n) => n.id === prog.currentNodeId);
-      if (currNode && !isValidOptionOrder(currNode, prog.currentOptionOrder)) {
-        commitProgress({
-          ...prog,
+
+    const currNode = scenario.nodes.find((n) => n.id === run.currentNodeId);
+    if (currNode && !isValidOptionOrder(currNode, run.currentOptionOrder)) {
+      commitLibrary({
+        ...library,
+        activeRun: {
+          ...run,
           currentOptionOrder: shuffleOptionIds(currNode.options),
           updatedAt: Date.now(),
-        });
-      }
-      setView('play');
+        },
+        updatedAt: Date.now(),
+      });
     }
+    setView('play');
   };
 
-  const handleViewReport = (packId: string) => {
-    if (!progressMap[packId]?.completed) return;
-    setActivePackId(packId);
-    setView('report');
+  const pickRandomScenarioId = (excludeId?: string): string | null => {
+    if (ALL_SCENARIOS.length === 0) return null;
+    const unplayed = ALL_SCENARIOS.filter(
+      (s) => !library.records[s.id] && s.id !== excludeId,
+    );
+    const pool =
+      unplayed.length > 0
+        ? unplayed
+        : ALL_SCENARIOS.filter((s) => s.id !== excludeId);
+    const finalPool = pool.length > 0 ? pool : ALL_SCENARIOS;
+    const idx = Math.floor(Math.random() * finalPool.length);
+    return finalPool[idx].id;
   };
 
-  const handleRestartPack = (packId: string) => {
-    clearPackProgress(packId);
-    setProgressMap((prev) => {
-      const next = { ...prev };
-      delete next[packId];
-      return next;
-    });
-    handleStartPack(packId);
-  };
-
-  const handleBackHome = () => {
-    setView('home');
+  const handleRandomStart = () => {
+    const targetId = pickRandomScenarioId(library.activeRun?.scenarioId);
+    if (targetId) handleStartScenario(targetId);
   };
 
   const handleSelectOption = (optionId: string) => {
-    if (!activePack || !activeProgress) return;
-    const scenario = activePack.scenarios[activeProgress.currentScenarioIndex];
+    const run = library.activeRun;
+    if (!run) return;
+    const scenario = getScenarioById(run.scenarioId);
     if (!scenario) return;
-    const node = scenario.nodes.find((n) => n.id === activeProgress.currentNodeId);
+    const node = scenario.nodes.find((n) => n.id === run.currentNodeId);
     if (!node) return;
     const option = node.options.find((o) => o.id === optionId);
     if (!option) return;
 
-    const updatedState = applyStateDelta(
-      scenario,
-      activeProgress.currentState,
-      option.state_delta,
-    );
+    const updatedState = applyStateDelta(scenario, run.currentState, option.state_delta);
     const isScenarioEnd = option.next_node_id === null;
-
-    const nextCompletedIds =
-      isScenarioEnd && !activeProgress.completedScenarioIds.includes(scenario.id)
-        ? [...activeProgress.completedScenarioIds, scenario.id]
-        : activeProgress.completedScenarioIds;
-
-    const effectiveOrder = isValidOptionOrder(node, activeProgress.currentOptionOrder)
-      ? activeProgress.currentOptionOrder
+    const effectiveOrder = isValidOptionOrder(node, run.currentOptionOrder)
+      ? run.currentOptionOrder
       : node.options.map((o) => o.id);
 
-    const nextProgress: PackProgress = {
-      ...activeProgress,
-      lastView: 'reveal',
-      currentState: updatedState,
-      lastStateDelta: option.state_delta ?? {},
-      decisions: [
-        ...activeProgress.decisions,
-        {
+    const newDecision = {
+      scenarioId: scenario.id,
+      nodeId: node.id,
+      optionId: option.id,
+      grade: option.result.grade,
+      isHistorical: option.is_historical,
+      traitDelta: option.trait_delta,
+      timestamp: Date.now(),
+    };
+    const nextDecisions = [...run.decisions, newDecision];
+
+    const nextRecords = { ...library.records };
+    if (isScenarioEnd) {
+      nextRecords[scenario.id] = {
+        scenarioId: scenario.id,
+        finalGrade: option.result.grade,
+        hitHistorical: nextDecisions.every((d) => d.isHistorical),
+        decisions: nextDecisions,
+        completedAt: Date.now(),
+      };
+    }
+
+    commitLibrary({
+      records: nextRecords,
+      activeRun: {
+        ...run,
+        lastView: 'reveal',
+        currentState: updatedState,
+        lastStateDelta: option.state_delta ?? {},
+        decisions: nextDecisions,
+        pendingReveal: {
           scenarioId: scenario.id,
           nodeId: node.id,
           optionId: option.id,
-          grade: option.result.grade,
-          isHistorical: option.is_historical,
-          traitDelta: option.trait_delta,
-          timestamp: Date.now(),
+          optionOrder: effectiveOrder,
+          stateDelta: option.state_delta,
+          isScenarioEnd,
         },
-      ],
-      completedScenarioIds: nextCompletedIds,
-      pendingReveal: {
-        scenarioId: scenario.id,
-        nodeId: node.id,
-        optionId: option.id,
-        optionOrder: effectiveOrder,
-        stateDelta: option.state_delta,
-        isScenarioEnd,
+        updatedAt: Date.now(),
       },
       updatedAt: Date.now(),
-    };
-
-    commitProgress(nextProgress);
+    });
     setView('reveal');
   };
 
   const handleNextAfterReveal = () => {
-    if (!activePack || !activeProgress || !activeProgress.pendingReveal) return;
-    const { scenarioId, nodeId, optionId, isScenarioEnd } = activeProgress.pendingReveal;
-    const scenario = activePack.scenarios.find((s) => s.id === scenarioId);
+    const run = library.activeRun;
+    if (!run || !run.pendingReveal) {
+      setView('home');
+      return;
+    }
+    const { scenarioId, nodeId, optionId, isScenarioEnd } = run.pendingReveal;
+    const scenario = getScenarioById(scenarioId);
     const node = scenario?.nodes.find((n) => n.id === nodeId);
     const option = node?.options.find((o) => o.id === optionId);
 
     if (!isScenarioEnd && option?.next_node_id) {
       const nextNode = scenario?.nodes.find((n) => n.id === option.next_node_id);
-      commitProgress({
-        ...activeProgress,
-        lastView: 'play',
-        currentNodeId: option.next_node_id,
-        currentOptionOrder: nextNode ? shuffleOptionIds(nextNode.options) : undefined,
-        pendingReveal: null,
+      commitLibrary({
+        ...library,
+        activeRun: {
+          ...run,
+          lastView: 'play',
+          currentNodeId: option.next_node_id,
+          currentOptionOrder: nextNode ? shuffleOptionIds(nextNode.options) : undefined,
+          pendingReveal: null,
+          updatedAt: Date.now(),
+        },
         updatedAt: Date.now(),
       });
       setView('play');
       return;
     }
 
-    const nextIdx = activeProgress.currentScenarioIndex + 1;
-    if (nextIdx < activePack.scenarios.length) {
-      const nextScenario = activePack.scenarios[nextIdx];
-      const nextEntryNode = nextScenario.nodes.find(
-        (n) => n.id === nextScenario.entry_node_id,
-      );
-      commitProgress({
-        ...activeProgress,
-        lastView: 'play',
-        currentScenarioIndex: nextIdx,
-        currentNodeId: nextScenario.entry_node_id,
-        currentOptionOrder: nextEntryNode
-          ? shuffleOptionIds(nextEntryNode.options)
-          : undefined,
-        currentState: buildInitialState(nextScenario),
-        lastStateDelta: {},
-        pendingReveal: null,
-        updatedAt: Date.now(),
-      });
-      setView('play');
-      return;
-    }
-
-    commitProgress({
-      ...activeProgress,
-      lastView: 'report',
-      pendingReveal: null,
-      completed: true,
+    // 单局完成：清理 activeRun，返回大厅
+    commitLibrary({
+      ...library,
+      activeRun: null,
       updatedAt: Date.now(),
     });
+    setView('home');
+  };
+
+  const handleRandomNextAfterReveal = () => {
+    const currentId = library.activeRun?.scenarioId;
+    const nextId = pickRandomScenarioId(currentId);
+    if (!nextId) {
+      handleNextAfterReveal();
+      return;
+    }
+    handleStartScenario(nextId);
+  };
+
+  const handleBackHome = () => {
+    if (library.activeRun?.pendingReveal?.isScenarioEnd) {
+      commitLibrary({
+        ...library,
+        activeRun: null,
+        updatedAt: Date.now(),
+      });
+    }
+    setView('home');
+  };
+
+  const handleViewReport = () => {
+    if (Object.keys(library.records).length === 0) return;
     setView('report');
   };
 
-  const activeReport = useMemo(() => {
-    if (!activePack || !activeProgress) return null;
-    return computePackReport(activePack, activeProgress.decisions);
-  }, [activePack, activeProgress]);
+  const handleClearProgress = () => {
+    clearLibraryProgress();
+    setLibrary({
+      records: {},
+      activeRun: null,
+      updatedAt: Date.now(),
+    });
+    setView('home');
+  };
+
+  const report = useMemo(
+    () => computeLibraryReport(ALL_SCENARIOS, library.records),
+    [library.records],
+  );
 
   const renderContent = () => {
-    if (view === 'play' && activePack && activeProgress) {
-      const scenario = activePack.scenarios[activeProgress.currentScenarioIndex];
-      const node = scenario?.nodes.find((n) => n.id === activeProgress.currentNodeId);
+    if (view === 'play' && library.activeRun) {
+      const scenario = getScenarioById(library.activeRun.scenarioId);
+      const node = scenario?.nodes.find((n) => n.id === library.activeRun?.currentNodeId);
       if (scenario && node) {
         return (
           <PlayView
-            scenarioIndex={activeProgress.currentScenarioIndex}
-            totalScenarios={activePack.scenarios.length}
             scenario={scenario}
             node={node}
-            displayOptions={buildDisplayOptions(node, activeProgress.currentOptionOrder)}
-            currentState={activeProgress.currentState}
-            lastStateDelta={activeProgress.lastStateDelta}
+            displayOptions={buildDisplayOptions(node, library.activeRun.currentOptionOrder)}
+            currentState={library.activeRun.currentState}
+            lastStateDelta={library.activeRun.lastStateDelta}
             onSelectOption={handleSelectOption}
             onBackHome={handleBackHome}
           />
@@ -309,37 +319,34 @@ export default function App() {
       }
     }
 
-    if (view === 'reveal' && activePack && activeProgress?.pendingReveal) {
+    if (view === 'reveal' && library.activeRun?.pendingReveal) {
       const { scenarioId, nodeId, optionId, optionOrder, stateDelta, isScenarioEnd } =
-        activeProgress.pendingReveal;
-      const scenarioIndex = activePack.scenarios.findIndex((s) => s.id === scenarioId);
-      const scenario = activePack.scenarios[scenarioIndex];
+        library.activeRun.pendingReveal;
+      const scenario = getScenarioById(scenarioId);
       const node = scenario?.nodes.find((n) => n.id === nodeId);
       const option = node?.options.find((o) => o.id === optionId);
       if (scenario && node && option) {
         return (
           <RevealView
-            scenarioIndex={scenarioIndex}
-            totalScenarios={activePack.scenarios.length}
             scenario={scenario}
             node={node}
             displayOptions={buildDisplayOptions(node, optionOrder)}
             chosenOption={option}
             stateDelta={stateDelta}
             isScenarioEnd={isScenarioEnd}
-            isLastScenario={scenarioIndex === activePack.scenarios.length - 1}
             onNext={handleNextAfterReveal}
+            onRandomNext={handleRandomNextAfterReveal}
             onBackHome={handleBackHome}
           />
         );
       }
     }
 
-    if (view === 'report' && activePack && activeReport) {
+    if (view === 'report') {
       return (
         <ReportView
-          report={activeReport}
-          onRestart={() => handleRestartPack(activePack.id)}
+          report={report}
+          onRestart={handleClearProgress}
           onBackHome={handleBackHome}
         />
       );
@@ -347,12 +354,14 @@ export default function App() {
 
     return (
       <HomeView
-        packs={PACKS}
-        progressMap={progressMap}
-        onStartPack={handleStartPack}
-        onContinuePack={handleContinuePack}
+        scenarios={ALL_SCENARIOS}
+        records={library.records}
+        activeRun={library.activeRun}
+        batchCount={BATCH_LIST.length}
+        onStartScenario={handleStartScenario}
+        onContinueActive={handleContinueActive}
+        onRandomStart={handleRandomStart}
         onViewReport={handleViewReport}
-        onRestartPack={handleRestartPack}
       />
     );
   };

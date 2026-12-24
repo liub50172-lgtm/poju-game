@@ -1,8 +1,8 @@
 import type {
-  DecisionRecord,
+  LibraryReport,
   OutcomeGrade,
-  Pack,
-  PackReport,
+  Scenario,
+  ScenarioRecord,
   ScenarioSummaryItem,
   ScenarioType,
   TraitInsight,
@@ -60,8 +60,9 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 function normalizeTrait(rawDelta: number, count: number): number {
-  const scale = count > 0 ? Math.max(0.45, Math.min(0.85, 3.0 / count)) : 0.7;
-  return Math.round(clamp(50 + rawDelta * scale, 10, 96));
+  if (count <= 0) return 50;
+  const avg = rawDelta / count;
+  return Math.round(clamp(50 + avg * 1.9, 10, 96));
 }
 
 function describeTrait(key: keyof TraitScores, score: number): { tagline: string; analysis: string } {
@@ -124,20 +125,21 @@ function describeTrait(key: keyof TraitScores, score: number): { tagline: string
 function resolveArchetype(
   scores: TraitScores,
   breakthroughCount: number,
-  totalScenarios: number,
+  completedCount: number,
 ): { title: string; seal: string; summary: string; comment: string } {
   const { pragmatism: p, restraint: r, decisiveness: d } = scores;
   const highP = p >= 66;
   const highR = r >= 66;
   const highD = d >= 66;
+  const rate = completedCount > 0 ? breakthroughCount / completedCount : 0;
 
-  if (breakthroughCount >= totalScenarios && highP && highD) {
+  if (completedCount >= 3 && rate >= 0.7 && highP && highD) {
     return {
       title: '审势破局者',
       seal: '破局',
       summary: '拆解结构 · 善用交换与止损',
       comment:
-        '你在这卷里没有被人物口碑或场面话带偏，能先辨认对方的顾虑、面子与底线，再决定什么时候给台阶、什么时候果断抽身。需要注意的是，这些看似漂亮的解法同样押上了极高的信任或他人风险。',
+        '你在多局推演里没有被人物口碑或场面话带偏，能先辨认对方的顾虑、面子与底线，再决定什么时候给台阶、什么时候果断抽身。需要注意的是，许多历史上的高胜率解法同样押上了极高的信任或他人风险。',
     };
   }
   if (highP && highR && highD) {
@@ -185,52 +187,61 @@ function resolveArchetype(
   };
 }
 
-export function computePackReport(pack: Pack, decisions: DecisionRecord[]): PackReport {
+export function computeLibraryReport(
+  allScenarios: Scenario[],
+  records: Record<string, ScenarioRecord>,
+): LibraryReport {
+  const scenarioMap = new Map(allScenarios.map((s) => [s.id, s]));
+  const completedList = Object.values(records)
+    .filter((rec) => scenarioMap.has(rec.scenarioId))
+    .sort((a, b) => b.completedAt - a.completedAt);
+
   let rawP = 0;
   let rawR = 0;
   let rawD = 0;
   let historicalHitCount = 0;
-
-  for (const dec of decisions) {
-    rawP += dec.traitDelta.pragmatism;
-    rawR += dec.traitDelta.restraint;
-    rawD += dec.traitDelta.decisiveness;
-    if (dec.isHistorical) historicalHitCount += 1;
-  }
-
-  const scores: TraitScores = {
-    pragmatism: normalizeTrait(rawP, decisions.length),
-    restraint: normalizeTrait(rawR, decisions.length),
-    decisiveness: normalizeTrait(rawD, decisions.length),
-  };
-
+  let totalDecisionCount = 0;
   let breakthroughCount = 0;
   let steadyCount = 0;
   let costlyCount = 0;
   let deadEndCount = 0;
 
-  const scenarioSummaries: ScenarioSummaryItem[] = pack.scenarios.map((sc) => {
-    const scDecs = decisions.filter((d) => d.scenarioId === sc.id);
-    const lastDec = scDecs[scDecs.length - 1];
-    const finalGrade: OutcomeGrade = lastDec ? lastDec.grade : 'dead_end';
+  const scenarioSummaries: ScenarioSummaryItem[] = [];
 
-    if (finalGrade === 'breakthrough') breakthroughCount += 1;
-    else if (finalGrade === 'steady') steadyCount += 1;
-    else if (finalGrade === 'costly') costlyCount += 1;
+  for (const rec of completedList) {
+    const sc = scenarioMap.get(rec.scenarioId)!;
+    if (rec.finalGrade === 'breakthrough') breakthroughCount += 1;
+    else if (rec.finalGrade === 'steady') steadyCount += 1;
+    else if (rec.finalGrade === 'costly') costlyCount += 1;
     else deadEndCount += 1;
 
-    return {
+    for (const dec of rec.decisions) {
+      rawP += dec.traitDelta.pragmatism;
+      rawR += dec.traitDelta.restraint;
+      rawD += dec.traitDelta.decisiveness;
+      if (dec.isHistorical) historicalHitCount += 1;
+      totalDecisionCount += 1;
+    }
+
+    scenarioSummaries.push({
       scenarioId: sc.id,
       code: sc.code,
       title: sc.title,
       type: sc.type,
-      finalGrade,
-      hitHistorical: scDecs.length > 0 && scDecs.every((d) => d.isHistorical),
+      finalGrade: rec.finalGrade,
+      hitHistorical: rec.hitHistorical,
       eventName: sc.historical_reveal.event_name,
       eraAndFigure: sc.historical_reveal.era_and_figure,
       source: sc.historical_reveal.source,
-    };
-  });
+      completedAt: rec.completedAt,
+    });
+  }
+
+  const scores: TraitScores = {
+    pragmatism: normalizeTrait(rawP, totalDecisionCount),
+    restraint: normalizeTrait(rawR, totalDecisionCount),
+    decisiveness: normalizeTrait(rawD, totalDecisionCount),
+  };
 
   const insights: TraitInsight[] = (['pragmatism', 'restraint', 'decisiveness'] as const).map(
     (key) => {
@@ -245,35 +256,36 @@ export function computePackReport(pack: Pack, decisions: DecisionRecord[]): Pack
     },
   );
 
-  const archetype = resolveArchetype(scores, breakthroughCount, pack.scenarios.length);
+  const archetype = resolveArchetype(scores, breakthroughCount, completedList.length);
   const now = new Date();
   const generatedAt = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
 
-  const lines = scenarioSummaries.map(
-    (s) => `${s.code}《${s.title}》：${GRADE_META[s.finalGrade].label}（原型：${s.eraAndFigure}）`,
-  );
+  const recentLines = scenarioSummaries
+    .slice(0, 6)
+    .map((s) => `${s.code}《${s.title}》：${GRADE_META[s.finalGrade].label}（原型：${s.eraAndFigure}）`);
 
   const shareText = [
-    `【破局 POJU】${pack.title}`,
-    `推演称号：「${archetype.title}」｜破局 ${breakthroughCount}/${pack.scenarios.length}｜契合史实 ${historicalHitCount}/${decisions.length} 步`,
+    `【破局 POJU】题库推演战报（已结 ${completedList.length}/${allScenarios.length} 局）`,
+    `推演称号：「${archetype.title}」｜破局 ${breakthroughCount}｜契合史实 ${historicalHitCount}/${totalDecisionCount} 步`,
     `务实 ${scores.pragmatism} ｜ 隐忍 ${scores.restraint} ｜ 止损果断 ${scores.decisiveness}`,
     '',
     archetype.comment,
     '',
-    ...lines,
+    ...recentLines,
   ].join('\n');
 
   return {
-    packId: pack.id,
-    packTitle: pack.title,
-    packSubtitle: pack.subtitle,
-    totalScenarios: pack.scenarios.length,
+    packId: 'library',
+    packTitle: `题库已结 ${completedList.length} / ${allScenarios.length} 局`,
+    packSubtitle: '破局 POJU · 多批次历史博弈引擎',
+    totalScenariosInLibrary: allScenarios.length,
+    completedScenariosCount: completedList.length,
     breakthroughCount,
     steadyCount,
     costlyCount,
     deadEndCount,
     historicalHitCount,
-    totalDecisionCount: decisions.length,
+    totalDecisionCount,
     scores,
     insights,
     archetypeTitle: archetype.title,

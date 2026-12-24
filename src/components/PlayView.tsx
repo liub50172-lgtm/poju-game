@@ -3,8 +3,6 @@ import type { DisplayOption, Scenario, ScenarioNode } from '../types/game';
 import { SCENARIO_TYPE_META } from '../utils/report';
 
 interface PlayViewProps {
-  scenarioIndex: number;
-  totalScenarios: number;
   scenario: Scenario;
   node: ScenarioNode;
   displayOptions: DisplayOption[];
@@ -15,8 +13,6 @@ interface PlayViewProps {
 }
 
 export default function PlayView({
-  scenarioIndex,
-  totalScenarios,
   scenario,
   node,
   displayOptions,
@@ -49,9 +45,7 @@ export default function PlayView({
           <span className="rounded bg-bronze/12 px-2 py-0.5 text-[11px] font-medium text-bronze">
             {SCENARIO_TYPE_META[scenario.type]}
           </span>
-          <span className="font-serif text-ink-muted">
-            第 {scenarioIndex + 1}/{totalScenarios} 局
-          </span>
+          <span className="font-serif text-ink-muted">编号 {scenario.code}</span>
         </div>
       </header>
 

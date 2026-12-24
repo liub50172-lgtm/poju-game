@@ -1,4 +1,4 @@
-import type { PackReport } from '../types/game';
+import type { LibraryReport } from '../types/game';
 import { GRADE_META, SCENARIO_TYPE_META, TRAIT_META } from './report';
 
 const POSTER_WIDTH = 750;
@@ -87,9 +87,9 @@ function drawCornerMark(
 }
 
 /**
- * 原生 Canvas 绘制 750×1180 高清竖版宣纸风战报 PNG
+ * 原生 Canvas 绘制 750×1180 高清竖版宣纸风战报 PNG（兼容 100+ 题库规模）
  */
-export function renderPosterDataUrl(report: PackReport): string {
+export function renderPosterDataUrl(report: LibraryReport): string {
   const canvas = document.createElement('canvas');
   canvas.width = POSTER_WIDTH;
   canvas.height = POSTER_HEIGHT;
@@ -98,7 +98,6 @@ export function renderPosterDataUrl(report: PackReport): string {
     throw new Error('浏览器不支持 Canvas 2D 渲染');
   }
 
-  // 1. 宣纸暖白底色与极淡肌理
   ctx.fillStyle = '#F6F2E9';
   ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT);
 
@@ -109,7 +108,6 @@ export function renderPosterDataUrl(report: PackReport): string {
     }
   }
 
-  // 2. 古铜金双线边框与回纹角饰
   ctx.strokeStyle = 'rgba(140, 109, 70, 0.45)';
   ctx.lineWidth = 2;
   ctx.strokeRect(30, 30, POSTER_WIDTH - 60, POSTER_HEIGHT - 60);
@@ -125,7 +123,6 @@ export function renderPosterDataUrl(report: PackReport): string {
   const cardX = 68;
   const cardW = POSTER_WIDTH - 136;
 
-  // 3. 顶部朱砂「破局」印章与卷名
   drawRoundRect(ctx, cardX, 72, 60, 60, 6);
   ctx.fillStyle = '#A62C2B';
   ctx.fill();
@@ -148,7 +145,6 @@ export function renderPosterDataUrl(report: PackReport): string {
   ctx.font = `400 17px ${FONT_SANS}`;
   ctx.fillText(report.packTitle, cardX + 78, 120);
 
-  // 分割线
   ctx.strokeStyle = 'rgba(140, 109, 70, 0.28)';
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -156,17 +152,15 @@ export function renderPosterDataUrl(report: PackReport): string {
   ctx.lineTo(cardX + cardW, 158);
   ctx.stroke();
 
-  // 4. 称号主区
   ctx.textAlign = 'center';
   ctx.fillStyle = '#8C6D46';
   ctx.font = `500 16px ${FONT_SANS}`;
-  ctx.fillText('本卷推演称号', POSTER_WIDTH / 2, 206);
+  ctx.fillText('当前推演称号', POSTER_WIDTH / 2, 206);
 
   ctx.fillStyle = '#1C1917';
   ctx.font = `700 62px ${FONT_SERIF}`;
   ctx.fillText(report.archetypeTitle, POSTER_WIDTH / 2, 278);
 
-  // 朱砂小印章副标
   const pillW = 280;
   drawRoundRect(ctx, (POSTER_WIDTH - pillW) / 2, 320, pillW, 38, 19);
   ctx.fillStyle = 'rgba(166, 44, 43, 0.08)';
@@ -179,12 +173,15 @@ export function renderPosterDataUrl(report: PackReport): string {
   ctx.font = `500 16px ${FONT_SANS}`;
   ctx.fillText(report.archetypeSummary, POSTER_WIDTH / 2, 340);
 
-  // 四格战绩摘要
   const statItems = [
     { label: '险中破局', value: `${report.breakthroughCount}`, color: '#2A5B4C' },
     { label: '稳健守成', value: `${report.steadyCount}`, color: '#6E5535' },
     { label: '虽生犹亏', value: `${report.costlyCount}`, color: '#8C5B23' },
-    { label: '史实契合', value: `${report.historicalHitCount}/${report.totalDecisionCount}`, color: '#A62C2B' },
+    {
+      label: '史实契合',
+      value: `${report.historicalHitCount}/${report.totalDecisionCount}`,
+      color: '#A62C2B',
+    },
   ];
   const statY = 390;
   const gap = 14;
@@ -209,7 +206,6 @@ export function renderPosterDataUrl(report: PackReport): string {
     ctx.fillText(item.label, bx + boxW / 2, statY + 64);
   });
 
-  // 5. 三维倾向卡片
   const traitY = 504;
   drawRoundRect(ctx, cardX, traitY, cardW, 258, 12);
   ctx.fillStyle = '#FCF9F2';
@@ -226,7 +222,7 @@ export function renderPosterDataUrl(report: PackReport): string {
   ctx.fillStyle = '#8C6D46';
   ctx.font = `400 13px ${FONT_SANS}`;
   ctx.textAlign = 'right';
-  ctx.fillText('满分 100 · 按整卷落子倾向统计', cardX + cardW - 26, traitY + 34);
+  ctx.fillText('满分 100 · 按已结落子统计', cardX + cardW - 26, traitY + 34);
 
   report.insights.forEach((ins, idx) => {
     const rowY = traitY + 80 + idx * 62;
@@ -258,7 +254,6 @@ export function renderPosterDataUrl(report: PackReport): string {
     ctx.fill();
   });
 
-  // 6. 总评语卡片
   const commentY = 772;
   drawRoundRect(ctx, cardX, commentY, cardW, 140, 12);
   ctx.fillStyle = '#FCF9F2';
@@ -267,7 +262,6 @@ export function renderPosterDataUrl(report: PackReport): string {
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // 左侧古铜金竖条
   ctx.fillStyle = '#8C6D46';
   ctx.fillRect(cardX, commentY + 18, 4, 104);
 
@@ -280,12 +274,15 @@ export function renderPosterDataUrl(report: PackReport): string {
   ctx.font = `400 16px ${FONT_SERIF}`;
   drawWrappedText(ctx, report.comment, cardX + 24, commentY + 56, cardW - 48, 25, 3);
 
-  // 7. 本卷各局结果简表（支持最多 6 局 2 列 × 3 行紧凑网格）
   const listY = 934;
   ctx.fillStyle = '#8C6D46';
   ctx.font = `600 15px ${FONT_SANS}`;
   ctx.textAlign = 'left';
-  ctx.fillText(`本卷各局结果（${report.scenarioSummaries.length} 局）`, cardX + 4, listY + 10);
+  const showLabel =
+    report.scenarioSummaries.length > 6
+      ? `近期完成（展示 6 / 共 ${report.completedScenariosCount} 局）`
+      : `已完成战果（${report.completedScenariosCount} 局）`;
+  ctx.fillText(showLabel, cardX + 4, listY + 10);
 
   const items = report.scenarioSummaries.slice(0, 6);
   const colGap = 12;
@@ -316,14 +313,13 @@ export function renderPosterDataUrl(report: PackReport): string {
     ctx.textAlign = 'right';
     ctx.fillStyle = '#6E655B';
     ctx.font = `400 11px ${FONT_SANS}`;
-    ctx.fillText(SCENARIO_TYPE_META[sc.type], ix + cellW - 58, iy + 20);
+    ctx.fillText(SCENARIO_TYPE_META[sc.type], ix + cellW - 56, iy + 20);
 
     ctx.fillStyle = gMeta.color;
     ctx.font = `600 12px ${FONT_SANS}`;
     ctx.fillText(gMeta.shortLabel, ix + cellW - 12, iy + 20);
   });
 
-  // 8. 底部落款
   ctx.strokeStyle = 'rgba(140, 109, 70, 0.28)';
   ctx.lineWidth = 1;
   ctx.beginPath();
@@ -344,11 +340,11 @@ export function renderPosterDataUrl(report: PackReport): string {
   return canvas.toDataURL('image/png');
 }
 
-export function downloadPosterPng(report: PackReport): void {
+export function downloadPosterPng(report: LibraryReport): void {
   const dataUrl = renderPosterDataUrl(report);
   const link = document.createElement('a');
   link.href = dataUrl;
-  link.download = `破局_${report.packId}_${report.archetypeTitle}.png`;
+  link.download = `破局_战报_${report.archetypeTitle}.png`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

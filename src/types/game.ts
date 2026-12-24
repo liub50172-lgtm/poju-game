@@ -1,9 +1,7 @@
 /**
  * 破局 POJU — 核心 TypeScript 类型定义
- * 严格对齐 docs/SCHEMA.md（snake_case JSON 数据协议）
+ * 支持多批次自动加载（src/data/batches/*.json），兼容百题以上无限扩展
  */
-
-export type PackDifficulty = 'intro' | 'advanced';
 
 export type ScenarioType = 'micro_probe' | 'single_decision' | 'multi_round';
 
@@ -84,20 +82,29 @@ export interface Scenario {
   historical_reveal: HistoricalReveal;
 }
 
-export interface Pack {
-  id: string;
+export interface BatchFile {
+  batch_id: string;
   title: string;
-  subtitle: string;
-  difficulty: PackDifficulty;
   version: string;
-  tags: string[];
-  description: string;
   scenarios: Scenario[];
 }
 
-/* ==================== 运行时状态与战报类型 ==================== */
+/* ==================== 运行时状态、筛选与战报类型 ==================== */
 
 export type ViewMode = 'home' | 'play' | 'reveal' | 'report';
+
+export type ScenarioFilter =
+  | 'all'
+  | 'unplayed'
+  | 'micro_probe'
+  | 'single_decision'
+  | 'multi_round';
+
+export interface DisplayOption {
+  option: OptionItem;
+  /** 动态分配的展示序号（A–G） */
+  label: string;
+}
 
 export interface DecisionRecord {
   scenarioId: string;
@@ -107,12 +114,6 @@ export interface DecisionRecord {
   isHistorical: boolean;
   traitDelta: TraitDelta;
   timestamp: number;
-}
-
-export interface DisplayOption {
-  option: OptionItem;
-  /** 动态分配的展示序号（A–G） */
-  label: string;
 }
 
 export interface RevealSnapshot {
@@ -125,19 +126,31 @@ export interface RevealSnapshot {
   isScenarioEnd: boolean;
 }
 
-export interface PackProgress {
-  packId: string;
-  lastView: Exclude<ViewMode, 'home'>;
-  currentScenarioIndex: number;
+export interface ScenarioRecord {
+  scenarioId: string;
+  finalGrade: OutcomeGrade;
+  hitHistorical: boolean;
+  decisions: DecisionRecord[];
+  completedAt: number;
+}
+
+export interface ActiveRunState {
+  scenarioId: string;
+  lastView: 'play' | 'reveal';
   currentNodeId: string;
-  /** 当前读局节点洗牌后的选项 ID 顺序 */
   currentOptionOrder?: string[];
   currentState: Record<string, number>;
   lastStateDelta: Record<string, number>;
   decisions: DecisionRecord[];
-  completedScenarioIds: string[];
   pendingReveal: RevealSnapshot | null;
-  completed: boolean;
+  updatedAt: number;
+}
+
+export interface LibraryProgress {
+  /** 已完成的局记录，key 为 scenarioId */
+  records: Record<string, ScenarioRecord>;
+  /** 当前正在进行中的单局快照（可跨刷新恢复） */
+  activeRun: ActiveRunState | null;
   updatedAt: number;
 }
 
@@ -165,13 +178,15 @@ export interface ScenarioSummaryItem {
   eventName: string;
   eraAndFigure: string;
   source: string;
+  completedAt: number;
 }
 
-export interface PackReport {
+export interface LibraryReport {
   packId: string;
   packTitle: string;
   packSubtitle: string;
-  totalScenarios: number;
+  totalScenariosInLibrary: number;
+  completedScenariosCount: number;
   breakthroughCount: number;
   steadyCount: number;
   costlyCount: number;

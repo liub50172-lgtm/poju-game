@@ -1,186 +1,249 @@
-import type { Pack, PackProgress } from '../types/game';
-import { SCENARIO_TYPE_META } from '../utils/report';
+import { useMemo, useState } from 'react';
+import type {
+  ActiveRunState,
+  Scenario,
+  ScenarioFilter,
+  ScenarioRecord,
+} from '../types/game';
+import { GRADE_META, SCENARIO_TYPE_META } from '../utils/report';
 
 interface HomeViewProps {
-  packs: Pack[];
-  progressMap: Record<string, PackProgress>;
-  onStartPack: (packId: string) => void;
-  onContinuePack: (packId: string) => void;
-  onViewReport: (packId: string) => void;
-  onRestartPack: (packId: string) => void;
+  scenarios: Scenario[];
+  records: Record<string, ScenarioRecord>;
+  activeRun: ActiveRunState | null;
+  batchCount: number;
+  onStartScenario: (scenarioId: string) => void;
+  onContinueActive: () => void;
+  onRandomStart: () => void;
+  onViewReport: () => void;
 }
 
+const FILTER_OPTIONS: { key: ScenarioFilter; label: string }[] = [
+  { key: 'all', label: '全部' },
+  { key: 'unplayed', label: '未开启' },
+  { key: 'micro_probe', label: '微观试探' },
+  { key: 'single_decision', label: '单次博弈' },
+  { key: 'multi_round', label: '连续博弈' },
+];
+
 export default function HomeView({
-  packs,
-  progressMap,
-  onStartPack,
-  onContinuePack,
+  scenarios,
+  records,
+  activeRun,
+  batchCount,
+  onStartScenario,
+  onContinueActive,
+  onRandomStart,
   onViewReport,
-  onRestartPack,
 }: HomeViewProps) {
+  const [filter, setFilter] = useState<ScenarioFilter>('all');
+
+  const completedCount = useMemo(
+    () => scenarios.filter((s) => Boolean(records[s.id])).length,
+    [scenarios, records],
+  );
+  const unplayedCount = scenarios.length - completedCount;
+  const pct = scenarios.length > 0 ? Math.round((completedCount / scenarios.length) * 100) : 0;
+
+  const countsByFilter = useMemo(() => {
+    return {
+      all: scenarios.length,
+      unplayed: scenarios.filter((s) => !records[s.id] && activeRun?.scenarioId !== s.id).length,
+      micro_probe: scenarios.filter((s) => s.type === 'micro_probe').length,
+      single_decision: scenarios.filter((s) => s.type === 'single_decision').length,
+      multi_round: scenarios.filter((s) => s.type === 'multi_round').length,
+    };
+  }, [scenarios, records, activeRun]);
+
+  const filteredScenarios = useMemo(() => {
+    if (filter === 'all') return scenarios;
+    if (filter === 'unplayed') {
+      return scenarios.filter((s) => !records[s.id] && activeRun?.scenarioId !== s.id);
+    }
+    return scenarios.filter((s) => s.type === filter);
+  }, [scenarios, records, activeRun, filter]);
+
+  const activeScenario = activeRun
+    ? scenarios.find((s) => s.id === activeRun.scenarioId) ?? null
+    : null;
+
   return (
-    <div className="fade-in flex min-h-screen flex-col px-4 py-8">
+    <div className="fade-in flex min-h-screen flex-col px-4 py-6">
       {/* 顶部品牌印章区 */}
-      <header className="mb-7 text-center">
-        <div className="mb-4 flex items-center justify-center gap-3">
-          <div className="seal-badge flex h-11 w-11 items-center justify-center rounded-md text-lg font-bold tracking-widest">
+      <header className="mb-5 text-center">
+        <div className="mb-2.5 flex items-center justify-center gap-2.5">
+          <div className="seal-badge flex h-10 w-10 items-center justify-center rounded-md text-base font-bold tracking-widest">
             破局
           </div>
           <div className="text-left">
             <h1 className="font-serif text-2xl font-bold tracking-wider text-ink">
-              破局 <span className="text-base font-normal tracking-widest text-bronze">POJU</span>
+              破局 <span className="text-sm font-normal tracking-widest text-bronze">POJU</span>
             </h1>
-            <p className="text-xs tracking-wide text-ink-muted">多类型历史博弈内容引擎</p>
+            <p className="text-[11px] tracking-wide text-ink-muted">
+              多批次历史博弈题库 · {scenarios.length} 局
+            </p>
           </div>
         </div>
-        <p className="mx-auto max-w-[360px] font-serif text-sm leading-relaxed text-ink-muted">
-          隐去姓名、朝代与地名，落子前零提示。在正史处境里先做判断，再翻开原典核对代价。
+        <p className="mx-auto max-w-[360px] font-serif text-[13px] leading-relaxed text-ink-muted">
+          隐去姓名、朝代与地名，落子前零提示。在正史处境里先作判断，再翻开原典核对代价。
         </p>
       </header>
 
-      {/* 分隔细线 */}
-      <div className="mb-5 flex items-center gap-3">
-        <div className="h-px flex-1 bg-bronze/25" />
-        <span className="text-xs tracking-[0.25em] text-bronze">选卷大厅</span>
-        <div className="h-px flex-1 bg-bronze/25" />
-      </div>
+      {/* 总进度与快捷操作 */}
+      <section className="mb-4 rounded-xl border border-bronze/30 bg-card p-3.5 shadow-xs">
+        <div className="mb-1.5 flex items-center justify-between text-xs">
+          <span className="text-ink-muted">
+            已结 <strong className="font-serif text-sm text-ink">{completedCount}</strong> /{' '}
+            {scenarios.length} 局
+          </span>
+          <span className="text-[11px] text-bronze">共自动载入 {batchCount} 个题库批次</span>
+        </div>
+        <div className="mb-3 h-1.5 w-full overflow-hidden rounded-full bg-ink/8">
+          <div
+            className="h-full rounded-full bg-pine transition-all duration-300"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
 
-      {/* 专题卷列表 */}
-      <main className="flex flex-1 flex-col gap-4">
-        {packs.map((pack) => {
-          const prog = progressMap[pack.id];
-          const doneCount = prog ? prog.completedScenarioIds.length : 0;
-          const totalCount = pack.scenarios.length;
-          const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
-          const isCompleted = Boolean(prog?.completed);
-          const hasStarted = Boolean(prog && (prog.decisions.length > 0 || doneCount > 0));
-          const uniqueTypes = Array.from(new Set(pack.scenarios.map((s) => s.type)));
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={onRandomStart}
+            className="flex-1 rounded-lg bg-vermilion px-3 py-2.5 text-sm font-medium text-card transition hover:opacity-92 active:scale-[0.99]"
+          >
+            随机开一局{unplayedCount > 0 ? `（剩 ${unplayedCount}）` : ''}
+          </button>
+          <button
+            type="button"
+            disabled={completedCount === 0}
+            onClick={onViewReport}
+            className={`rounded-lg border px-3.5 py-2.5 text-sm transition ${
+              completedCount > 0
+                ? 'border-pine/40 bg-pine/8 font-medium text-pine hover:bg-pine/14'
+                : 'border-bronze/20 bg-paper text-ink-muted/60'
+            }`}
+          >
+            战报
+          </button>
+        </div>
 
+        {activeScenario && (
+          <button
+            type="button"
+            onClick={onContinueActive}
+            className="mt-2.5 flex w-full items-center justify-between rounded-lg border border-bronze/35 bg-paper px-3 py-2 text-left text-xs transition hover:border-bronze"
+          >
+            <span className="truncate font-serif text-ink">
+              继续未完：{activeScenario.code}《{activeScenario.title}》
+            </span>
+            <span className="ml-2 shrink-0 font-medium text-vermilion">续局 →</span>
+          </button>
+        )}
+      </section>
+
+      {/* 极简筛选条 */}
+      <nav
+        aria-label="题目筛选"
+        className="mb-3.5 flex gap-1.5 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {FILTER_OPTIONS.map((item) => {
+          const active = filter === item.key;
           return (
-            <article
-              key={pack.id}
-              className="relative overflow-hidden rounded-xl border border-bronze/30 bg-card p-5 shadow-xs"
+            <button
+              key={item.key}
+              type="button"
+              onClick={() => setFilter(item.key)}
+              className={`shrink-0 rounded-full border px-3 py-1 text-xs transition ${
+                active
+                  ? 'border-ink bg-ink text-card'
+                  : 'border-bronze/25 bg-card text-ink-muted hover:border-bronze/60 hover:text-ink'
+              }`}
             >
-              {/* 右上角卷标小印 */}
-              <div className="mb-3 flex flex-wrap items-center gap-2">
-                <span className="rounded border border-vermilion/35 bg-vermilion/8 px-2 py-0.5 text-[11px] font-medium text-vermilion">
-                  {pack.difficulty === 'intro' ? '新手入门 · 半熟半冷' : '进阶深水 · 纯冷门'}
-                </span>
-                {uniqueTypes.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded border border-bronze/30 bg-paper px-2 py-0.5 text-[11px] text-ink-muted"
-                  >
-                    {SCENARIO_TYPE_META[t]}
-                  </span>
-                ))}
-              </div>
-
-              <h2 className="font-serif text-lg font-bold leading-snug text-ink">{pack.title}</h2>
-              <p className="mt-0.5 text-xs text-bronze">{pack.subtitle}</p>
-              <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">{pack.description}</p>
-
-              {/* 样题清单简览 */}
-              <div className="mt-4 space-y-1.5 border-t border-bronze/15 pt-3">
-                {pack.scenarios.map((sc) => {
-                  const finished = prog?.completedScenarioIds.includes(sc.id) ?? false;
-                  return (
-                    <div
-                      key={sc.id}
-                      className="flex items-center justify-between text-xs text-ink-muted"
-                    >
-                      <span className="font-serif text-ink">
-                        <span className="mr-1.5 font-sans text-[11px] text-bronze">{sc.code}</span>
-                        《{sc.title}》
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <span className="text-[11px]">{SCENARIO_TYPE_META[sc.type]}</span>
-                        <span
-                          className={
-                            finished
-                              ? 'rounded bg-pine/12 px-1.5 py-0.5 text-[10px] font-medium text-pine'
-                              : 'rounded bg-ink/6 px-1.5 py-0.5 text-[10px] text-ink-muted'
-                          }
-                        >
-                          {finished ? '已结' : '待局'}
-                        </span>
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* 进度条 */}
-              <div className="mt-4">
-                <div className="mb-1 flex items-center justify-between text-[11px] text-ink-muted">
-                  <span>推演进度</span>
-                  <span className="font-medium text-ink">
-                    {doneCount} / {totalCount} 局
-                  </span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink/8">
-                  <div
-                    className="h-full rounded-full bg-pine transition-all duration-300"
-                    style={{ width: `${pct}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* 操作按钮 */}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {isCompleted ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => onViewReport(pack.id)}
-                      className="flex-1 rounded-lg bg-pine px-4 py-2.5 text-sm font-medium text-card transition hover:opacity-90 active:scale-[0.99]"
-                    >
-                      查看整卷战报
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onRestartPack(pack.id)}
-                      className="rounded-lg border border-bronze/35 bg-paper px-4 py-2.5 text-sm text-ink transition hover:border-bronze"
-                    >
-                      重玩
-                    </button>
-                  </>
-                ) : hasStarted ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => onContinuePack(pack.id)}
-                      className="flex-1 rounded-lg bg-vermilion px-4 py-2.5 text-sm font-medium text-card transition hover:opacity-90 active:scale-[0.99]"
-                    >
-                      继续推演
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onRestartPack(pack.id)}
-                      className="rounded-lg border border-bronze/35 bg-paper px-4 py-2.5 text-sm text-ink-muted transition hover:text-ink"
-                    >
-                      重置
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => onStartPack(pack.id)}
-                    className="w-full rounded-lg bg-ink px-4 py-2.5 text-sm font-medium text-card transition hover:bg-ink/90 active:scale-[0.99]"
-                  >
-                    开卷读局
-                  </button>
-                )}
-              </div>
-            </article>
+              {item.label}
+              <span className={`ml-1 text-[10px] ${active ? 'text-card/80' : 'text-bronze'}`}>
+                {countsByFilter[item.key]}
+              </span>
+            </button>
           );
         })}
+      </nav>
+
+      {/* 平铺题目列表（按编号顺排） */}
+      <main className="flex flex-1 flex-col gap-2.5">
+        {filteredScenarios.length === 0 ? (
+          <div className="rounded-xl border border-bronze/20 bg-card/70 px-4 py-10 text-center text-sm text-ink-muted">
+            当前筛选下暂无题目
+          </div>
+        ) : (
+          filteredScenarios.map((sc) => {
+            const rec = records[sc.id];
+            const isInProgress = activeRun?.scenarioId === sc.id;
+            const gm = rec ? GRADE_META[rec.finalGrade] : null;
+            const optionCountLabel =
+              sc.type === 'multi_round' ? `${sc.nodes[0]?.round ?? 1}–3 幕` : `${sc.nodes[0]?.options.length ?? 6} 选`;
+
+            return (
+              <button
+                key={sc.id}
+                type="button"
+                onClick={() => (isInProgress ? onContinueActive() : onStartScenario(sc.id))}
+                className="flex w-full items-center justify-between gap-3 rounded-xl border border-bronze/25 bg-card px-3.5 py-3 text-left transition hover:border-bronze/60 active:scale-[0.995]"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="shrink-0 rounded bg-bronze/12 px-1.5 py-0.5 font-sans text-[11px] font-medium tabular-nums text-bronze">
+                      {sc.code}
+                    </span>
+                    <span className="truncate font-serif text-[15px] font-bold text-ink">
+                      《{sc.title}》
+                    </span>
+                  </div>
+                  <div className="mt-1 flex items-center gap-2 text-[11px] text-ink-muted">
+                    <span>{SCENARIO_TYPE_META[sc.type]}</span>
+                    <span className="text-bronze/50">·</span>
+                    <span>{sc.type === 'multi_round' ? '连续 3 幕' : optionCountLabel}</span>
+                    {rec && (
+                      <>
+                        <span className="text-bronze/50">·</span>
+                        <span className="truncate text-bronze">
+                          {rec.hitHistorical ? '契合史实' : '已揭晓原典'}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                <div className="shrink-0">
+                  {isInProgress ? (
+                    <span className="rounded border border-vermilion/40 bg-vermilion/8 px-2 py-0.5 text-[11px] font-medium text-vermilion">
+                      进行中
+                    </span>
+                  ) : gm ? (
+                    <span
+                      className="rounded px-2 py-0.5 text-[11px] font-medium"
+                      style={{
+                        color: gm.color,
+                        backgroundColor: gm.bg,
+                        border: `1px solid ${gm.border}`,
+                      }}
+                    >
+                      {gm.shortLabel}
+                    </span>
+                  ) : (
+                    <span className="rounded border border-bronze/20 bg-paper px-2 py-0.5 text-[11px] text-ink-muted">
+                      待局
+                    </span>
+                  )}
+                </div>
+              </button>
+            );
+          })
+        )}
       </main>
 
-      {/* 页脚说明 */}
-      <footer className="mt-8 text-center text-[11px] leading-relaxed text-ink-muted/80">
+      <footer className="mt-7 text-center text-[11px] leading-relaxed text-ink-muted/80">
         <p>纯静态网页 · 进度仅保存在当前浏览器 localStorage</p>
-        <p className="mt-0.5 text-bronze/80">零提示盲测 · 原典防幻觉 · 禁用爽文腔</p>
+        <p className="mt-0.5 text-bronze/80">每次入局选项自动 Fisher-Yates 洗牌</p>
       </footer>
     </div>
   );

@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import type { PackReport } from '../types/game';
+import type { LibraryReport } from '../types/game';
 import { GRADE_META, SCENARIO_TYPE_META, TRAIT_META } from '../utils/report';
 import { downloadPosterPng, renderPosterDataUrl } from '../utils/poster';
 
 interface ReportViewProps {
-  report: PackReport;
+  report: LibraryReport;
   onRestart: () => void;
   onBackHome: () => void;
 }
@@ -76,7 +76,7 @@ export default function ReportView({ report, onRestart, onBackHome }: ReportView
         >
           ← 返回大厅
         </button>
-        <span className="text-xs tracking-widest text-bronze">整卷战报</span>
+        <span className="text-xs tracking-widest text-bronze">题库总战报</span>
       </header>
 
       {/* 称号主卡 */}
@@ -160,8 +160,10 @@ export default function ReportView({ report, onRestart, onBackHome }: ReportView
 
       {/* 逐局原型回顾 */}
       <section className="mb-5 space-y-2">
-        <h3 className="px-0.5 text-xs font-semibold tracking-widest text-ink-muted">本卷复盘</h3>
-        {report.scenarioSummaries.map((sc) => {
+        <h3 className="px-0.5 text-xs font-semibold tracking-widest text-ink-muted">
+          已完成复盘（{report.completedScenariosCount} 局）
+        </h3>
+        {report.scenarioSummaries.slice(0, 12).map((sc) => {
           const gm = GRADE_META[sc.finalGrade];
           return (
             <div
@@ -224,7 +226,7 @@ export default function ReportView({ report, onRestart, onBackHome }: ReportView
             onClick={onRestart}
             className="rounded-lg border border-bronze/25 bg-paper px-3 py-2.5 text-xs text-ink-muted transition hover:text-ink"
           >
-            重玩本卷
+            清空记录重来
           </button>
           <button
             type="button"
