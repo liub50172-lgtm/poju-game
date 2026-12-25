@@ -5,17 +5,17 @@
 ## 一、全局质检总览
 
 - **当前总题数**：`191`
-- **完全零告警精品题数**：`114`（59.7%）
-- **命中红线需清洗/剔除题数**：`77`（40.3%）
+- **完全零告警精品题数**：`129`（67.5%）
+- **命中红线需清洗/剔除题数**：`62`（32.5%）
 
 ### 各类红线命中条目统计
 
 | 红线类别 | 命中条数 | 说明 |
 | --- | :---: | --- |
-| 征兆解法剧透词（`spoiler_hint`） | 135 | 征兆含“只要/就能/必须用/唯有/反过来”等解法暗示 |
-| 标题/征兆与选项重合（`spoiler_overlap`） | 86 | 标题或征兆与任一选项出现 4+ 字核心词重合 |
-| 弱智/贬义选项词（`strawman_option`） | 84 | 选项含“以为/觉得/只顾/干脆/盲目/妄图”等剧透对错词 |
-| 爽文腔与感叹号（`sensational`） | 174 | 处境/征兆/选项含感叹号或浮夸网文词 |
+| 征兆解法剧透词（`spoiler_hint`） | 132 | 征兆含“只要/就能/必须用/唯有/反过来”等解法暗示 |
+| 标题/征兆与选项重合（`spoiler_overlap`） | 73 | 标题或征兆与任一选项出现 4+ 字核心词重合 |
+| 弱智/贬义选项词（`strawman_option`） | 80 | 选项含“以为/觉得/只顾/干脆/盲目/妄图”等剧透对错词 |
+| 爽文腔与感叹号（`sensational`） | 166 | 处境/征兆/选项含感叹号或浮夸网文词 |
 | 地名/朝代泄露（`geo_dynasty`） | 5 | 盲测字段泄露朝代名、年号或标志性地名 |
 | 选项字数超标（`option_length`） | 0 | 选项超出 8–42 字范围 |
 
@@ -31,8 +31,8 @@
 | `batch_06.json` | 第六批 · 两晋与十六国（门阀政治、乱世保族） | 14 | 14 | 0 | 100% |
 | `batch_07.json` | 第七批 · 南北朝乱世（权臣更迭、军镇与宫廷求生） | 10 | 10 | 0 | 100% |
 | `batch_08.json` | 第八批 · 隋唐前中期（科举、政变、藩镇前夜） | 14 | 14 | 0 | 100% |
-| `batch_09.json` | 第九批 · 中晚唐与五代十国（藩镇割据、宦官、乱世求存） | 14 | 6 | 8 | 43% |
-| `batch_10.json` | 第十批 · 北宋官场（变法党争、文官制衡、外交谈判） | 14 | 4 | 10 | 29% |
+| `batch_09.json` | 第九批 · 中晚唐与五代十国（藩镇割据、宦官、乱世求存） | 14 | 13 | 1 | 93% |
+| `batch_10.json` | 第十批 · 北宋官场（变法党争、文官制衡、外交谈判） | 14 | 12 | 2 | 86% |
 | `batch_11.json` | 第十一批 · 南宋与辽金（和战博弈、主帅与朝廷猜忌） | 15 | 0 | 15 | 0% |
 | `batch_12.json` | 元末与明初 | 15 | 0 | 15 | 0% |
 | `batch_13.json` | 明中后期 | 15 | 0 | 15 | 0% |
@@ -40,60 +40,17 @@
 
 ## 三、命中红线题目明细
 
-### batch_09.json（第九批 · 中晚唐与五代十国（藩镇割据、宦官、乱世求存）：8 / 14 题命中）
+### batch_09.json（第九批 · 中晚唐与五代十国（藩镇割据、宦官、乱世求存）：1 / 14 题命中）
 
-- **114 《罢兵狂潮》**（`sc_114_peidu_huaixi` | 唐宪宗元和十年（公元 815 年）· 裴度与唐宪宗 | 2 项告警：`spoiler_overlap, strawman_option`）
-  - [spoiler_overlap] `node_1.omens[1] <-> node_1.opt_a`: 征兆与选项存在 4+ 字重合：监军掣肘
-  - [strawman_option] `node_1.opt_f`: 选项含贬义/心理剧透词 "觉得"："觉得还是命更要紧，趁君主刚被吓住悄悄辞去宰相职务告老回乡躲避刺客锋芒"
-- **115 《户籍崩溃》**（`sc_115_yangyan_tax` | 唐德宗建中元年（公元 780 年）· 杨炎 | 2 项告警：`spoiler_hint, spoiler_overlap`）
-  - [spoiler_hint] `node_1.omens[0]`: 征兆含解法提示词 "唯有"
-  - [spoiler_overlap] `node_1.omens[0] <-> node_1.opt_d`: 征兆与选项存在 4+ 字重合：豪强庄园
-- **117 《孤身入虎》**（`sc_117_hanyu_zhenzhou` | 唐穆宗长庆二年（公元 822 年）· 韩愈与王庭凑 | 1 项告警：`sensational`）
-  - [sensational] `node_1.situation`: 处境含网文浮夸词 "冷笑"
-- **118 《库外进奉》**（`sc_118_lijiang_tribute` | 唐宪宗时期（元和年间）· 李绛与唐宪宗 | 1 项告警：`spoiler_overlap`）
-  - [spoiler_overlap] `node_1.omens[0] <-> node_1.opt_a`: 征兆与选项存在 4+ 字重合：这批财宝
 - **121 《平边顺序》**（`sc_121_wangpu_plan` | 五代后周显德二年（公元 955 年）· 王朴与周世宗柴荣 | 1 项告警：`spoiler_overlap`）
   - [spoiler_overlap] `node_1.omens[0] <-> node_1.opt_a`: 征兆与选项存在 4+ 字重合：草原铁骑
-- **122 《哭守府库》**（`sc_122_zhangchengye_treasury` | 五代后唐建立前夕 · 张承业与李存勖 | 1 项告警：`strawman_option`）
-  - [strawman_option] `node_1.opt_a`: 选项含贬义/心理剧透词 "敷衍"："偷偷自己克扣一半军饷攒进私人地窖以防万一，嘴上却敷衍大王说库房没钱了"
-- **125 《新君临阵》**（`sc_125_chairong_gaoping` | 五代后周显德元年（公元 954 年）· 周世宗柴荣 | 6 项告警：`spoiler_hint, sensational, spoiler_overlap`）
-  - [spoiler_hint] `n1_battle.omens[0]`: 征兆含解法提示词 "只要"
-  - [sensational] `n1_battle.omens[0]`: 征兆含网文浮夸词 "灰飞烟灭"
-  - [spoiler_overlap] `n2_purge.omens[1] <-> n2_purge.o2_spare`: 征兆与选项存在 4+ 字重合：随先帝多、先帝多年
-  - [spoiler_overlap] `n2_panic.omens[0] <-> n2_panic.o2p_rebuild`: 征兆与选项存在 4+ 字重合：京城防线
-  - [spoiler_overlap] `n3_reform.omens[0] <-> n3_reform.o3_elite`: 征兆与选项存在 4+ 字重合：老弱冗兵
-  - [spoiler_overlap] `n3_weak.omens[1] <-> n3_weak.o3w_defend`: 征兆与选项存在 4+ 字重合：核心亲军
-- **126 《装傻夺位》**（`sc_126_xuanzong_palace` | 唐宣宗大中时期（公元 846–859 年）· 唐宣宗李忱 | 3 项告警：`sensational, strawman_option, spoiler_overlap`）
-  - [sensational] `n2_throne.situation`: 处境含网文浮夸词 "笑眯眯"
-  - [strawman_option] `n2_throne.o2_keep_dumb`: 选项含贬义/心理剧透词 "傻"："怕露出锋芒招来太监反扑决定登基后继续彻底装傻盖章，把江山全交给太监管"
-  - [spoiler_overlap] `n3_golden.omens[1] <-> n3_golden.o3_preserve`: 征兆与选项存在 4+ 字重合：节俭法度
 
-### batch_10.json（第十批 · 北宋官场（变法党争、文官制衡、外交谈判）：10 / 14 题命中）
+### batch_10.json（第十批 · 北宋官场（变法党争、文官制衡、外交谈判）：2 / 14 题命中）
 
-- **128 《割地勒索》**（`sc_128_fubi_liao` | 北宋庆历二年（公元 1042 年）· 富弼与辽兴宗 | 1 项告警：`sensational`）
-  - [sensational] `node_1.situation`: 处境含网文浮夸词 "冷笑"
 - **129 《宿怨共事》**（`sc_129_fanzhongyan_lu` | 北宋康定元年（公元 1040 年）· 范仲淹与吕夷简 | 1 项告警：`spoiler_overlap`）
   - [spoiler_overlap] `node_1.omens[0] <-> node_1.opt_b`: 征兆与选项存在 4+ 字重合：京城宰相
-- **131 《考场风暴》**（`sc_131_ouyangxiu_exam` | 北宋嘉祐二年（公元 1057 年）· 欧阳修 | 2 项告警：`spoiler_overlap`）
-  - [spoiler_overlap] `node_1.omens[1] <-> node_1.opt_b`: 征兆与选项存在 4+ 字重合：险怪之作
-  - [spoiler_overlap] `node_1.omens[0] <-> node_1.opt_d`: 征兆与选项存在 4+ 字重合：天下士子
-- **132 《界碑之争》**（`sc_132_shenkuo_border` | 北宋熙宁八年（公元 1075 年）· 沈括与辽国使者 | 1 项告警：`strawman_option`）
-  - [strawman_option] `node_1.opt_f`: 选项含凑数对比句式 "不查旧档亦不当面反"："不查旧档亦不当面反驳，将对方清单原封寄京请示圣裁"
-- **133 《病榻定嗣》**（`sc_133_hanqi_succession` | 北宋嘉祐七年（公元 1062 年）· 韩琦与宋仁宗 | 1 项告警：`sensational`）
-  - [sensational] `node_1.situation`: 处境文案含感叹号（！/!）
-- **136 《背后冷语》**（`sc_136_lumengzheng_insult` | 北宋太宗时期 · 吕蒙正 | 1 项告警：`sensational`）
-  - [sensational] `node_1.situation`: 处境含网文浮夸词 "冷笑"
-- **137 《共治底线》**（`sc_137_wenyanbo_cooperate` | 北宋熙宁四年（公元 1071 年）· 文彦博与宋神宗 | 1 项告警：`sensational`）
-  - [sensational] `node_1.situation`: 处境含网文浮夸词 "兴冲冲"
-- **139 《崩殿暗潮》**（`sc_139_lvduan_curtain` | 北宋至道三年（公元 997 年）· 吕端与王继恩 | 1 项告警：`sensational`）
-  - [sensational] `node_1.situation`: 处境含网文浮夸词 "笑眯眯"
-- **140 《黄袍难安》**（`sc_140_zhaokuangyin_cup` | 北宋建隆时期（公元 960–961 年）· 宋太祖赵匡胤 | 3 项告警：`spoiler_hint, spoiler_overlap`）
-  - [spoiler_hint] `n2_crisis.omens[0]`: 征兆含解法提示词 "唯有"
-  - [spoiler_overlap] `n3_trouble.omens[0] <-> n3_trouble.o3t_stabilize`: 征兆与选项存在 4+ 字重合：前期失误、务实安民
+- **140 《黄袍难安》**（`sc_140_zhaokuangyin_cup` | 北宋建隆时期（公元 960–961 年）· 宋太祖赵匡胤 | 1 项告警：`spoiler_overlap`）
   - [spoiler_overlap] `n3_trouble.omens[1] <-> n3_trouble.o3t_stabilize`: 征兆与选项存在 4+ 字重合：逐步分散
-- **141 《新法风暴》**（`sc_141_simaguang_yuanyou` | 北宋元祐年间（公元 1085–1086 年）· 司马光与苏轼 | 2 项告警：`spoiler_overlap`）
-  - [spoiler_overlap] `n1_recall.omens[0] <-> n1_recall.o1_select`: 征兆与选项存在 4+ 字重合：确实便民、实便民充、便民充库
-  - [spoiler_overlap] `n1_recall.omens[0] <-> n1_recall.o1_sweep_all`: 征兆与选项存在 4+ 字重合：免役法等
 
 ### batch_11.json（第十一批 · 南宋与辽金（和战博弈、主帅与朝廷猜忌）：15 / 15 题命中）
 
