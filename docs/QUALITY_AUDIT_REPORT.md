@@ -4,18 +4,18 @@
 
 ## 一、全局质检总览
 
-- **当前总题数**：`200`
-- **完全零告警精品题数**：`53`（26.5%）
-- **命中红线需清洗/剔除题数**：`147`（73.5%）
+- **当前总题数**：`199`
+- **完全零告警精品题数**：`81`（40.7%）
+- **命中红线需清洗/剔除题数**：`118`（59.3%）
 
 ### 各类红线命中条目统计
 
 | 红线类别 | 命中条数 | 说明 |
 | --- | :---: | --- |
-| 征兆解法剧透词（`spoiler_hint`） | 267 | 征兆含“只要/就能/必须用/唯有/反过来”等解法暗示 |
-| 标题/征兆与选项重合（`spoiler_overlap`） | 129 | 标题或征兆与任一选项出现 4+ 字核心词重合 |
-| 弱智/贬义选项词（`strawman_option`） | 209 | 选项含“以为/觉得/只顾/干脆/盲目/妄图”等剧透对错词 |
-| 爽文腔与感叹号（`sensational`） | 296 | 处境/征兆/选项含感叹号或浮夸网文词 |
+| 征兆解法剧透词（`spoiler_hint`） | 235 | 征兆含“只要/就能/必须用/唯有/反过来”等解法暗示 |
+| 标题/征兆与选项重合（`spoiler_overlap`） | 116 | 标题或征兆与任一选项出现 4+ 字核心词重合 |
+| 弱智/贬义选项词（`strawman_option`） | 185 | 选项含“以为/觉得/只顾/干脆/盲目/妄图”等剧透对错词 |
+| 爽文腔与感叹号（`sensational`） | 274 | 处境/征兆/选项含感叹号或浮夸网文词 |
 | 地名/朝代泄露（`geo_dynasty`） | 6 | 盲测字段泄露朝代名、年号或标志性地名 |
 | 选项字数超标（`option_length`） | 0 | 选项超出 8–42 字范围 |
 
@@ -27,8 +27,8 @@
 | `batch_02.json` | 第二批 · 十五局扩展（含两道连续博弈与两道罗马正史） | 15 | 15 | 0 | 100% |
 | `batch_03.json` | 第三批 · 春秋与战国纵横（游说、质子、合纵连横） | 15 | 15 | 0 | 100% |
 | `batch_04.json` | 第四批 · 秦汉风云（君臣猜忌、外戚、边疆与财政） | 15 | 15 | 0 | 100% |
-| `batch_05.json` | 第五批 · 三国冷门博弈（谋士暗战与地方豪强） | 15 | 0 | 15 | 0% |
-| `batch_06.json` | 第六批 · 两晋与十六国（门阀政治、乱世保族） | 15 | 1 | 14 | 7% |
+| `batch_05.json` | 第五批 · 三国冷门博弈（谋士暗战与地方豪强） | 15 | 15 | 0 | 100% |
+| `batch_06.json` | 第六批 · 两晋与十六国（门阀政治、乱世保族） | 14 | 14 | 0 | 100% |
 | `batch_07.json` | 第七批 · 南北朝乱世（权臣更迭、军镇与宫廷求生） | 15 | 0 | 15 | 0% |
 | `batch_08.json` | 第八批 · 隋唐前中期（科举、政变、藩镇前夜） | 15 | 0 | 15 | 0% |
 | `batch_09.json` | 第九批 · 中晚唐与五代十国（藩镇割据、宦官、乱世求存） | 15 | 0 | 15 | 0% |
@@ -39,129 +39,6 @@
 | `batch_14.json` | 清代政局与世界正史专场 | 14 | 0 | 14 | 0% |
 
 ## 三、命中红线题目明细
-
-### batch_05.json（第五批 · 三国冷门博弈（谋士暗战与地方豪强）：15 / 15 题命中）
-
-- **52 《败而再追》**（`sc_52_jiaxu_zhangxiu` | 东汉末年（建安三年）· 贾诩与张绣 | 2 项告警：`sensational, spoiler_overlap`）
-  - [sensational] `node_1.omens[0]`: 征兆含网文浮夸词 "吓破胆"
-  - [spoiler_overlap] `node_1.omens[1] <-> node_1.opt_d`: 征兆与选项存在 4+ 字重合：的小势力
-- **53 《虚实奉迎》**（`sc_53_chendeng_lubu` | 东汉末年（建安二年）· 陈登与吕布 | 3 项告警：`spoiler_hint, spoiler_overlap, strawman_option`）
-  - [spoiler_hint] `node_1.omens[0]`: 征兆含解法提示词 "只要"
-  - [spoiler_overlap] `node_1.omens[1] <-> node_1.opt_b`: 征兆与选项存在 4+ 字重合：北方强权
-  - [strawman_option] `node_1.opt_d`: 选项含贬义/心理剧透词 "干脆"："出使期间私下劝说北方干脆立即发兵强攻，自己在城外当向导领路"
-- **54 《满堂劝降》**（`sc_54_lusu_jiangdong` | 东汉末年（建安十三年）· 鲁肃与孙权 | 1 项告警：`sensational`）
-  - [sensational] `node_1.situation`: 处境文案含感叹号（！/!）
-- **55 《老将齐怒》**（`sc_55_luxun_yiling` | 三国时期（黄武元年 / 公元 222 年）· 陆逊与刘备 | 2 项告警：`sensational, strawman_option`）
-  - [sensational] `node_1.situation`: 处境含网文浮夸词 "怒吼"
-  - [strawman_option] `node_1.opt_d`: 选项含贬义/心理剧透词 "只顾"："退让时只顾死守主营从不派出斥候骚扰，全靠祈祷敌军自己退兵"
-- **56 《称病卸防》**（`sc_56_lvmeng_illness` | 东汉末年（建安二十四年）· 吕蒙、陆逊与关羽 | 1 项告警：`spoiler_hint`）
-  - [spoiler_hint] `node_1.omens[0]`: 征兆含解法提示词 "只要"
-- **57 《洪波孤城》**（`sc_57_manchong_fancheng` | 东汉末年（建安二十四年）· 满宠与曹仁 | 2 项告警：`sensational, spoiler_overlap`）
-  - [sensational] `node_1.situation`: 处境文案含感叹号（！/!）
-  - [spoiler_overlap] `node_1.omens[1] <-> node_1.opt_f`: 征兆与选项存在 4+ 字重合：这座孤城
-- **58 《殿前牵裾》**（`sc_58_xinpi_caopi` | 曹魏初年（黄初元年）· 辛毗与曹丕 | 2 项告警：`spoiler_hint, strawman_option`）
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "只要"
-  - [strawman_option] `node_1.opt_e`: 选项含贬义/心理剧透词 "干脆"："妥协建议干脆不迁北方人，改从刚归附不久的南方边境强迁十万户过来"
-- **59 《七百对十万》**（`sc_59_zhangliao_hefei` | 东汉末年（建安二十年）· 张辽、李典与乐进 | 4 项告警：`spoiler_hint, strawman_option, spoiler_overlap`）
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "唯有"
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "才能"
-  - [strawman_option] `node_1.opt_a`: 选项含凑数对比句式 "不理会锦囊反"："不理会锦囊反常命令，把七千人全部缩入城内分三段墙各自死守待援"
-  - [spoiler_overlap] `node_1.omens[0] <-> node_1.opt_e`: 征兆与选项存在 4+ 字重合：七千守兵
-- **60 《临战对弈》**（`sc_60_feiyi_chess` | 三国蜀汉（延熙七年）· 费祎与来敏 | 3 项告警：`sensational, strawman_option`）
-  - [sensational] `node_1.situation`: 处境文案含感叹号（！/!）
-  - [strawman_option] `node_1.opt_a`: 选项含贬义/心理剧透词 "毫不"："笑着欣然坐下从容落子对弈，棋盘上谈笑风生丝毫不见半点慌乱"
-  - [strawman_option] `node_1.opt_e`: 选项含贬义/心理剧透词 "干脆"："干脆拉住老臣一起商讨整场战役细节，拖延三天直到把所有隐患算清"
-- **61 《草场散盟》**（`sc_61_tianyu_frontier` | 三国曹魏时期 · 田豫与轲比能 | 2 项告警：`spoiler_hint`）
-  - [spoiler_hint] `node_1.omens[0]`: 征兆含解法提示词 "只要"
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "唯有"
-- **62 《流亡幼主》**（`sc_62_xunyu_emperor` | 东汉末年（建安元年）· 荀彧与曹操 | 4 项告警：`spoiler_hint, strawman_option`）
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "唯有"
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "才能"
-  - [strawman_option] `node_1.opt_d`: 选项含贬义/心理剧透词 "干脆"："干脆提议暗中趁乱除掉这位流亡天子，彻底扫除日后所有名义束缚"
-  - [strawman_option] `node_1.opt_f`: 选项含贬义/心理剧透词 "干脆"："主公迎回天子后自己也干脆顺势宣布称王，急于把好处立刻全部兑现"
-- **63 《粮道先修》**（`sc_63_dengai_canal` | 三国曹魏时期 · 邓艾 | 3 项告警：`spoiler_hint, spoiler_overlap, strawman_option`）
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "才能"
-  - [spoiler_overlap] `node_1.omens[0] <-> node_1.opt_b`: 征兆与选项存在 4+ 字重合：江河两岸
-  - [strawman_option] `node_1.opt_c`: 选项含贬义/心理剧透词 "干脆"："主张干脆彻底放弃南征念头，建议把前线重镇裁撤节省全部军费"
-- **64 《西陲双强》**（`sc_64_zhangji_mateng` | 东汉末年（建安十三年）· 张既与马腾 | 2 项告警：`spoiler_hint, spoiler_overlap`）
-  - [spoiler_hint] `node_1.omens[0]`: 征兆含解法提示词 "就能"
-  - [spoiler_overlap] `node_1.omens[0] <-> node_1.opt_b`: 征兆与选项存在 4+ 字重合：同时交兵、时交兵入
-- **65 《嫡庶暗箭》**（`sc_65_jiaxu_succession` | 东汉末年及曹魏时期 · 贾诩、曹操与曹丕 | 4 项告警：`spoiler_overlap, strawman_option, spoiler_hint`）
-  - [spoiler_overlap] `n2_question.omens[1] <-> n2_question.o2_silence`: 征兆与选项存在 4+ 字重合：废长立幼
-  - [strawman_option] `n2_question.o2_name`: 选项含贬义/心理剧透词 "毫不"："毫不犹豫大声报出长子名字，并痛批幼子只知写诗饮酒难担国家重任"
-  - [spoiler_hint] `n2_danger.omens[0]`: 征兆含解法提示词 "唯有"
-  - [spoiler_hint] `n3_aftermath.omens[1]`: 征兆含解法提示词 "才是真正"
-- **66 《灭敌生变》**（`sc_66_weiguan_zhonghui` | 三国曹魏末年（景元五年 / 公元 264 年）· 卫瓘、钟会与邓艾 | 8 项告警：`sensational, strawman_option, spoiler_hint`）
-  - [sensational] `n1_trap.situation`: 处境文案含感叹号（！/!）
-  - [sensational] `n1_trap.situation`: 处境含网文浮夸词 "惊天"
-  - [sensational] `n2_spark.situation`: 处境文案含感叹号（！/!）
-  - [strawman_option] `n2_chaos.o2c_suicide`: 选项含贬义/心理剧透词 "干脆"："自认为再无回天之力干脆绝食自尽，留下一身忠诚清白名声传给后世"
-  - [sensational] `n3_aftermath.situation`: 处境文案含感叹号（！/!）
-  - [strawman_option] `n3_aftermath.o3_seize`: 选项含贬义/心理剧透词 "干脆"："趁全军刚刚拥戴你平叛成功，干脆顺势自己接管西南兵权效仿自立"
-  - [spoiler_hint] `n3_mess.omens[1]`: 征兆含解法提示词 "只要"
-  - [strawman_option] `n3_mess.o3m_burn`: 选项含贬义/心理剧透词 "以为"："连夜放火烧毁王宫内一切往来文书档案，以为死无对证便能高枕无忧"
-
-### batch_06.json（第六批 · 两晋与十六国（门阀政治、乱世保族）：14 / 15 题命中）
-
-- **67 《冷遇新邦》**（`sc_67_wangdao_jiandong` | 西晋末至东晋初（永嘉年间）· 王导与司马睿 | 2 项告警：`spoiler_overlap, strawman_option`）
-  - [spoiler_overlap] `node_1.omens[1] <-> node_1.opt_a`: 征兆与选项存在 4+ 字重合：春日游宴
-  - [strawman_option] `node_1.opt_d`: 选项含贬义/心理剧透词 "干脆"："干脆紧闭府门不再理会南方豪门，只靠随行南来的北方旧人独自运转"
-- **68 《虎穴求外》**（`sc_68_wenjiao_wangdun` | 东晋明帝时期（太宁二年）· 温峤与王敦 | 3 项告警：`sensational, spoiler_hint`）
-  - [sensational] `node_1.situation`: 处境含网文浮夸词 "野心勃勃"
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "只要"
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "就能"
-- **69 《空手请缨》**（`sc_69_zuti_north` | 东晋初年（建武元年）· 祖逖与司马睿 | 3 项告警：`spoiler_hint, strawman_option, spoiler_overlap`）
-  - [spoiler_hint] `node_1.omens[0]`: 征兆含解法提示词 "只要"
-  - [strawman_option] `node_1.opt_c`: 选项含贬义/心理剧透词 "干脆"："干脆不等朝廷批准，私下纠集乡党亲兵偷渡过江独自打着旧朝旗号开战"
-  - [spoiler_overlap] `node_1.omens[1] <-> node_1.opt_d`: 征兆与选项存在 4+ 字重合：北方故土
-- **70 《冗吏废料》**（`sc_70_taokan_bamboo` | 东晋时期 · 陶侃 | 1 项告警：`spoiler_hint`）
-  - [spoiler_hint] `node_1.omens[0]`: 征兆含解法提示词 "就能"
-- **71 《烫手高官》**（`sc_71_caimo_situ` | 东晋穆帝时期（永和年间）· 蔡谟 | 2 项告警：`spoiler_overlap, strawman_option`）
-  - [spoiler_overlap] `node_1.omens[1] <-> node_1.opt_c`: 征兆与选项存在 4+ 字重合：当替罪羊
-  - [strawman_option] `node_1.opt_d`: 选项含贬义/心理剧透词 "敷衍"："假装先接受职务敷衍点名，随后整日闭门称病绝不出席任何朝会决策"
-- **72 《乱世外调》**（`sc_72_zhanggui_liangzhou` | 西晋末年（永宁元年）· 张轨 | 3 项告警：`sensational, spoiler_hint`）
-  - [sensational] `node_1.situation`: 处境含网文浮夸词 "炸裂"
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "只要"
-  - [sensational] `node_1.opt_f`: 选项含浮夸词 "疯狂"："抢先在京城疯狂搜刮收敛巨额黄金，打算等天下大乱再拿钱雇佣兵马"
-- **73 《迁都狂想》**（`sc_73_sunchuo_move` | 东晋哀帝时期（兴宁元年）· 孙绰与桓温 | 4 项告警：`sensational, spoiler_hint, spoiler_overlap, strawman_option`）
-  - [sensational] `node_1.situation`: 处境含网文浮夸词 "惊天"
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "只要"
-  - [spoiler_overlap] `node_1.omens[0] <-> node_1.opt_b`: 征兆与选项存在 4+ 字重合：北方残破
-  - [strawman_option] `node_1.opt_d`: 选项含贬义/心理剧透词 "干脆"："建议干脆折中把国家分成两个都城，一半留守南方另一半随权臣北迁"
-- **74 《乘胜止步》**（`sc_74_duyu_wu` | 西晋初年（太康元年 / 公元 280 年）· 杜预 | 2 项告警：`sensational, spoiler_hint`）
-  - [sensational] `node_1.situation`: 处境文案含感叹号（！/!）
-  - [spoiler_hint] `node_1.omens[0]`: 征兆含解法提示词 "就能"
-- **75 《边界送药》**（`sc_75_yanghu_lukang` | 西晋初期 · 羊祜与陆抗 | 1 项告警：`spoiler_overlap`）
-  - [spoiler_overlap] `node_1.omens[1] <-> node_1.opt_a`: 征兆与选项存在 4+ 字重合：坦荡送去
-- **76 《胡骑围城》**（`sc_76_liukun_flute` | 西晋末年 · 刘琨 | 3 项告警：`sensational, strawman_option`）
-  - [sensational] `node_1.omens[0]`: 征兆含网文浮夸词 "碾成"
-  - [strawman_option] `node_1.opt_b`: 选项含贬义/心理剧透词 "盲目"："下令集合全部千余疲兵趁夜盲目冲出南门突围，寄望侥幸杀出一条血路"
-  - [strawman_option] `node_1.opt_f`: 选项含贬义/心理剧透词 "干脆"："干脆紧闭城门连火把都全熄灭，缩在墙垛后面静静祈祷敌军天亮退兵"
-- **77 《流寇瓶颈》**（`sc_77_zhangbin_shile` | 十六国时期（后赵建立前）· 张宾与石勒 | 3 项告警：`spoiler_hint, strawman_option`）
-  - [spoiler_hint] `node_1.omens[1]`: 征兆含解法提示词 "就能"
-  - [strawman_option] `node_1.opt_c`: 选项含贬义/心理剧透词 "干脆"："干脆解散一半兵马各自分金银回草原放牧，避免继续留在中原树敌"
-  - [strawman_option] `node_1.opt_f`: 选项含贬义/心理剧透词 "干脆"："劝霸主干脆把沿途抓来的所有读书人全杀掉，防止他们挑拨部众人心"
-- **78 《败主孤存》**（`sc_78_murongchui_fu` | 十六国时期（太元八年 / 公元 383 年）· 慕容垂与苻坚 | 2 项告警：`sensational, spoiler_overlap`）
-  - [sensational] `node_1.situation`: 处境文案含感叹号（！/!）
-  - [spoiler_overlap] `node_1.omens[1] <-> node_1.opt_a`: 征兆与选项存在 4+ 字重合：三万完整
-- **80 《权贵挡路》**（`sc_80_wangmeng_fujian` | 十六国前秦时期 · 王猛与苻坚 | 7 项告警：`spoiler_hint, sensational, strawman_option`）
-  - [spoiler_hint] `n1_test.omens[1]`: 征兆含解法提示词 "只要"
-  - [spoiler_hint] `n1_test.omens[1]`: 征兆含解法提示词 "就能"
-  - [sensational] `n2_backlash.situation`: 处境文案含感叹号（！/!）
-  - [spoiler_hint] `n2_backlash.omens[1]`: 征兆含解法提示词 "唯有"
-  - [spoiler_hint] `n2_backlash.omens[1]`: 征兆含解法提示词 "才能"
-  - [sensational] `n3_legacy.situation`: 处境文案含感叹号（！/!）
-  - [strawman_option] `n3_legacy.o3_caution`: 选项含贬义/心理剧透词 "蠢"："力劝切莫急于南征，当以宽厚巩固北方内部、警惕周边降部借乱蠢蠢欲动"
-- **81 《亭宴藏刀》**（`sc_81_xiean_xinting` | 东晋时期（宁康元年 / 公元 373 年）· 谢安与桓温 | 12 项告警：`sensational, spoiler_hint, strawman_option`）
-  - [sensational] `n1_summon.situation`: 处境文案含感叹号（！/!）
-  - [sensational] `n1_summon.situation`: 处境含网文浮夸词 "野心勃勃"
-  - [spoiler_hint] `n1_summon.omens[1]`: 征兆含解法提示词 "就能"
-  - [sensational] `n2_probe.situation`: 处境文案含感叹号（！/!）
-  - [sensational] `n2_probe.situation`: 处境含网文浮夸词 "疯狂"
-  - [spoiler_hint] `n2_corner.omens[0]`: 征兆含解法提示词 "唯有"
-  - [spoiler_hint] `n2_corner.omens[1]`: 征兆含解法提示词 "只要"
-  - [strawman_option] `n2_corner.o2c_assassinate`: 选项含贬义/心理剧透词 "干脆"："干脆买通几名刺客连夜潜入权臣病榻行刺，寄望一刀解决这个心腹大患"
-  - ... 其余 4 项同类告警已折叠
 
 ### batch_07.json（第七批 · 南北朝乱世（权臣更迭、军镇与宫廷求生）：15 / 15 题命中）
 
